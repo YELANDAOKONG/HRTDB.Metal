@@ -1,0 +1,363 @@
+[
+  {
+    "Code": "E1",
+    "Name": "Estrone",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Vaginal"
+    ]
+  },
+  {
+    "Code": "ESTROPIPATE",
+    "Name": "Estropipate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "E3",
+    "Name": "Estriol",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral",
+      "Vaginal"
+    ]
+  },
+  {
+    "Code": "EE",
+    "Name": "Ethinyl estradiol",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "CEE",
+    "Name": "Conjugated estrogens",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "PEP",
+    "Name": "Polyestradiol phosphate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "IntramuscularInjection"
+    ]
+  },
+  {
+    "Code": "DES",
+    "Name": "Diethylstilbestrol",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "EMP",
+    "Name": "Estramustine phosphate",
+    "Category": "Other",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "E2",
+    "Name": "Estradiol",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral",
+      "Sublingual",
+      "TransdermalGel",
+      "TransdermalPatch"
+    ]
+  },
+  {
+    "Code": "EV",
+    "Name": "Estradiol valerate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "Oral",
+      "Sublingual",
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "EB",
+    "Name": "Estradiol benzoate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "EC",
+    "Name": "Estradiol cypionate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "EN",
+    "Name": "Estradiol enanthate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "EU",
+    "Name": "Estradiol undecylate",
+    "Category": "Estrogen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "T",
+    "Name": "Testosterone",
+    "Category": "Androgen",
+    "CommonRoutes": [
+      "TransdermalGel",
+      "TransdermalPatch",
+      "Intranasal",
+      "Implant"
+    ]
+  },
+  {
+    "Code": "TC",
+    "Name": "Testosterone cypionate",
+    "Category": "Androgen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "TE",
+    "Name": "Testosterone enanthate",
+    "Category": "Androgen",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "TU",
+    "Name": "Testosterone undecanoate",
+    "Category": "Androgen",
+    "CommonRoutes": [
+      "Oral",
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "P4",
+    "Name": "Progesterone",
+    "Category": "Progestogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "DYG",
+    "Name": "Dydrogesterone",
+    "Category": "Progestogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "CMA",
+    "Name": "Chlormadinone acetate",
+    "Category": "Progestogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "MPA",
+    "Name": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "NET",
+    "Name": "Norethisterone",
+    "Category": "Progestogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "CPA",
+    "Name": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "SPIRO",
+    "Name": "Spironolactone",
+    "Category": "Antiandrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "BICA",
+    "Name": "Bicalutamide",
+    "Category": "Antiandrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "FLU",
+    "Name": "Flutamide",
+    "Category": "Antiandrogen",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "FIN",
+    "Name": "Finasteride",
+    "Category": "FiveAlphaReductaseInhibitor",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "DUT",
+    "Name": "Dutasteride",
+    "Category": "FiveAlphaReductaseInhibitor",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "RLX",
+    "Name": "Raloxifene",
+    "Category": "Serm",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "TAM",
+    "Name": "Tamoxifen",
+    "Category": "Serm",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "LEUP",
+    "Name": "Leuprorelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "TRIP",
+    "Name": "Triptorelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "UnspecifiedInjection"
+    ]
+  },
+  {
+    "Code": "GOS",
+    "Name": "Goserelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "Implant"
+    ]
+  },
+  {
+    "Code": "HIST",
+    "Name": "Histrelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "Implant"
+    ]
+  },
+  {
+    "Code": "BUS",
+    "Name": "Buserelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "Intranasal",
+      "SubcutaneousInjection"
+    ]
+  },
+  {
+    "Code": "NAF",
+    "Name": "Nafarelin",
+    "Category": "GnrhAgonist",
+    "CommonRoutes": [
+      "Intranasal"
+    ]
+  },
+  {
+    "Code": "DEG",
+    "Name": "Degarelix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "SubcutaneousInjection"
+    ]
+  },
+  {
+    "Code": "CET",
+    "Name": "Cetrorelix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "SubcutaneousInjection"
+    ]
+  },
+  {
+    "Code": "GAN",
+    "Name": "Ganirelix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "SubcutaneousInjection"
+    ]
+  },
+  {
+    "Code": "REL",
+    "Name": "Relugolix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "ELA",
+    "Name": "Elagolix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "LINZ",
+    "Name": "Linzagolix",
+    "Category": "GnrhAntagonist",
+    "CommonRoutes": [
+      "Oral"
+    ]
+  },
+  {
+    "Code": "GNRH",
+    "Name": "Unspecified GnRH therapy",
+    "Category": "UnspecifiedGnrhTherapy",
+    "CommonRoutes": []
+  }
+]

@@ -1,0 +1,4065 @@
+[
+  {
+    "Code": "progynova-1-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/1415/smpc",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "progynova-2-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/1417/smpc",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "progynova-cn-1-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova (mainland China pack)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": "21 tablets per box.",
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/progynova/",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u56FD\u8865",
+      "\u570B\u88DC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "progynova-de-1-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova 21 mite (German pack)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": "One or three calendar packs of 21 tablets.",
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "DE",
+    "LabelSource": "https://www.fachinfo.de/fi/pdf/026066/progynova-21-mite",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u5FB7\u8865",
+      "\u5FB7\u88DC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "progynova-de-2-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova 21 (German pack)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": "One or three calendar packs of 21 tablets.",
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "DE",
+    "LabelSource": "https://www.fachinfo.de/fi/pdf/026067/progynova-21",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u5FB7\u8865",
+      "\u5FB7\u88DC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "progynova-th-2-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynova (Thai pack)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": "Three blisters of 28 tablets per box.",
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "TH",
+    "LabelSource": "https://pertento.fda.moph.go.th/FDA_SEARCH_DRUG/SEARCH_DRUG/pop-up_drug_ex.aspx?Newcode=U1DR1C1022640003811C",
+    "Aliases": [
+      "\u8865\u4F73\u4E50",
+      "\u88DC\u4F73\u6A02",
+      "\u6CF0\u8865",
+      "\u6CF0\u88DC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "estrofem-1-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrofem",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/Profs/Datasheet/e/estrofemtab.pdf",
+    "Aliases": [
+      "\u8BFA\u5764\u590D",
+      "\u8AFE\u5764\u5FA9",
+      "\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "estrofem-2-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrofem",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/Profs/Datasheet/e/estrofemtab.pdf",
+    "Aliases": [
+      "\u8BFA\u5764\u590D",
+      "\u8AFE\u5764\u5FA9",
+      "\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "androcur-50-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Androcur",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "TR",
+    "LabelSource": "https://titck.gov.tr/storage/Archive/2024/kubKtAttachments/ANDROCUR50mgKB_5a468428-5f66-4d87-8ab5-8b36c5de2127.pdf",
+    "Aliases": [
+      "\u5B89\u5F97\u5361",
+      "\u8272\u666E\u9F99",
+      "\u8272\u8C31\u9F99",
+      "\u8272\u666E\u9F8D",
+      "\u8272\u8B5C\u9F8D",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E",
+      "\u571F\u8272",
+      "\u53F0\u8272",
+      "\u5FB7\u8272"
+    ]
+  },
+  {
+    "Code": "androcur-100-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Androcur",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 100,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "TR",
+    "LabelSource": "https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/yaynlanacakandrocur100Ek31312kt_17_06_2025.pdf",
+    "Aliases": [
+      "\u5B89\u5F97\u5361",
+      "\u8272\u666E\u9F99",
+      "\u8272\u8C31\u9F99",
+      "\u8272\u666E\u9F8D",
+      "\u8272\u8B5C\u9F8D",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E",
+      "\u571F\u8272"
+    ]
+  },
+  {
+    "Code": "siterone-50-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Siterone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/DbSearch/ProductDetail?Product_id=9839",
+    "Aliases": [
+      "\u65B0\u8272",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "aldactone-25-mg",
+    "SubstanceCode": "SPIRO",
+    "GenericName": "Spironolactone",
+    "Category": "Antiandrogen",
+    "BrandName": "Aldactone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Spironolactone",
+          "SubstanceCode": "SPIRO",
+          "Strength": 25,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "Aliases": [
+      "\u87BA\u5185\u916F",
+      "\u87BA\u5167\u916F",
+      "\u5B89\u4F53\u8212\u901A"
+    ]
+  },
+  {
+    "Code": "aldactone-100-mg",
+    "SubstanceCode": "SPIRO",
+    "GenericName": "Spironolactone",
+    "Category": "Antiandrogen",
+    "BrandName": "Aldactone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Spironolactone",
+          "SubstanceCode": "SPIRO",
+          "Strength": 100,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "Aliases": [
+      "\u87BA\u5185\u916F",
+      "\u87BA\u5167\u916F",
+      "\u5B89\u4F53\u8212\u901A"
+    ]
+  },
+  {
+    "Code": "casodex-50-mg",
+    "SubstanceCode": "BICA",
+    "GenericName": "Bicalutamide",
+    "Category": "Antiandrogen",
+    "BrandName": "Casodex",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Bicalutamide",
+          "SubstanceCode": "BICA",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfee4fe7-8478-4a3e-925d-00be3cd0ab67",
+    "Aliases": [
+      "\u5EB7\u58EB\u5F97",
+      "\u6BD4\u5361\u9C81\u80FA",
+      "BICAL"
+    ]
+  },
+  {
+    "Code": "prometrium-100-mg",
+    "SubstanceCode": "P4",
+    "GenericName": "Progesterone",
+    "Category": "Progestogen",
+    "BrandName": "Prometrium",
+    "DosageForm": "Capsule",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Progesterone",
+          "SubstanceCode": "P4",
+          "Strength": 100,
+          "PerUnit": "Capsule",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cf237ff-c4f8-4faa-a7aa-77599c856889",
+    "Aliases": [
+      "\u9EC4\u4F53\u916E",
+      "\u5FAE\u7C92\u5316\u9EC4\u4F53\u916E",
+      "micronized progesterone"
+    ]
+  },
+  {
+    "Code": "prometrium-200-mg",
+    "SubstanceCode": "P4",
+    "GenericName": "Progesterone",
+    "Category": "Progestogen",
+    "BrandName": "Prometrium",
+    "DosageForm": "Capsule",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Progesterone",
+          "SubstanceCode": "P4",
+          "Strength": 200,
+          "PerUnit": "Capsule",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cf237ff-c4f8-4faa-a7aa-77599c856889",
+    "Aliases": [
+      "\u9EC4\u4F53\u916E",
+      "\u5FAE\u7C92\u5316\u9EC4\u4F53\u916E",
+      "micronized progesterone"
+    ]
+  },
+  {
+    "Code": "provera-5-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Provera",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 5,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a586be28-96af-4fed-a13f-9b94fd4c7405",
+    "Aliases": [
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E",
+      "\u5B89\u5BAB\u9EC4\u4F53\u916E"
+    ]
+  },
+  {
+    "Code": "propecia-1-mg",
+    "SubstanceCode": "FIN",
+    "GenericName": "Finasteride",
+    "Category": "FiveAlphaReductaseInhibitor",
+    "BrandName": "Propecia",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Finasteride",
+          "SubstanceCode": "FIN",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f904709-65aa-44ce-b144-b4c8a0416e36",
+    "Aliases": [
+      "\u4FDD\u6CD5\u6B62",
+      "\u975E\u90A3\u96C4\u80FA"
+    ]
+  },
+  {
+    "Code": "proscar-5-mg",
+    "SubstanceCode": "FIN",
+    "GenericName": "Finasteride",
+    "Category": "FiveAlphaReductaseInhibitor",
+    "BrandName": "Proscar",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Finasteride",
+          "SubstanceCode": "FIN",
+          "Strength": 5,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f988153-fc74-4ca4-b29a-111f750c4a4b",
+    "Aliases": [
+      "\u4FDD\u5217\u6CBB",
+      "\u975E\u90A3\u96C4\u80FA"
+    ]
+  },
+  {
+    "Code": "avodart-0-5-mg",
+    "SubstanceCode": "DUT",
+    "GenericName": "Dutasteride",
+    "Category": "FiveAlphaReductaseInhibitor",
+    "BrandName": "Avodart",
+    "DosageForm": "Capsule",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Dutasteride",
+          "SubstanceCode": "DUT",
+          "Strength": 0.5,
+          "PerUnit": "Capsule",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=960797b3-09b1-4d6a-8ece-8b5d918e93e4",
+    "Aliases": [
+      "\u5EA6\u4ED6\u96C4\u80FA"
+    ]
+  },
+  {
+    "Code": "andriol-testocaps-40-mg",
+    "SubstanceCode": "TU",
+    "GenericName": "Testosterone undecanoate",
+    "Category": "Androgen",
+    "BrandName": "Andriol Testocaps",
+    "DosageForm": "Capsule",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone undecanoate",
+          "SubstanceCode": "TU",
+          "Strength": 40,
+          "PerUnit": "Capsule",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "ID",
+    "LabelSource": "https://registrasiobat.pom.go.id/files/assesment-reports/01701238266.pdf",
+    "Aliases": [
+      "\u5B89\u7279\u5C14",
+      "\u5341\u4E00\u9178\u777E\u916E"
+    ]
+  },
+  {
+    "Code": "primolut-n-5-mg",
+    "SubstanceCode": "NET",
+    "GenericName": "Norethisterone",
+    "Category": "Progestogen",
+    "BrandName": "Primolut N",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Norethisterone",
+          "SubstanceCode": "NET",
+          "Strength": 5,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/profs/datasheet/p/primolutntab.pdf",
+    "Aliases": [
+      "\u7094\u8BFA\u916E",
+      "\u7094\u8AFE\u916E"
+    ]
+  },
+  {
+    "Code": "xianjing-1-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Xianjing",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://nmpa.gov.cn/datasearch/search-info.html?nmpa=aWQ9ZDk5MTgwNmYyYjNiYzBkMDkyMDNhOTE0ZjQwZTc2OTcmaXRlbUlkPWZmODA4MDgxODNjYWQ3NTAwMTg0MDg4MWY4NDgxNzlm",
+    "Aliases": [
+      "\u4ED9\u9759",
+      "\u4ED9\u975C",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "climen-white-2-mg",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Climen (white tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/climen/",
+    "Aliases": [
+      "\u514B\u9F84\u8499",
+      "\u514B\u9F61\u8499",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "climen-pink-2-mg-1-mg",
+    "SubstanceCode": null,
+    "GenericName": "Estradiol valerate / Cyproterone acetate",
+    "Category": "Other",
+    "BrandName": "Climen (pink tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        },
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/climen/",
+    "Aliases": [
+      "\u514B\u9F84\u8499",
+      "\u514B\u9F61\u8499",
+      "\u620A\u9178\u96CC\u4E8C\u9187",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "femoston-white-1-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Femoston 1/10 (white tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/5523/pil",
+    "Aliases": [
+      "\u82AC\u5417\u901A",
+      "\u82AC\u55CE\u901A",
+      "\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "femoston-grey-1-mg-10-mg",
+    "SubstanceCode": null,
+    "GenericName": "Estradiol / Dydrogesterone",
+    "Category": "Other",
+    "BrandName": "Femoston 1/10 (grey tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        },
+        {
+          "SubstanceName": "Dydrogesterone",
+          "SubstanceCode": "DYG",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/5523/pil",
+    "Aliases": [
+      "\u82AC\u5417\u901A",
+      "\u82AC\u55CE\u901A",
+      "\u96CC\u4E8C\u9187",
+      "\u5730\u5C48\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "femoston-red-2-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Femoston 2/10 (red tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/5523/pil",
+    "Aliases": [
+      "\u82AC\u5417\u901A",
+      "\u82AC\u55CE\u901A",
+      "\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "femoston-yellow-2-mg-10-mg",
+    "SubstanceCode": null,
+    "GenericName": "Estradiol / Dydrogesterone",
+    "Category": "Other",
+    "BrandName": "Femoston 2/10 (yellow tablet)",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        },
+        {
+          "SubstanceName": "Dydrogesterone",
+          "SubstanceCode": "DYG",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/5523/pil",
+    "Aliases": [
+      "\u82AC\u5417\u901A",
+      "\u82AC\u55CE\u901A",
+      "\u96CC\u4E8C\u9187",
+      "\u5730\u5C48\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "duphaston-10-mg",
+    "SubstanceCode": "DYG",
+    "GenericName": "Dydrogesterone",
+    "Category": "Progestogen",
+    "BrandName": "Duphaston",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Dydrogesterone",
+          "SubstanceCode": "DYG",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/30031/Licence_PA22668-013-001_24092025144450.pdf",
+    "Aliases": [
+      "\u8FBE\u8299\u901A",
+      "\u5730\u5C48\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "androcur-10-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Androcur",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "DE",
+    "LabelSource": "https://www.fachinfo.de/fi/pdf/000128",
+    "Aliases": [
+      "\u5B89\u5F97\u5361",
+      "\u8272\u666E\u9F99",
+      "\u8272\u8C31\u9F99",
+      "\u8272\u666E\u9F8D",
+      "\u8272\u8B5C\u9F8D",
+      "\u5FB7\u8272",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "siterone-100-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Siterone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 100,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/profs/datasheet/s/Siteronetab.pdf",
+    "Aliases": [
+      "\u65B0\u8272",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "huadian-50-mg",
+    "SubstanceCode": "CPA",
+    "GenericName": "Cyproterone acetate",
+    "Category": "Antiandrogen",
+    "BrandName": "Huadian",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://mtf.wiki/hugo-static/documents/huadian-zh.pdf",
+    "Aliases": [
+      "\u534E\u5178",
+      "\u83EF\u5178",
+      "\u56FD\u8272",
+      "\u570B\u8272",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "prostal-25-mg",
+    "SubstanceCode": "CMA",
+    "GenericName": "Chlormadinone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Prostal",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Chlormadinone acetate",
+          "SubstanceCode": "CMA",
+          "Strength": 25,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/files/000272719.pdf",
+    "Aliases": [
+      "\u65E5\u8272",
+      "\u918B\u9178\u6C2F\u5730\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "prostal-l-50-mg",
+    "SubstanceCode": "CMA",
+    "GenericName": "Chlormadinone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Prostal-L",
+    "DosageForm": "Extended-release tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Chlormadinone acetate",
+          "SubstanceCode": "CMA",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/files/000272719.pdf",
+    "Aliases": [
+      "\u65E5\u8272",
+      "\u918B\u9178\u6C2F\u5730\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "spironolactone-20-mg",
+    "SubstanceCode": "SPIRO",
+    "GenericName": "Spironolactone",
+    "Category": "Antiandrogen",
+    "BrandName": "Spironolactone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Spironolactone",
+          "SubstanceCode": "SPIRO",
+          "Strength": 20,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/spiro-tablet/",
+    "Aliases": [
+      "\u87BA\u5185\u916F",
+      "\u87BA\u5167\u916F",
+      "\u5B89\u4F53\u8212\u901A"
+    ]
+  },
+  {
+    "Code": "aldactone-50-mg",
+    "SubstanceCode": "SPIRO",
+    "GenericName": "Spironolactone",
+    "Category": "Antiandrogen",
+    "BrandName": "Aldactone",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Spironolactone",
+          "SubstanceCode": "SPIRO",
+          "Strength": 50,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc",
+    "Aliases": [
+      "\u87BA\u5185\u916F",
+      "\u87BA\u5167\u916F",
+      "\u5B89\u4F53\u8212\u901A"
+    ]
+  },
+  {
+    "Code": "casodex-150-mg",
+    "SubstanceCode": "BICA",
+    "GenericName": "Bicalutamide",
+    "Category": "Antiandrogen",
+    "BrandName": "Casodex",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Bicalutamide",
+          "SubstanceCode": "BICA",
+          "Strength": 150,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/3805/smpc",
+    "Aliases": [
+      "\u5EB7\u58EB\u5F97",
+      "\u53EF\u8607\u591A",
+      "\u6BD4\u5361\u9C81\u80FA",
+      "BICAL"
+    ]
+  },
+  {
+    "Code": "xianju-mpa-2-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Xianju medroxyprogesterone acetate",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://mtf.wiki/hugo-static/images/medicine/medroxyprogesterone/xianju-manual-zh.png",
+    "Aliases": [
+      "\u4ED9\u741A",
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E",
+      "\u5B89\u5BAB\u9EC4\u4F53\u916E"
+    ]
+  },
+  {
+    "Code": "botaivikang-mpa-2-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Botai Weikang",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://db.yaozh.com/instruct/7716935000000113.html",
+    "Aliases": [
+      "\u535A\u6CF0\u7EF4\u5EB7",
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "silian-mpa-250-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Silian medroxyprogesterone acetate",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 250,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://www.yaopinnet.com/sms_pdf/H11021562o.pdf",
+    "Aliases": [
+      "\u521B\u76C8",
+      "\u65AF\u5229\u5B89",
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "farlutal-500-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Farlutal",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 500,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "ES",
+    "LabelSource": "https://cima.aemps.es/cima/dochtml/ft/57258/FT_57258.html",
+    "Aliases": [
+      "\u6CD5\u7984\u8FBE",
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "provera-2-5-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Provera",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 2.5,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a586be28-96af-4fed-a13f-9b94fd4c7405",
+    "Aliases": [
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E",
+      "\u5B89\u5BAB\u9EC4\u4F53\u916E"
+    ]
+  },
+  {
+    "Code": "provera-10-mg",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Provera",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a586be28-96af-4fed-a13f-9b94fd4c7405",
+    "Aliases": [
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E",
+      "\u5B89\u5BAB\u9EC4\u4F53\u916E"
+    ]
+  },
+  {
+    "Code": "evista-60-mg",
+    "SubstanceCode": "RLX",
+    "GenericName": "Raloxifene",
+    "Category": "Serm",
+    "BrandName": "Evista",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Raloxifene",
+          "SubstanceCode": "RLX",
+          "Strength": 60,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fcaaa6dc-74e8-4fb8-800c-5574bf0f8de9",
+    "Aliases": [
+      "\u6613\u7EF4\u7279",
+      "\u96F7\u6D1B\u6614\u82AC",
+      "\u76D0\u9178\u96F7\u6D1B\u6614\u82AC"
+    ]
+  },
+  {
+    "Code": "nolvadex-10-mg",
+    "SubstanceCode": "TAM",
+    "GenericName": "Tamoxifen",
+    "Category": "Serm",
+    "BrandName": "Nolvadex",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Tamoxifen",
+          "SubstanceCode": "TAM",
+          "Strength": 10,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/101401/smpc",
+    "Aliases": [
+      "\u4ED6\u83AB\u6614\u82AC",
+      "\u67B8\u6A7C\u9178\u4ED6\u83AB\u6614\u82AC"
+    ]
+  },
+  {
+    "Code": "nolvadex-d-20-mg",
+    "SubstanceCode": "TAM",
+    "GenericName": "Tamoxifen",
+    "Category": "Serm",
+    "BrandName": "Nolvadex D",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Tamoxifen",
+          "SubstanceCode": "TAM",
+          "Strength": 20,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/101401/smpc",
+    "Aliases": [
+      "\u4ED6\u83AB\u6614\u82AC",
+      "\u67B8\u6A7C\u9178\u4ED6\u83AB\u6614\u82AC"
+    ]
+  },
+  {
+    "Code": "diane-35",
+    "SubstanceCode": null,
+    "GenericName": "Cyproterone acetate / Ethinyl estradiol",
+    "Category": "Other",
+    "BrandName": "Diane-35",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Cyproterone acetate",
+          "SubstanceCode": "CPA",
+          "Strength": 2,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        },
+        {
+          "SubstanceName": "Ethinyl estradiol",
+          "SubstanceCode": "EE",
+          "Strength": 0.035,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CA",
+    "LabelSource": "https://health-products.canada.ca/dpd-bdpp/info?code=53444\u0026lang=eng",
+    "Aliases": [
+      "\u8FBE\u82F1-35",
+      "\u9EDB\u9E97\u5B89",
+      "\u7094\u96CC\u9187",
+      "\u918B\u9178\u73AF\u4E19\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "premarin-0-625-mg",
+    "SubstanceCode": "CEE",
+    "GenericName": "Conjugated estrogens",
+    "Category": "Estrogen",
+    "BrandName": "Premarin",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Conjugated estrogens",
+          "SubstanceCode": "CEE",
+          "Strength": 0.625,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/004782s179lbl.pdf",
+    "Aliases": [
+      "\u500D\u7F8E\u529B",
+      "\u7ED3\u5408\u96CC\u6FC0\u7D20"
+    ]
+  },
+  {
+    "Code": "ovestin-1-mg",
+    "SubstanceCode": "E3",
+    "GenericName": "Estriol",
+    "Category": "Estrogen",
+    "BrandName": "Ovestin",
+    "DosageForm": "Tablet",
+    "Route": "Oral",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estriol",
+          "SubstanceCode": "E3",
+          "Strength": 1,
+          "PerUnit": "Tablet",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/profs/datasheet/o/Ovestintab.pdf",
+    "Aliases": [
+      "\u96CC\u4E09\u9187"
+    ]
+  },
+  {
+    "Code": "oestrogel-pump-0-06-percent",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Oestrogel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 1.25,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 80,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/files/pil.353.pdf",
+    "Aliases": [
+      "\u7231\u65AF\u59A5",
+      "\u611B\u65AF\u59A5",
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "oestrogel-tube-0-06-percent-30-g",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Oestrogel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 30,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/oestrogel/",
+    "Aliases": [
+      "\u7231\u65AF\u59A5",
+      "\u611B\u65AF\u59A5",
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "jianmin-gel-0-06-percent-40-g",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Jianmin",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 40,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://mtf.wiki/hugo-static/images/medicine/gel/jianmin_gel_instructions.jpg",
+    "Aliases": [
+      "\u5065\u6C11",
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "androgel-pump-1-62-percent",
+    "SubstanceCode": "T",
+    "GenericName": "Testosterone",
+    "Category": "Androgen",
+    "BrandName": "AndroGel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 1.25,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone",
+          "SubstanceCode": "T",
+          "Strength": 1.62,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4e8d29b-8707-4d47-e053-2a95a90aecee",
+    "Aliases": [
+      "\u777E\u916E\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "androgel-sachet-40-5-mg",
+    "SubstanceCode": "T",
+    "GenericName": "Testosterone",
+    "Category": "Androgen",
+    "BrandName": "AndroGel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": 2.5,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone",
+          "SubstanceCode": "T",
+          "Strength": 1.62,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4e8d29b-8707-4d47-e053-2a95a90aecee",
+    "Aliases": [
+      "\u777E\u916E\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "oestrogel-tube-0-06-percent-80-g",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Oestrogel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 80,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/oestrogel/",
+    "Aliases": [
+      "\u7231\u65AF\u59A5",
+      "\u611B\u65AF\u59A5",
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "estrogel-pump-0-06-percent-50-g",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "EstroGel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 1.25,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 50,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/021166s018lbl.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "gynokadin-pump-0-06-percent",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Gynokadin",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 1.25,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 80,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "DE",
+    "LabelSource": "https://www.fachinfo.de/fi/pdf/001638/gynokadin-r-dosiergel",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "oestraclin-tube-0-06-percent",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Oestraclin",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 80,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "ES",
+    "LabelSource": "https://cima.aemps.es/cima/dochtml/p/59577/Prospecto_59577.html",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "estrogel-pump-0-06-percent-80-g",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrogel",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 1.25,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 80,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.06,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CA",
+    "LabelSource": "https://pdf.hres.ca/dpd_pm/00072270.PDF",
+    "Aliases": [
+      "Organon Estrogel",
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "estreva-pump-0-1-percent",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estreva",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": 0.5,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": 50,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.1,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "FR",
+    "LabelSource": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63216075/extrait",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "sandrena-sachet-0-5-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Sandrena",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": 0.5,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.1,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/Profs/datasheet/s/SandrenaGel.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "sandrena-sachet-1-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Sandrena",
+    "DosageForm": "Gel",
+    "Route": "TransdermalGel",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": 1,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.1,
+          "PerUnit": "Gram",
+          "IsPercent": true
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "NZ",
+    "LabelSource": "https://www.medsafe.govt.nz/Profs/datasheet/s/SandrenaGel.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u51DD\u80F6"
+    ]
+  },
+  {
+    "Code": "climara-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 3.8,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "Progynova TS",
+      "\u96CC\u4E8C\u9187\u8D34\u7247"
+    ]
+  },
+  {
+    "Code": "estramon-25-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estramon",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 25,
+    "LabelMarket": "DE",
+    "LabelSource": "https://hexal-de.cms.sandoz.com/sites/default/files/pim_assets/hexal_smpc_2579240_doc_de-de.pdf",
+    "Aliases": [
+      "\u5FB7\u56FD\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u5FB7\u570B\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estramon-37-5-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estramon",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 3,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 37.5,
+    "LabelMarket": "DE",
+    "LabelSource": "https://hexal-de.cms.sandoz.com/sites/default/files/pim_assets/hexal_smpc_2579244_doc_de-de.pdf",
+    "Aliases": [
+      "\u5FB7\u56FD\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u5FB7\u570B\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estramon-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estramon",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 4,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "DE",
+    "LabelSource": "https://hexal-de.cms.sandoz.com/sites/default/files/pim_assets/hexal_smpc_2579240_doc_de-de.pdf",
+    "Aliases": [
+      "\u5FB7\u56FD\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u5FB7\u570B\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estramon-75-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estramon",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 6,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 75,
+    "LabelMarket": "DE",
+    "LabelSource": "https://products-sandoz-biz.cms.sandoz.com/sites/default/files/pim_assets/hexal_smpc_3546174_doc_de-de.pdf",
+    "Aliases": [
+      "\u5FB7\u56FD\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u5FB7\u570B\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estramon-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estramon",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 8,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "DE",
+    "LabelSource": "https://hexal-de.cms.sandoz.com/sites/default/files/pim_assets/hexal_smpc_2579240_doc_de-de.pdf",
+    "Aliases": [
+      "\u5FB7\u56FD\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u5FB7\u570B\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estrana-0-09-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrana Tapes",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.09,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650034_2473700S2076_1_23",
+    "Aliases": [
+      "\u4E45\u5149",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8CBC\u7247",
+      "\u30A8\u30B9\u30C8\u30E9\u30FC\u30CA\u30C6\u30FC\u30D7"
+    ]
+  },
+  {
+    "Code": "estrana-0-18-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrana Tapes",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.18,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650034_2473700S2076_1_23",
+    "Aliases": [
+      "\u4E45\u5149",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8CBC\u7247",
+      "\u30A8\u30B9\u30C8\u30E9\u30FC\u30CA\u30C6\u30FC\u30D7"
+    ]
+  },
+  {
+    "Code": "estrana-0-36-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrana Tapes",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.36,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650034_2473700S2076_1_23",
+    "Aliases": [
+      "\u4E45\u5149",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8CBC\u7247",
+      "\u30A8\u30B9\u30C8\u30E9\u30FC\u30CA\u30C6\u30FC\u30D7"
+    ]
+  },
+  {
+    "Code": "estrana-0-72-mg",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estrana Tapes",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.72,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650034_2473700S2076_1_23",
+    "Aliases": [
+      "\u4E45\u5149",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u65E5\u672C\u96CC\u4E8C\u9187\u8CBC\u7247",
+      "\u30A8\u30B9\u30C8\u30E9\u30FC\u30CA\u30C6\u30FC\u30D7"
+    ]
+  },
+  {
+    "Code": "climara-25-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 25,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "climara-37-5-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2.85,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 37.5,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "climara-60-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 4.55,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 60,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "climara-75-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 5.7,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 75,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "climara-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Climara",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 7.6,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e9702c4-f2d7-4ea8-b6e8-7dca31671864",
+    "Aliases": [
+      "Progynova TS",
+      "\u96CC\u4E8C\u9187\u8D34\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 4,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/019081s043lbl.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 8,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/019081s043lbl.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-mx-25-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm MX",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.75,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 25,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/files/pil.5838.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-mx-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm MX",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1.5,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/files/pil.5838.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-mx-75-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm MX",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 2.25,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 75,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/files/pil.5838.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estraderm-mx-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estraderm MX",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 3,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/files/pil.5838.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estradot-25-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estradot",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.39,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 25,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/22611/e3dadfc9-2df8-44c1-9f91-df6d5ece5940.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estradot-37-5-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estradot",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.585,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 37.5,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/22611/e3dadfc9-2df8-44c1-9f91-df6d5ece5940.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estradot-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estradot",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 0.78,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/22611/e3dadfc9-2df8-44c1-9f91-df6d5ece5940.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estradot-75-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estradot",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1.17,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 75,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/22611/e3dadfc9-2df8-44c1-9f91-df6d5ece5940.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "estradot-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Estradot",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1.56,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "IE",
+    "LabelSource": "https://assets.hpra.ie/products/Human/22611/e3dadfc9-2df8-44c1-9f91-df6d5ece5940.pdf",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "evorel-25-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Evorel",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 1.55,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 25,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/medicine/44641/spc",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "evorel-50-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Evorel",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 3.10,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 50,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/medicine/44641/spc",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "evorel-75-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Evorel",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 4.65,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 75,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/medicine/44641/spc",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "evorel-100-mcg-per-day",
+    "SubstanceCode": "E2",
+    "GenericName": "Estradiol",
+    "Category": "Estrogen",
+    "BrandName": "Evorel",
+    "DosageForm": "Patch",
+    "Route": "TransdermalPatch",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol",
+          "SubstanceCode": "E2",
+          "Strength": 6.20,
+          "PerUnit": "Patch",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": 100,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/medicine/44641/spc",
+    "Aliases": [
+      "\u96CC\u4E8C\u9187\u8D34\u7247",
+      "\u96CC\u4E8C\u9187\u8CBC\u7247"
+    ]
+  },
+  {
+    "Code": "progynon-depot-10-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Progynon-Depot",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 1,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 10,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.info.pmda.go.jp/go/interview/1/670109_2473402A2059_1_006_1F.pdf",
+    "Aliases": [
+      "\u65E5\u96CC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "delestrogen-10-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Delestrogen",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 10,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e8f94df9-0692-4462-a7f0-fe019a0a3f07",
+    "Aliases": [
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "delestrogen-20-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Delestrogen",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 20,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e8f94df9-0692-4462-a7f0-fe019a0a3f07",
+    "Aliases": [
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "delestrogen-40-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Delestrogen",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 40,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e8f94df9-0692-4462-a7f0-fe019a0a3f07",
+    "Aliases": [
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "depo-estradiol-5-mg-per-ml",
+    "SubstanceCode": "EC",
+    "GenericName": "Estradiol cypionate",
+    "Category": "Estrogen",
+    "BrandName": "Depo-Estradiol",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol cypionate",
+          "SubstanceCode": "EC",
+          "Strength": 5,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a4229fd-fecd-4ac1-9c4f-6d442533457f",
+    "Aliases": [
+      "\u73AF\u620A\u4E19\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "zoladex-3-6-mg",
+    "SubstanceCode": "GOS",
+    "GenericName": "Goserelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Zoladex",
+    "DosageForm": "Implant",
+    "Route": "Implant",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Goserelin",
+          "SubstanceCode": "GOS",
+          "Strength": 3.6,
+          "PerUnit": "Implant",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019726s076lbl020515s013lbl.pdf",
+    "Aliases": [
+      "\u8BFA\u96F7\u5F97",
+      "\u6208\u820D\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "depo-testosterone-100-mg-per-ml",
+    "SubstanceCode": "TC",
+    "GenericName": "Testosterone cypionate",
+    "Category": "Androgen",
+    "BrandName": "Depo-Testosterone",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 10,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone cypionate",
+          "SubstanceCode": "TC",
+          "Strength": 100,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfbb53d4-b868-4a28-8436-f9112eb01c39",
+    "Aliases": [
+      "\u73AF\u620A\u4E19\u9178\u777E\u916E"
+    ]
+  },
+  {
+    "Code": "depo-testosterone-200-mg-per-ml",
+    "SubstanceCode": "TC",
+    "GenericName": "Testosterone cypionate",
+    "Category": "Androgen",
+    "BrandName": "Depo-Testosterone",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone cypionate",
+          "SubstanceCode": "TC",
+          "Strength": 200,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfbb53d4-b868-4a28-8436-f9112eb01c39",
+    "Aliases": [
+      "\u73AF\u620A\u4E19\u9178\u777E\u916E"
+    ]
+  },
+  {
+    "Code": "xyosted-50-mg-per-0-5-ml",
+    "SubstanceCode": "TE",
+    "GenericName": "Testosterone enanthate",
+    "Category": "Androgen",
+    "BrandName": "Xyosted",
+    "DosageForm": "Injection solution",
+    "Route": "SubcutaneousInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 0.5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone enanthate",
+          "SubstanceCode": "TE",
+          "Strength": 100,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8a3d204c-be26-49e0-8599-0ac12a272e81",
+    "Aliases": [
+      "\u5E9A\u9178\u777E\u916E"
+    ]
+  },
+  {
+    "Code": "nebido-1000-mg-per-4-ml",
+    "SubstanceCode": "TU",
+    "GenericName": "Testosterone undecanoate",
+    "Category": "Androgen",
+    "BrandName": "Nebido",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 4,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Testosterone undecanoate",
+          "SubstanceCode": "TU",
+          "Strength": 250,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "GB",
+    "LabelSource": "https://www.medicines.org.uk/emc/product/14631/smpc",
+    "Aliases": [
+      "\u5341\u4E00\u9178\u777E\u916E"
+    ]
+  },
+  {
+    "Code": "pelanin-depot-5-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Pelanin Depot",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 1,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 5,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://mtf.wiki/hugo-static/documents/pelanin.pdf",
+    "Aliases": [
+      "\u6301\u7530\u65E5\u96CC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "pelanin-depot-10-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Pelanin Depot",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 1,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 10,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://mtf.wiki/hugo-static/documents/pelanin.pdf",
+    "Aliases": [
+      "\u6301\u7530\u65E5\u96CC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "american-regent-ev-20-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "American Regent estradiol valerate",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 20,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://mtf.wiki/hugo-static/documents/generic-ev.pdf",
+    "Aliases": [
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "american-regent-ev-40-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "American Regent estradiol valerate",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 5,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 40,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://mtf.wiki/hugo-static/documents/generic-ev.pdf",
+    "Aliases": [
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "estraproval-depot-10-mg-per-ml",
+    "SubstanceCode": "EV",
+    "GenericName": "Estradiol valerate",
+    "Category": "Estrogen",
+    "BrandName": "Estraproval Depot",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 1,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol valerate",
+          "SubstanceCode": "EV",
+          "Strength": 10,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "IN",
+    "LabelSource": "https://tfsci.mtf.wiki/zh-cn/misc/estraproval-depot/",
+    "Aliases": [
+      "\u5370\u96CC",
+      "\u620A\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "estradiol-benzoate-2-mg-per-ml",
+    "SubstanceCode": "EB",
+    "GenericName": "Estradiol benzoate",
+    "Category": "Estrogen",
+    "BrandName": "Estradiol benzoate injection",
+    "DosageForm": "Injection solution",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": 1,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Estradiol benzoate",
+          "SubstanceCode": "EB",
+          "Strength": 2,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CN",
+    "LabelSource": "https://www.dayi.org.cn/drug/1143814",
+    "Aliases": [
+      "\u82EF\u7532\u9178\u96CC\u4E8C\u9187"
+    ]
+  },
+  {
+    "Code": "medroxyprogesterone-150-mg-per-ml",
+    "SubstanceCode": "MPA",
+    "GenericName": "Medroxyprogesterone acetate",
+    "Category": "Progestogen",
+    "BrandName": "Medroxyprogesterone acetate",
+    "DosageForm": "Injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Medroxyprogesterone acetate",
+          "SubstanceCode": "MPA",
+          "Strength": 150,
+          "PerUnit": "Ml",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fda1aa8a-5739-482a-b4f6-9741ef4d9977",
+    "Aliases": [
+      "\u918B\u9178\u7532\u7F9F\u5B55\u916E"
+    ]
+  },
+  {
+    "Code": "trelstar-3-75-mg",
+    "SubstanceCode": "TRIP",
+    "GenericName": "Triptorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Trelstar",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Triptorelin",
+          "SubstanceCode": "TRIP",
+          "Strength": 3.75,
+          "PerUnit": "Vial",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021288s047lbl.pdf",
+    "Aliases": [
+      "\u66F2\u666E\u745E\u6797",
+      "\u5E15\u83AB\u9178\u66F2\u666E\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "trelstar-11-25-mg",
+    "SubstanceCode": "TRIP",
+    "GenericName": "Triptorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Trelstar",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Triptorelin",
+          "SubstanceCode": "TRIP",
+          "Strength": 11.25,
+          "PerUnit": "Vial",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021288s047lbl.pdf",
+    "Aliases": [
+      "\u66F2\u666E\u745E\u6797",
+      "\u5E15\u83AB\u9178\u66F2\u666E\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "trelstar-22-5-mg",
+    "SubstanceCode": "TRIP",
+    "GenericName": "Triptorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Trelstar",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Triptorelin",
+          "SubstanceCode": "TRIP",
+          "Strength": 22.5,
+          "PerUnit": "Vial",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "US",
+    "LabelSource": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021288s047lbl.pdf",
+    "Aliases": [
+      "\u66F2\u666E\u745E\u6797",
+      "\u5E15\u83AB\u9178\u66F2\u666E\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "lupron-depot-3-75-mg",
+    "SubstanceCode": "LEUP",
+    "GenericName": "Leuprorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Lupron Depot",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Leuprorelin",
+          "SubstanceCode": "LEUP",
+          "Strength": 3.75,
+          "PerUnit": "Syringe",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CA",
+    "LabelSource": "https://www.abbvie.ca/content/dam/abbvie-dotcom/ca/en/documents/products/LUPRON_DEPOT_PM_EN.pdf",
+    "Aliases": [
+      "\u4EAE\u4E19\u745E\u6797",
+      "\u918B\u9178\u4EAE\u4E19\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "lupron-depot-11-25-mg",
+    "SubstanceCode": "LEUP",
+    "GenericName": "Leuprorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Lupron Depot",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "IntramuscularInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Leuprorelin",
+          "SubstanceCode": "LEUP",
+          "Strength": 11.25,
+          "PerUnit": "Syringe",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "CA",
+    "LabelSource": "https://www.abbvie.ca/content/dam/abbvie-dotcom/ca/en/documents/products/LUPRON_DEPOT_PM_EN.pdf",
+    "Aliases": [
+      "\u4EAE\u4E19\u745E\u6797",
+      "\u918B\u9178\u4EAE\u4E19\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "leuplin-3-75-mg",
+    "SubstanceCode": "LEUP",
+    "GenericName": "Leuprorelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Leuplin",
+    "DosageForm": "Powder for injection suspension",
+    "Route": "SubcutaneousInjection",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Leuprorelin",
+          "SubstanceCode": "LEUP",
+          "Strength": 3.75,
+          "PerUnit": "Vial",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "JP",
+    "LabelSource": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400256_2499407D1031_1_08",
+    "Aliases": [
+      "\u4EAE\u4E19\u745E\u6797",
+      "\u918B\u9178\u4EAE\u4E19\u745E\u6797",
+      "GnRH"
+    ]
+  },
+  {
+    "Code": "zoladex-10-8-mg",
+    "SubstanceCode": "GOS",
+    "GenericName": "Goserelin",
+    "Category": "GnrhAgonist",
+    "BrandName": "Zoladex",
+    "DosageForm": "Implant",
+    "Route": "Implant",
+    "Formulation": {
+      "VehicleOrBase": null,
+      "Notes": null,
+      "GramsPerPump": null,
+      "MlPerPump": null,
+      "GramsPerSachet": null,
+      "ContainerVolumeMl": null,
+      "ContainerWeightGrams": null,
+      "Ingredients": [
+        {
+          "SubstanceName": "Goserelin",
+          "SubstanceCode": "GOS",
+          "Strength": 10.8,
+          "PerUnit": "Implant",
+          "IsPercent": false
+        }
+      ]
+    },
+    "PatchReleaseMcgPerDay": null,
+    "LabelMarket": "DE",
+    "LabelSource": "https://www.fachinfo.de/fi/pdf/007801",
+    "Aliases": [
+      "\u8BFA\u96F7\u5F97",
+      "\u6208\u820D\u745E\u6797",
+      "GnRH"
+    ]
+  }
+]

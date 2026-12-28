@@ -1,0 +1,151 @@
+import Foundation
+import HRTDBDomain
+
+private func index<T: Identifiable>(_ rows: [T]) throws -> [UUID: T] where T.ID == UUID {
+  var map = [UUID: T]()
+  for row in rows {
+    guard row.id != .zero, map.updateValue(row, forKey: row.id) == nil else {
+      throw HRTError.invalidReference
+    }
+  }
+  return map
+}
+extension DataSnapshot {
+  public func validate() throws {
+    let v = generalVersion
+    guard v == GeneralVersion(), (v.tag?.utf16.count ?? 0) <= 64, (v.hash?.utf16.count ?? 0) <= 256,
+      (v.build?.utf16.count ?? 0) <= 128, (v.comment?.utf16.count ?? 0) <= 1024
+    else { throw HRTError.unsupportedVersion }
+    let owners = try index(profiles)
+    func owned<T: Identifiable>(_ rows: [T], _ key: KeyPath<T, UUID>) throws -> [UUID: T]
+    where T.ID == UUID {
+      guard rows.allSatisfy({ owners[$0[keyPath: key]] != nil }) else {
+        throw HRTError.invalidReference
+      }
+      return try index(rows)
+    }
+    let meds = try owned(medications, \.profileId)
+    let lots = try owned(inventoryLots, \.profileId)
+    let logs = try owned(medicationLogs, \.profileId)
+    let plans = try owned(medicationPlans, \.profileId)
+    let doses = try index(medicationPlans.flatMap(\.doses))
+    let reports = try owned(labReports, \.profileId)
+    let items = try index(labReports.flatMap(\.items))
+    let markers = try index(labMarkers)
+    let journals = try owned(journalRecords, \.profileId)
+    let events = try owned(medicalEvents, \.profileId)
+    let definitions = try owned(symptomDefinitions, \.profileId)
+    _ = try owned(bodyMeasurementRecords, \.profileId)
+    _ = try owned(generalMeasurementRecords, \.profileId)
+    _ = try owned(symptomRecords, \.profileId)
+    _ = try owned(personalPkModels, \.profileId)
+    _ = try index(personalPkModels.flatMap(\.parameters))
+    _ = try index(personalPkModels.flatMap(\.observations))
+    _ = try index(attachments)
+    for medication in medications { try medication.compoundInfo?.validate() }
+    for p in medicationPlans {
+      for d in p.doses {
+        guard d.planId == p.id, meds[d.medicationId]?.profileId == p.profileId, d.quantity > 0,
+          d.intervalDays >= 1
+        else { throw HRTError.invalidReference }
+      }
+    }
+    for lot in inventoryLots {
+      guard meds[lot.medicationId]?.profileId == lot.profileId else {
+        throw HRTError.invalidReference
+      }
+      _ = try lot.remaining
+    }
+    for m in labMarkers {
+      guard m.isBuiltIn == (m.profileId == nil), m.profileId.map({ owners[$0] != nil }) ?? true
+      else { throw HRTError.invalidReference }
+    }
+    func validMarker(_ id: UUID, _ profile: UUID) -> Bool {
+      markers[id].map { $0.isBuiltIn || $0.profileId == profile } ?? false
+    }
+    for r in labReports {
+      guard r.items.allSatisfy({ $0.reportId == r.id && validMarker($0.markerId, r.profileId) })
+      else { throw HRTError.invalidReference }
+    }
+    for model in personalPkModels {
+      guard meds[model.medicationId]?.profileId == model.profileId,
+        validMarker(model.markerId, model.profileId),
+        model.parameters.allSatisfy({ $0.modelId == model.id })
+      else { throw HRTError.invalidReference }
+      for o in model.observations {
+        guard o.modelId == model.id, let item = items[o.labItemId],
+          reports[item.reportId]?.profileId == model.profileId
+        else { throw HRTError.invalidReference }
+      }
+    }
+    for s in symptomRecords {
+      guard definitions[s.symptomDefinitionId]?.profileId == s.profileId,
+        s.journalRecordId.map({ journals[$0]?.profileId == s.profileId }) ?? true
+      else { throw HRTError.invalidReference }
+    }
+    for a in attachments {
+      guard !a.content.isEmpty,
+        [a.labReportId, a.medicationId, a.journalRecordId, a.medicalEventId].compactMap({ $0 })
+          .count == 1,
+        a.labReportId.flatMap({ reports[$0] }) != nil || a.medicationId.flatMap({ meds[$0] }) != nil
+          || a.journalRecordId.flatMap({ journals[$0] }) != nil
+          || a.medicalEventId.flatMap({ events[$0] }) != nil
+      else { throw HRTError.invalidReference }
+    }
+    var removed = Set<UUID>()
+    for l in medicationLogs {
+      let active = l.status == .completed && !l.removal
+      guard (l.snapshot != nil) == active,
+        l.snapshot.map({ $0.medicationId == l.medicationId }) ?? true
+      else { throw HRTError.invalidDose }
+      try l.snapshot?.formulation?.validate()
+      if active, l.route == .sublingual, (l.sublingualDurationMinutes ?? 0) <= 0 {
+        throw HRTError.invalidDose
+      }
+      if active, l.route == .transdermalGel, (l.administrationSite?.trimmed ?? "").isEmpty {
+        throw HRTError.invalidDose
+      }
+      if let id = l.medicationId {
+        guard meds[id]?.profileId == l.profileId else { throw HRTError.invalidReference }
+      } else {
+        try l.requireDirect()
+        guard !l.isDoseUnknown, let snapshot = l.snapshot, snapshot.quantity == l.dose,
+          snapshot.unit == l.doseUnit, !snapshot.ingredients.isEmpty,
+          snapshot.ingredients.allSatisfy({ ($0.compoundMassMg ?? 0) > 0 })
+        else { throw HRTError.invalidDose }
+        _ = try snapshot.withDose(l.dose, unit: l.doseUnit)
+      }
+      if let id = l.inventoryLotId {
+        guard active, let lot = lots[id], lot.profileId == l.profileId,
+          lot.medicationId == l.medicationId
+        else { throw HRTError.invalidReference }
+      }
+      if let id = l.planDoseId {
+        guard let d = doses[id], plans[d.planId]?.profileId == l.profileId,
+          d.medicationId == l.medicationId
+        else { throw HRTError.invalidReference }
+      }
+      guard l.removal == (l.startEventId != nil) else { throw HRTError.invalidReference }
+      if let id = l.startEventId {
+        guard let start = logs[id], start.profileId == l.profileId,
+          start.medicationId == l.medicationId,
+          start.eventType == (l.eventType == .patchRemoved ? .patchApplied : .implantInserted),
+          removed.insert(id).inserted
+        else { throw HRTError.invalidReference }
+      }
+    }
+  }
+  public mutating func save(_ log: MedicationLog) throws {
+    var row = log
+    let medication = row.medicationId.flatMap { id in medications.first { $0.id == id } }
+    try row.captureDose(medication)
+    var copy = self
+    if let i = copy.medicationLogs.firstIndex(where: { $0.id == row.id }) {
+      copy.medicationLogs[i] = row
+    } else {
+      copy.medicationLogs.append(row)
+    }
+    try copy.validate()
+    self = copy
+  }
+}
