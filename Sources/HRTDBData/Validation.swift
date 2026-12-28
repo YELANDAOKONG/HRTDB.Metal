@@ -12,10 +12,8 @@ private func index<T: Identifiable>(_ rows: [T]) throws -> [UUID: T] where T.ID 
 }
 extension DataSnapshot {
   public func validate() throws {
-    let v = generalVersion
-    guard v == GeneralVersion(), (v.tag?.utf16.count ?? 0) <= 64, (v.hash?.utf16.count ?? 0) <= 256,
-      (v.build?.utf16.count ?? 0) <= 128, (v.comment?.utf16.count ?? 0) <= 1024
-    else { throw HRTError.unsupportedVersion }
+    try generalVersion.validate()
+    guard generalVersion == GeneralVersion() else { throw HRTError.unsupportedVersion }
     let owners = try index(profiles)
     func owned<T: Identifiable>(_ rows: [T], _ key: KeyPath<T, UUID>) throws -> [UUID: T]
     where T.ID == UUID {

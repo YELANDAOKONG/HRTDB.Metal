@@ -40,6 +40,18 @@ extension IngredientDose {
   }
 }
 extension DoseSnapshot {
+  fileprivate init(product p: Medication) {
+    self.init(
+      medicationId: p.id, genericName: p.genericName, brandName: p.brandName,
+      substanceCode: p.substanceCode, productCode: p.productCode, dosageForm: p.dosageForm,
+      isCompounded: p.isCompounded, formulation: p.compoundInfo,
+      patchReleaseMcgPerDay: p.patchReleaseMcgPerDay)
+  }
+  public static func capture(_ product: Medication, quantity: Decimal?, unit: MedicationDoseUnit?)
+    throws -> Self
+  {
+    try Self(product: product).withDose(quantity, unit: unit)
+  }
   public func withDose(_ amount: Decimal?, unit u: MedicationDoseUnit?) throws -> Self {
     guard (amount == nil) == (u == nil), (amount ?? 1) > 0 else { throw HRTError.invalidDose }
     try formulation?.validate()
@@ -136,11 +148,7 @@ extension MedicationLog {
     if let snapshot, snapshot.medicationId == p.id {
       original = snapshot
     } else {
-      original = DoseSnapshot(
-        medicationId: p.id, genericName: p.genericName, brandName: p.brandName,
-        substanceCode: p.substanceCode, productCode: p.productCode, dosageForm: p.dosageForm,
-        isCompounded: p.isCompounded, formulation: p.compoundInfo,
-        patchReleaseMcgPerDay: p.patchReleaseMcgPerDay)
+      original = DoseSnapshot(product: p)
     }
     snapshot = try original.withDose(dose, unit: doseUnit)
     if eventType == .patchApplied, patchReleaseMcgPerDay == nil {

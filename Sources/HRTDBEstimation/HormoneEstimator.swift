@@ -17,6 +17,8 @@ public struct ConcentrationEstimate: Sendable {
     usesPlannedWear: Bool
 }
 public struct EstimationResult: Sendable {
+  public var modelVersion: String { "1.2.0" }
+  public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit { request.hormone == .estradiol ? .pgPerMl : .ngPerDl }
   public internal(set) var calibrationStatus = CalibrationStatus.notRequested,

@@ -2,30 +2,52 @@ import Foundation
 
 extension LengthUnit {
   public func convert(_ v: Decimal, to: Self) -> Decimal {
-    self == to ? v : self == .inch ? v * 2.54 : v / 2.54
+    self == to
+      ? v
+      : self == .inch
+        ? v * Decimal(sign: .plus, exponent: -2, significand: 254)
+        : v / Decimal(sign: .plus, exponent: -2, significand: 254)
   }
 }
 extension MassUnit {
   public func convert(_ v: Decimal, to: Self) -> Decimal {
-    let factor: Decimal = 2.20462262184878
+    let factor: Decimal = Decimal(sign: .plus, exponent: -14, significand: 220_462_262_184_878)
     return self == to ? v : self == .kilogram ? v * factor : v / factor
   }
 }
 extension GeneralMeasurementUnit {
+  public func canConvert(to target: Self) -> Bool { (try? convert(1, to: target)) != nil }
   public func convert(_ v: Decimal, to: Self) throws -> Decimal {
     if self == to { return v }
     switch (self, to) {
-    case (.mmhg, .kPa): return v * 101.325 / 760
-    case (.kPa, .mmhg): return v * 760 / 101.325
+    case (.mmhg, .kPa): return v * Decimal(sign: .plus, exponent: -3, significand: 101325) / 760
+    case (.kPa, .mmhg): return v * 760 / Decimal(sign: .plus, exponent: -3, significand: 101325)
     case (.celsius, .fahrenheit): return v * 9 / 5 + 32
     case (.fahrenheit, .celsius): return (v - 32) * 5 / 9
-    case (.mmolPerL, .mgPerDl): return v * 18.0156
-    case (.mgPerDl, .mmolPerL): return v / 18.0156
+    case (.mmolPerL, .mgPerDl): return v * Decimal(sign: .plus, exponent: -4, significand: 180156)
+    case (.mgPerDl, .mmolPerL): return v / Decimal(sign: .plus, exponent: -4, significand: 180156)
     default: throw HRTError.incompatibleUnits
     }
   }
 }
+// Decimal literals pass through Double. Specify the label digits and scale explicitly.
+public enum MolecularWeights {
+  public static let estradiol: Decimal = Decimal(sign: .plus, exponent: -2, significand: 27238),
+    estrone: Decimal = Decimal(sign: .plus, exponent: -2, significand: 27037),
+    estriol: Decimal = Decimal(sign: .plus, exponent: -2, significand: 28838),
+    testosterone: Decimal = Decimal(sign: .plus, exponent: -2, significand: 28842)
+  public static let dht: Decimal = Decimal(sign: .plus, exponent: -2, significand: 29044),
+    dhea: Decimal = Decimal(sign: .plus, exponent: -2, significand: 28842),
+    dheaS: Decimal = Decimal(sign: .plus, exponent: -2, significand: 36850),
+    progesterone: Decimal = Decimal(sign: .plus, exponent: -2, significand: 31446),
+    cortisol: Decimal = Decimal(sign: .plus, exponent: -2, significand: 36246),
+    aldosterone: Decimal = Decimal(sign: .plus, exponent: -2, significand: 36044)
+}
+public enum ClinicalIUFactors { public static let prolactin: Decimal = 21200 }
 extension LabUnit {
+  public func canConvertDirectly(to target: Self) -> Bool {
+    self == target || (scale != nil && scale?.0 == target.scale?.0)
+  }
   private enum Dimension { case mass, moles, activity }
   private var scale: (Dimension, Int)? {
     switch self {
@@ -55,26 +77,36 @@ extension LabUnit {
     _ v: Decimal, to: Self, molecularWeight: Decimal? = nil, iuPerGram: Decimal? = nil
   ) throws -> Decimal {
     if self == to { return v }
-    guard let (a, x) = scale, let (b, y) = to.scale else { throw HRTError.incompatibleUnits }
+    guard (molecularWeight ?? 1) > 0, (iuPerGram ?? 1) > 0, let (a, x) = scale,
+      let (b, y) = to.scale
+    else { throw HRTError.incompatibleUnits }
     let n = v * Decimal(sign: .plus, exponent: x - y, significand: 1)
     if a == b { return n }
-    func grams(_ unit: Dimension) throws -> Decimal {
-      switch unit {
-      case .mass: return 1
-      case .moles: if let molecularWeight, molecularWeight > 0 { return molecularWeight }
-      case .activity: if let iuPerGram, iuPerGram > 0 { return 1 / iuPerGram }
-      }
-      throw HRTError.incompatibleUnits
+    switch (a, b) {
+    case (.mass, .moles): if let molecularWeight { return n / molecularWeight }
+    case (.moles, .mass): if let molecularWeight { return n * molecularWeight }
+    case (.mass, .activity): if let iuPerGram { return n * iuPerGram }
+    case (.activity, .mass): if let iuPerGram { return n / iuPerGram }
+    default: break
     }
-    return try n * grams(a) / grams(b)
+    throw HRTError.incompatibleUnits
   }
 }
 extension HormoneMass {
   public static func find(_ code: String?) -> Self? {
     let weights: [String: Decimal] = [
-      "E1": 270.37, "E2": 272.38, "E3": 288.38, "P4": 314.46, "T": 288.42, "EB": 376.5, "EV": 356.5,
-      "EC": 396.58, "EN": 384.56, "EEN": 384.56, "EU": 440.7, "TC": 412.61, "TE": 400.59,
-      "TU": 456.7,
+      "E1": MolecularWeights.estrone, "E2": MolecularWeights.estradiol,
+      "E3": MolecularWeights.estriol, "P4": MolecularWeights.progesterone,
+      "T": MolecularWeights.testosterone,
+      "EB": Decimal(sign: .plus, exponent: -1, significand: 3765),
+      "EV": Decimal(sign: .plus, exponent: -1, significand: 3565),
+      "EC": Decimal(sign: .plus, exponent: -2, significand: 39658),
+      "EN": Decimal(sign: .plus, exponent: -2, significand: 38456),
+      "EEN": Decimal(sign: .plus, exponent: -2, significand: 38456),
+      "EU": Decimal(sign: .plus, exponent: -1, significand: 4407),
+      "TC": Decimal(sign: .plus, exponent: -2, significand: 41261),
+      "TE": Decimal(sign: .plus, exponent: -2, significand: 40059),
+      "TU": Decimal(sign: .plus, exponent: -1, significand: 4567),
     ]
     guard let key = code?.normalized, let w = weights[key] else { return nil }
     let parent =

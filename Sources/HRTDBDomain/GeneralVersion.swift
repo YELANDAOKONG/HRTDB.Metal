@@ -45,7 +45,14 @@ public struct GeneralVersion: Codable, Sendable, Equatable {
     case comment = "Comment"
   }
 }
-extension GeneralVersion: Comparable {
+extension GeneralVersion: Comparable, Hashable {
+  public func hash(into hasher: inout Hasher) { hasher.combine(components) }
+  public func validate() throws {
+    guard components.allSatisfy({ $0 >= 0 }), (tag?.utf16.count ?? 0) <= 64,
+      (hash?.utf16.count ?? 0) <= 256, (build?.utf16.count ?? 0) <= 128,
+      (comment?.utf16.count ?? 0) <= 1024
+    else { throw HRTError.unsupportedVersion }
+  }
   private var components: [Int32] { [major, minor, patch, revision] }
   public static func == (a: Self, b: Self) -> Bool { a.components == b.components }
   public static func < (a: Self, b: Self) -> Bool {
@@ -53,6 +60,7 @@ extension GeneralVersion: Comparable {
   }
   public enum Component: Int, Sendable { case major, minor, patch, revision }
   public func incrementing(_ component: Component) throws -> Self {
+    try validate()
     var v = self
     var c = components
     let i = component.rawValue

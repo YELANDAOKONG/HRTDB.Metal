@@ -39,7 +39,9 @@ extension EstimationResult {
     else { return diagnostic(.nonQuantitativeResult) }
     guard let source = item.unit,
       let value = try? source.convert(
-        n, to: unit, molecularWeight: request.hormone == .estradiol ? 272.38 : 288.42
+        n, to: unit,
+        molecularWeight: request.hormone == .estradiol
+          ? MolecularWeights.estradiol : MolecularWeights.testosterone
       ).scalar
     else { return diagnostic(.unsupportedUnit) }
     guard value > request.baseline ?? 0 else { return diagnostic(.atOrBelowBaseline, value) }
