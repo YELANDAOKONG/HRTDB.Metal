@@ -113,13 +113,29 @@ func completeDataset() throws -> DataSnapshot {
   #expect(result.snapshot.profiles.count == 1)
 }
 
-@Test func residualCompatibility() throws {
+@Test(arguments: DataFormat.allCases)
+func residualCompatibility(_ format: DataFormat) throws {
+  var snapshot = try completeDataset()
+  for predicted in [Decimal(36), 37, 38] {
+    snapshot.personalPkModels[0].observations[0].predicted = predicted
+    let draft = try HrtDbData.export(snapshot, format: format, compatibility: .protocolDraft)
+    #expect(try HrtDbData.export(snapshot, format: format) == draft)
+    #expect(try HrtDbData.decode(draft, format: format) == snapshot)
+    #expect(draft.range(of: Data("Residual".utf8)) != nil)
+  }
+}
+
+@Test func residualImportUsesFitValues() throws {
   let snapshot = try completeDataset()
-  let draft = try HrtDbData.export(snapshot, compatibility: .protocolDraft)
-  #expect(!String(decoding: draft, as: UTF8.self).contains("\"Residual\""))
-  #expect(try HrtDbData.decode(draft) == snapshot)
   let text = String(decoding: try HrtDbData.export(snapshot), as: UTF8.self)
-  #expect(text.contains("\"Residual\":1"))
-  let wrong = text.replacingOccurrences(of: "\"Residual\":1", with: "\"Residual\":2")
-  #expect(throws: HRTError.invalidDocument) { try HrtDbData.decode(Data(wrong.utf8)) }
+  let field = #""Residual":1"#
+  #expect(text.contains(field))
+  for bad in ["", #""Residual":null,"#, #""Residual":"1","#] {
+    let invalid = text.replacingOccurrences(of: field + ",", with: bad)
+    #expect(throws: HRTError.invalidDocument) { try HrtDbData.decode(Data(invalid.utf8)) }
+  }
+  let wrong = text.replacingOccurrences(of: field, with: #""Residual":2"#)
+  let decoded = try HrtDbData.decode(Data(wrong.utf8))
+  #expect(decoded.personalPkModels[0].observations[0].residual == 1)
+  #expect(try HrtDbData.export(decoded) == Data(text.utf8))
 }

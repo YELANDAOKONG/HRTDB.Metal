@@ -87,23 +87,19 @@ struct WireParser {
   let bytes: [UInt8]
   var i = 0
   var emitResidual = false
-  // Newtonsoft includes the read-only Residual property in its contract.
-  // The draft omits it. Always derive it from observed and predicted values.
   func object(_ fields: [String: Wire], type: String) throws -> Wire {
-    guard type == "PkObservation", emitResidual || fields["Residual"] != nil else {
+    guard type == "PkObservation" else { return .object(fields) }
+    if !emitResidual {
+      // Match the .NET contract. The field must be a decimal, but the model
+      // computes its own residual from the recorded fit values.
+      guard case .decimal = fields["Residual"] else { throw HRTError.invalidDocument }
       return .object(fields)
     }
     guard case .decimal(let a) = fields["Observed"], case .decimal(let b) = fields["Predicted"],
       let observed = Decimal(string: a), let predicted = Decimal(string: b)
     else { throw HRTError.invalidDocument }
-    let difference = observed - predicted
-    if let supplied = fields["Residual"] {
-      guard case .decimal(let text) = supplied, Decimal(string: text) == difference else {
-        throw HRTError.invalidDocument
-      }
-    }
     var result = fields
-    if emitResidual { result["Residual"] = try Wire.numeric(difference.description, "Decimal") }
+    result["Residual"] = try Wire.numeric((observed - predicted).description, "Decimal")
     return .object(result)
   }
   init(_ data: Data) { bytes = Array(data) }

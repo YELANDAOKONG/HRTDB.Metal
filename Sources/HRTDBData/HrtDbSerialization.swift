@@ -1,7 +1,7 @@
 import Foundation
 import HRTDBDomain
 
-/// The .NET reader requires the computed Residual field that the protocol draft omits.
+/// Both options use the same wire schema as the current .NET implementation.
 public enum ExportCompatibility: Sendable { case dotNet, protocolDraft }
 
 /// Serializes individual protocol objects. Use HrtDbData to validate relationships
@@ -13,11 +13,11 @@ public enum HrtDbSerialization {
     return name
   }
   public static func encode<T: Encodable>(
-    _ value: T, format: DataFormat = .json, compatibility: ExportCompatibility = .dotNet
+    _ value: T, format: DataFormat = .json, compatibility _: ExportCompatibility = .dotNet
   ) throws -> Data {
     let name = try root(T.self)
     var parser = WireParser(try JSONEncoder().encode(value))
-    parser.emitResidual = compatibility == .dotNet
+    parser.emitResidual = true
     return try parser.document(root: name).encoded(format)
   }
   public static func decode<T: Decodable>(

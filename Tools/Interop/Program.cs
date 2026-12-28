@@ -35,5 +35,24 @@ Send(signer.GenerateSignature());
 foreach(var format in new[]{ DataFormat.Json, DataFormat.Yaml, DataFormat.Bson }) {
     var credentials = DataEncryptionCredentials.FromPassword("test-only-密码");
     var snapshot = HrtDbData.Import(Receive(),format,credentials);
+    if (format == DataFormat.Json)
+    {
+        var plain = HrtDbData.Export(snapshot, format);
+        var root = System.Text.Json.Nodes.JsonNode.Parse(plain)!;
+        var observation = root["PersonalPkModels"]![0]!["Observations"]![0]!.AsObject();
+        var expected = observation["Observed"]!.GetValue<decimal>() - observation["Predicted"]!.GetValue<decimal>();
+        if (observation["Residual"]!.GetValue<decimal>() != expected) throw new InvalidDataException();
+        byte[] Encode() => System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(root);
+        observation["Residual"] = expected + 1;
+        var imported = HrtDbData.Import(Encode(), format);
+        if (imported.PersonalPkModels[0].Observations[0].Residual != expected) throw new InvalidDataException();
+        observation.Remove("Residual");
+        try
+        {
+            HrtDbData.Import(Encode(), format);
+            throw new InvalidOperationException("Missing Residual was accepted.");
+        }
+        catch (InvalidDataException error) when (error.Message.Contains("Residual")) { }
+    }
     Send(HrtDbData.Export(snapshot,format,credentials));
 }

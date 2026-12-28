@@ -70,7 +70,7 @@ func restore(from url: URL, key: SymmetricKey, into db: HrtDbContext) async thro
 ```
 
 - `HrtDbData.export` 和 `decode` 操作内存数据，`write` 和 `read` 根据扩展名处理文件。支持 `.json`、`.yaml`、`.yml` 和 `.bson`。明文调用省略 credentials。加密调用使用 `.password(...)` 或 `.key(...)`，格式是认证数据的一部分。单个协议对象使用 `HrtDbSerialization`，它不检查整个资料库的关联。
-- 当前协议版本为 `0.0.0.0`。原版 .NET 使用 Newtonsoft 反射，读取个人模型时要求存在 `PkObservation.Residual`。默认 `.dotNet` 会输出该计算值。传 `compatibility: .protocolDraft` 可按草案省略。Swift 读取两种形式，若提供残差会核对其数值。
+- 当前协议版本为 `0.0.0.0`。`PkObservation.Residual` 是必填的 Decimal，值为零时也必须写入。导入时先验证字段存在且格式正确，再以拟合时的 `Observed - Predicted` 计算残差。Swift 的 `.dotNet` 和 `.protocolDraft` 现在输出相同。早期草案中缺少此字段的观测记录需要先补上计算值。
 - YAML 读写针对 HRTDB 的受限语法，包括原版生成的缩进映射、序列和 JSON 风格标量。字符串值需要引号。不提供通用 YAML 的标签、别名、合并、多文档及全部多行语法。
 - 需要精确小数时优先使用 `Decimal(string:)` 并明确小数点区域设置。协议限制为 96 位十进制系数和最多 28 位小数，Swift 的 Decimal 字面量可能先经过 Double。
 
