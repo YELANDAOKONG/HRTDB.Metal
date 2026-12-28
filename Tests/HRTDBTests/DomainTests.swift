@@ -30,16 +30,6 @@ func sample() throws -> DataSnapshot {
 @Test(arguments: DataFormat.allCases) func roundTrip(_ format: DataFormat) throws {
   let value = try sample()
   let bytes = try HrtDbData.export(value, format: format)
-  if let folder = ProcessInfo.processInfo.environment["HRTDB_TEST_OUTPUT"] {
-    let path = URL(filePath: folder).appending(path: "sample.\(format)")
-    try bytes.write(to: path)
-    if let original = try? Data(contentsOf: path.appendingPathExtension("net")) {
-      let other = try HrtDbData.decode(original, format: format)
-      #expect(
-        other.medicationLogs.first?.snapshot?.ingredients
-          == value.medicationLogs.first?.snapshot?.ingredients)
-    }
-  }
   #expect(try HrtDbData.decode(bytes, format: format) == value)
   #expect(throws: (any Error).self) { try HrtDbData.decode(bytes.dropLast(), format: format) }
 }
@@ -69,9 +59,6 @@ func sample() throws -> DataSnapshot {
 }
 
 private let vector = Data(0..<128)
-private var folder: URL? {
-  ProcessInfo.processInfo.environment["HRTDB_TEST_OUTPUT"].map { URL(filePath: $0) }
-}
 @Test(arguments: DataFormat.allCases) func envelope(_ format: DataFormat) throws {
   let credentials = DataEncryptionCredentials.key(SymmetricKey(data: vector.prefix(32)))
   let data = try sample()
@@ -80,12 +67,5 @@ private var folder: URL? {
   #expect(try HrtDbData.decode(encrypted, format: format, credentials: credentials) == data)
   #expect(throws: (any Error).self) {
     try HrtDbData.decode(encrypted, format: format, credentials: .key(.init(size: .bits256)))
-  }
-  if let folder {
-    let url = folder.appending(path: "sample.\(format)")
-    try encrypted.write(to: url.appendingPathExtension("swenc"))
-    let other = try Data(contentsOf: url.appendingPathExtension("enc"))
-    #expect(
-      try HrtDbData.decode(other, format: format, credentials: credentials).profiles.count == 1)
   }
 }

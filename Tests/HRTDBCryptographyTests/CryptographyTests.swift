@@ -8,10 +8,6 @@ private let vector = Data(0..<128)
 private let message = Data("message".utf8)
 private let domain = Data("test-domain".utf8)
 private func hex(_ data: Data) -> String { data.map { String(format: "%02X", $0) }.joined() }
-private var folder: URL? {
-  ProcessInfo.processInfo.environment["HRTDB_TEST_OUTPUT"].map { URL(filePath: $0) }
-}
-
 struct StorageEncryptionTests {
   @Test(arguments: [16, 17, 31, 32, 37, 47, 64, 4096]) func lengths(_ count: Int) throws {
     let bytes = Data(repeating: 127, count: count)
@@ -134,10 +130,7 @@ struct HybridSignatureTests {
       bad[i] ^= 1
       #expect(!pk.isValidSignature(bad, for: message, domain: domain))
     }
-    if let folder {
-      try pk.rawRepresentation.write(to: folder.appending(path: "sign.pub"))
-      try signature.write(to: folder.appending(path: "sign.sig"))
-    }
+
   }
 }
 
@@ -148,4 +141,54 @@ struct HybridSignatureTests {
   let signature = try Data(
     contentsOf: #require(Bundle.module.url(forResource: "net", withExtension: "sig")))
   #expect(key.isValidSignature(signature, for: message, domain: domain))
+}
+
+struct ECKeyEncodingTests {
+  @Test(arguments: NamedCurve.allCases) func providerRoundTrip(_ curve: NamedCurve) throws {
+    let bytes =
+      switch curve {
+      case .p256: P256.Signing.PrivateKey().publicKey.x963Representation
+      case .p384: P384.Signing.PrivateKey().publicKey.x963Representation
+      case .p521: P521.Signing.PrivateKey().publicKey.x963Representation
+      }
+    try curve.validate(bytes)
+    let (x, y) = try curve.decode(bytes)
+    #expect(try curve.encode(x: x, y: y) == bytes)
+    #expect(throws: ProtectionError.invalidKey) { try curve.decode(bytes.dropLast()) }
+    #expect(throws: ProtectionError.invalidKey) { try curve.decode(Data([2]) + bytes.dropFirst()) }
+    #expect(throws: ProtectionError.invalidLength) { try curve.encode(x: x.dropFirst(), y: y) }
+    #expect(throws: (any Error).self) {
+      try curve.validate(Data([4]) + Data(repeating: 0, count: curve.publicKeySize - 1))
+    }
+    if curve == .p521 {
+      #expect(throws: ProtectionError.invalidKey) {
+        try curve.encode(x: Data(repeating: 255, count: 66), y: y)
+      }
+    }
+  }
+}
+struct HybridKeyParameterTests {
+  @Test func malformed() throws {
+    #expect(throws: ProtectionError.invalidLength) {
+      try HybridSignature.PublicKey(rawRepresentation: Data())
+    }
+    #expect(throws: ProtectionError.invalidLength) {
+      try HybridExchange.PublicKey(rawRepresentation: Data())
+    }
+    let prefix = P384.Signing.PrivateKey().publicKey.x963Representation
+    #expect(throws: ProtectionError.invalidKey) {
+      try HybridSignature.PublicKey(rawRepresentation: prefix + Data(repeating: 0, count: 2336))
+    }
+    #expect(throws: ProtectionError.invalidKey) {
+      try HybridExchange.PublicKey(rawRepresentation: prefix + Data(repeating: 0, count: 1568))
+    }
+  }
+  @Test func oneConsumer() async throws {
+    let key = try HybridExchange.PrivateKey()
+    let (packet, secret) = try key.publicKey.encapsulate()
+    async let a = try? key.decapsulate(packet)
+    async let b = try? key.decapsulate(packet)
+    let results = await [a, b].compactMap { $0 }
+    #expect(results == [secret])
+  }
 }
