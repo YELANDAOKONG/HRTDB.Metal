@@ -11,7 +11,8 @@ extension LengthUnit {
 }
 extension MassUnit {
   public func convert(_ v: Decimal, to: Self) -> Decimal {
-    let factor: Decimal = Decimal(sign: .plus, exponent: -14, significand: 220_462_262_184_878)
+    let factor: Decimal = Decimal(
+      sign: .plus, exponent: -14, significand: Decimal(Int64(220_462_262_184_878)))
     return self == to ? v : self == .kilogram ? v * factor : v / factor
   }
 }

@@ -87,8 +87,9 @@ extension WireParser {
   }
   mutating func container(_ field: String) throws -> Wire {
     let start = i
-    let end = start + Int(try number(Int32.self)) - 1
-    guard end >= i, end < bytes.count else { throw HRTError.invalidDocument }
+    let size = Int(try number(Int32.self))
+    guard size >= 5, size <= bytes.count - start else { throw HRTError.invalidDocument }
+    let end = start + size - 1
     let array = field.hasSuffix("[]")
     var map = [String: Wire]()
     var list = [Wire]()

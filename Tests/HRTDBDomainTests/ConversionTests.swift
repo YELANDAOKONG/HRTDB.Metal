@@ -38,7 +38,8 @@ struct LabUnitConverterTests {
   func pairs(_ source: LabUnit, _ target: LabUnit) throws {
     let scales: [[LabUnit: Decimal]] = [
       [
-        .gPerDl: 10_000_000_000_000, .gPerL: 1_000_000_000_000, .mgPerDl: 10_000_000_000,
+        .gPerDl: Decimal(Int64(10_000_000_000_000)), .gPerL: Decimal(Int64(1_000_000_000_000)),
+        .mgPerDl: Decimal(Int64(10_000_000_000)),
         .ugPerMl: 1_000_000_000, .ugPerDl: 10_000_000, .ugPerL: 1_000_000, .ngPerMl: 1_000_000,
         .ngPerDl: 10000, .ngPerL: 1000, .pgPerMl: 1000, .pgPerDl: 10, .pgPerL: 1,
       ],
