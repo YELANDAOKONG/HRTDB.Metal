@@ -47,7 +47,7 @@
     try await send(signer.signature(for: message, domain: domain))
     let verifier = try HybridSignature.PublicKey(rawRepresentation: receive())
     #expect(try verifier.isValidSignature(receive(), for: message, domain: domain))
-    let snapshot = try sample()
+    let snapshot = try completeDataset()
     let password = DataEncryptionCredentials.password("test-only-密码")
     for format in [DataFormat.json, .yaml, .bson] {
       try send(HrtDbData.export(snapshot, format: format, credentials: password))

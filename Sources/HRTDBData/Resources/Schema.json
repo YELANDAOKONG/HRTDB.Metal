@@ -288,6 +288,7 @@
     "CollectedAt": "DateTimeOffset",
     "Observed": "Decimal",
     "Predicted": "Decimal",
+    "Residual": "Decimal",
     "Unit": "String"
   },
   "CompoundInfo": {

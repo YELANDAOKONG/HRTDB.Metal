@@ -86,6 +86,26 @@ enum Wire {
 struct WireParser {
   let bytes: [UInt8]
   var i = 0
+  var emitResidual = false
+  // Newtonsoft includes the read-only Residual property in its contract.
+  // The draft omits it. Always derive it from observed and predicted values.
+  func object(_ fields: [String: Wire], type: String) throws -> Wire {
+    guard type == "PkObservation", emitResidual || fields["Residual"] != nil else {
+      return .object(fields)
+    }
+    guard case .decimal(let a) = fields["Observed"], case .decimal(let b) = fields["Predicted"],
+      let observed = Decimal(string: a), let predicted = Decimal(string: b)
+    else { throw HRTError.invalidDocument }
+    let difference = observed - predicted
+    if let supplied = fields["Residual"] {
+      guard case .decimal(let text) = supplied, Decimal(string: text) == difference else {
+        throw HRTError.invalidDocument
+      }
+    }
+    var result = fields
+    if emitResidual { result["Residual"] = try Wire.numeric(difference.description, "Decimal") }
+    return .object(result)
+  }
   init(_ data: Data) { bytes = Array(data) }
   var peek: UInt8? { i < bytes.count ? bytes[i] : nil }
   mutating func take(_ b: UInt8) -> Bool {
@@ -139,7 +159,7 @@ struct WireParser {
         } while take(44)
         guard take(125) else { throw HRTError.invalidDocument }
       }
-      return .object(o)
+      return try object(o, type: type)
     }
     if type.hasSuffix("[]") {
       guard take(91) else { throw HRTError.invalidDocument }

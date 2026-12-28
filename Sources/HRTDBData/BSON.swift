@@ -138,6 +138,6 @@ extension WireParser {
       if array { list.append(v) } else { map[key] = v }
     }
     guard i == end, take(0) else { throw HRTError.invalidDocument }
-    return array ? .array(list) : .object(map)
+    return array ? .array(list) : try object(map, type: field)
   }
 }
