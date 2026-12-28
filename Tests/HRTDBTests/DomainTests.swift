@@ -31,7 +31,9 @@ func sample() throws -> DataSnapshot {
   let value = try sample()
   let bytes = try HrtDbData.export(value, format: format)
   #expect(try HrtDbData.decode(bytes, format: format) == value)
-  #expect(throws: (any Error).self) { try HrtDbData.decode(bytes.dropLast(), format: format) }
+  #expect(throws: (any Error).self) {
+    try HrtDbData.decode(bytes.dropLast(format == .yaml ? 2 : 1), format: format)
+  }
 }
 @Test func timestamp() throws {
   #expect(

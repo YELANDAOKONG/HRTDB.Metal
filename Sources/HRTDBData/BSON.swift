@@ -11,6 +11,19 @@ extension Data {
   }
 }
 extension Wire {
+  // G29 uses scientific notation for nonzero magnitudes below 1e-4.
+  private static func g29(_ raw: String) -> String {
+    let sign = raw.first == "-" ? "-" : ""
+    let digits = raw.dropFirst(sign.count)
+    guard digits.hasPrefix("0.0000") else { return raw }
+    let fraction = digits.dropFirst(2)
+    let significant = fraction.drop(while: { $0 == "0" })
+    guard let first = significant.first else { return "0" }
+    let exponent = fraction.count - significant.count + 1
+    let mantissa =
+      String(first) + (significant.count > 1 ? "." + String(significant.dropFirst()) : "")
+    return sign + mantissa + String(format: "E-%02d", exponent)
+  }
   func bson() throws -> Data {
     let fields: [(String, Wire)]
     switch self {
@@ -37,7 +50,9 @@ extension Wire {
         try data.length(b.count)
         data.append(0)
         data.append(b)
-      case .string(let s), .decimal(let s):
+      case .string(let raw), .decimal(let raw):
+        let s: String
+        if case .decimal = v { s = Self.g29(raw) } else { s = raw }
         header(2)
         try data.length(s.utf8.count + 1)
         data.append(contentsOf: s.utf8)

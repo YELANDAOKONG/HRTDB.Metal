@@ -15,17 +15,10 @@ public enum DataFormat: Sendable, CaseIterable {
 public enum HrtDbData {
   public static func export(_ snapshot: DataSnapshot, format: DataFormat = .json) throws -> Data {
     try snapshot.validate()
-    var parser = WireParser(try JSONEncoder().encode(snapshot))
-    let value = try parser.document()
-    switch format {
-    case .json, .yaml: return Data(value.json.utf8)
-    case .bson: return try value.bson()
-    }
+    return try HrtDbSerialization.encode(snapshot, format: format)
   }
   public static func decode(_ data: Data, format: DataFormat = .json) throws -> DataSnapshot {
-    var parser = WireParser(format == .yaml ? try YAML.flow(data) : data)
-    let value = try parser.document(bson: format == .bson)
-    let snapshot = try JSONDecoder().decode(DataSnapshot.self, from: Data(value.json.utf8))
+    let snapshot = try HrtDbSerialization.decode(DataSnapshot.self, from: data, format: format)
     try snapshot.validate()
     return snapshot
   }

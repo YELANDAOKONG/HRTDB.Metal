@@ -44,7 +44,7 @@ extension HrtDbData {
     let envelope = Wire.object([
       "KeyDerivation": .string(c.method), "Salt": .bytes(salt), "Ciphertext": .bytes(payload),
     ])
-    return format == .bson ? try envelope.bson() : Data(envelope.json.utf8)
+    return try envelope.encoded(format)
   }
   private static func envelope(_ data: Data, _ format: DataFormat) throws -> (String, Data, Data) {
     var parser = WireParser(format == .yaml ? try YAML.flow(data) : data)
@@ -76,5 +76,18 @@ extension HrtDbData {
       return try decode(data, format: format, credentials: credentials).generalVersion
     }
     return try decode(data, format: format).generalVersion
+  }
+}
+extension HrtDbData {
+  public static func read(from url: URL, credentials: DataEncryptionCredentials) throws
+    -> DataSnapshot
+  {
+    try decode(Data(contentsOf: url), format: DataFormat(url: url), credentials: credentials)
+  }
+  public static func write(
+    _ snapshot: DataSnapshot, to url: URL, credentials: DataEncryptionCredentials
+  ) throws {
+    try export(snapshot, format: DataFormat(url: url), credentials: credentials).write(
+      to: url, options: .atomic)
   }
 }

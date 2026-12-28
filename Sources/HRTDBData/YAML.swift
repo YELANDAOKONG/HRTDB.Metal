@@ -11,7 +11,7 @@ struct YAML {
       throw HRTError.invalidDocument
     }
     var parser = YAML(lines: [])
-    for line in s.split(whereSeparator: \.isNewline) {
+    for line in s.split(whereSeparator: { $0 == "\n" || $0 == "\r" || $0 == "\r\n" }) {
       let n = line.prefix(while: { $0 == " " }).count
       let text = line.dropFirst(n).trimmingCharacters(in: .whitespaces)
       if text.isEmpty || text.hasPrefix("#") { continue }
@@ -89,6 +89,7 @@ struct YAML {
     let array = lines[i].1 == "-"
     var parts = [String]()
     while i < lines.count, lines[i].0 == indent {
+      if array && lines[i].1 != "-" { break }
       let line = lines[i].1
       i += 1
       var prefix = ""
@@ -107,7 +108,9 @@ struct YAML {
         value = String(line[line.index(after: split)...]).trimmed
       }
       if value.isEmpty {
-        guard i < lines.count, lines[i].0 > indent else { throw HRTError.invalidDocument }
+        guard i < lines.count,
+          lines[i].0 > indent || (!array && lines[i].0 == indent && lines[i].1 == "-")
+        else { throw HRTError.invalidDocument }
         value = try block(lines[i].0, depth + 1)
       }
       parts.append(prefix + value)
