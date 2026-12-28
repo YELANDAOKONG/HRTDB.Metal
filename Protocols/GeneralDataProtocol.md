@@ -1,0 +1,228 @@
+# HRTDB General Data Protocol
+
+**Status: Draft.** The current protocol version is `0.0.0.0`. Earlier forms of this draft are not compatibility targets; validate against the schema below, not just the version tuple.
+
+This specification defines a portable, lossless export of one HRTDB dataset. An export is either a plaintext snapshot or an authenticated encrypted envelope containing that snapshot. JSON, YAML, and BSON represent the same data model. This protocol does not define database restore, merge, or conflict resolution.
+
+A JSON or YAML file contains exactly one root mapping encoded as UTF-8 without a byte order mark. A BSON file contains exactly one BSON document, with no leading or trailing bytes. The root BSON document uses the snapshot or encrypted-envelope shape defined below. For file names, `.json`, `.yaml`, and `.yml` identify JSON or YAML, and `.bson` identifies BSON. BSON strings use UTF-8 as defined by BSON. Reject duplicate BSON field names.
+
+## Document format
+
+- Encode exactly one root value as JSON, YAML, or BSON. JSON and YAML use UTF-8 without a byte order mark; writers use LF line endings. BSON uses the single-document container described above. Use one format throughout a file. The caller can specify the format; for a file, `.json`, `.yaml`, `.yml`, or `.bson` can identify it. Do not select an encryption format by trying to decrypt the same input as different formats.
+- Member names are case-sensitive PascalCase strings. Mapping order has no meaning. Preserve the order of array elements, especially `InventoryLot.Entries`, whose order determines stock balances.
+- Every listed member is required unless marked `?`. Writers omit absent optional members; readers treat explicit `null` as absence only for optional members. Empty arrays, empty strings, zero, and `false` are values, not absence. A missing required value must not be supplied from a model constructor or default initializer.
+- Reject unknown members, unknown enum values, duplicate mapping keys, and values of the wrong type. Do not coerce strings to numbers or numbers to enums. A document must match exactly one root shape: the [snapshot](#snapshot) or the [encrypted envelope](#encrypted-envelope).
+- YAML is restricted to mappings, sequences, and JSON-compatible scalars. String values must be quoted; mapping keys may be plain or quoted. A quoted scalar value is a string. A plain scalar value must be `true`, `false`, `null`, or a JSON number token; interpret it from the source token rather than the parser's default YAML type resolution. Do not use explicit tags, anchors, aliases, merge keys, or multiple documents.
+
+### Scalar types
+
+| Type | Representation |
+| --- | --- |
+| `String` | Unicode string. Preserve its value exactly; do not trim or normalize. BSON string. |
+| `Boolean` | `true` or `false`; BSON Boolean. |
+| `Int32` | Integer from −2,147,483,648 through 2,147,483,647, written without a fraction or exponent in JSON/YAML; BSON `int32`. |
+| `Int64` | Integer from −9,223,372,036,854,775,808 through 9,223,372,036,854,775,807, written without a fraction or exponent in JSON/YAML; BSON `int64`. Parse exactly, without passing through binary floating point. No current snapshot member uses this type. |
+| `Decimal` | Finite number representable as `±m × 10⁻ˢ`, where unsigned magnitude `m` fits in 96 bits and integer scale `s` is from 0 through 28. Use a JSON/YAML number token, parsed directly without binary floating point. In BSON, use a string in invariant `G29` decimal format and parse it as a decimal; do not use BSON binary floating point. Preserve numerical value, not spelling or trailing zeros. |
+| `Double` | Finite IEEE 754 binary64 number. Emit enough significant digits to round-trip the value; NaN and infinities are invalid. BSON uses `double`. |
+| `Uuid` | Hyphenated hexadecimal UUID string in `8-4-4-4-12` form. Write lowercase; accept either hex case and compare by UUID value. BSON also uses a string, not a binary UUID subtype. |
+| `Date` | Gregorian date string, `YYYY-MM-DD`, with year 0001–9999 and no time or offset. |
+| `Time` | Time-of-day string, `HH:mm:ss.fffffff` (24-hour clock, exactly seven fractional digits, no offset). |
+| `DateTimeOffset` | Gregorian instant string `YYYY-MM-DDTHH:mm:ss.fffffffZ` in BSON; in JSON/YAML use `YYYY-MM-DDTHH:mm:ss[.fraction]Z`, with one to seven fractional digits when present. Writers emit UTC with `Z`. JSON/YAML readers also accept `±HH:mm` within ±14 hours and normalize to UTC without changing the instant. Both the input time and its UTC equivalent must fall in years 0001–9999. |
+| `Bytes` | Canonical standard Base64 string (RFC 4648), with required padding where applicable, zero unused pad bits, and no whitespace in JSON/YAML. BSON uses the BSON binary type with generic subtype `0x00`. Reject noncanonical encodings. |
+| Enum name | String matching a token in [Enumerations](#enumerations), including case. BSON uses a string. |
+| `Type[]` | Array of non-null elements of the specified type; BSON uses an array. |
+
+Medication log, measurement, journal, and lab collection and report date/time pairs use the UTC date and time when the time is known. A date without a time remains date-only; do not infer midnight. `PlanDose.UtcTime`, recurrence weekdays, and the plan and dose recurrence dates are all interpreted in UTC. The snapshot does not store time zone identifiers.
+
+## Snapshot
+
+| Root member | Type |
+| --- | --- |
+| `GeneralVersion` | `GeneralVersion` |
+| `Profiles` | `Profile[]` |
+| `Medications` | `Medication[]` |
+| `MedicationLogs` | `MedicationLog[]` |
+| `MedicationPlans` | `MedicationPlan[]` |
+| `InventoryLots` | `InventoryLot[]` |
+| `LabMarkers` | `LabMarker[]` |
+| `LabReports` | `LabReport[]` |
+| `BodyMeasurementRecords` | `BodyMeasurementRecord[]` |
+| `GeneralMeasurementRecords` | `GeneralMeasurementRecord[]` |
+| `JournalRecords` | `JournalRecord[]` |
+| `MedicalEvents` | `MedicalEvent[]` |
+| `SymptomDefinitions` | `SymptomDefinition[]` |
+| `SymptomRecords` | `SymptomRecord[]` |
+| `Attachments` | `Attachment[]` |
+| `PersonalPkModels` | `PersonalPkModel[]` |
+
+An export contains all records in the dataset, including archived records and both built-in and custom lab markers present in the dataset. There may be zero, one, or multiple profiles. Records with a `ProfileId` reference a profile in the same snapshot; the root collections remain flat. Write an empty array for each collection with no records. Partial exports are not defined.
+
+### GeneralVersion
+
+`GeneralVersion` is the complete Domain version object. It contains `Major`, `Minor`, `Patch`, and `Revision` as non-negative `Int32` members, `Type` as a `VersionType` enum name, and the nullable `Tag`, `Hash`, `Build`, and `Comment` string members. Write the four numeric members as integers, not a dotted string. For this draft, all four integers are zero. Readers must accept only tuples they explicitly support. Equality, ordering, and compatibility checks use only `Major`, `Minor`, `Patch`, and `Revision`; metadata does not affect them. `PersonalPkModel.ModelVersion` and `PersonalPkModel.Revision` identify a model, not the export protocol.
+
+### Domain records
+
+The tables below define the wire schema. `Name: Type` is a required member and `Name: Type?` is optional. The tracked records below all include these additional members: `Id: Uuid`, `CreatedAt: DateTimeOffset`, `UpdatedAt: DateTimeOffset`, `ArchivedAt: DateTimeOffset?`. Preserve IDs and timestamps; do not regenerate them on export. The nested value table is not subject to this shared-member rule.
+
+| Tracked record | Additional members |
+| --- | --- |
+| `Profile` | `DisplayName: String?`, `DateOfBirth: Date?`, `Agab: BiologicalSex?`, `HrtType: HrtType?`, `HrtStartDate: Date?`, `Notes: String?` |
+| `Medication` | `ProfileId: Uuid`, `GenericName: String`, `BrandName: String?`, `SubstanceCode: String?`, `ProductCode: String?`, `DosageForm: String?`, `PatchReleaseMcgPerDay: Decimal?`, `Category: MedicationCategory`, `CommonRoutes: RouteOfAdministration[]`, `IsCompounded: Boolean`, `CompoundInfo: CompoundInfo?`, `Notes: String?` |
+| `MedicationLog` | `ProfileId: Uuid`, `MedicationId: Uuid?`, `InventoryLotId: Uuid?`, `Date: Date`, `Time: Time?`, `IsTimestampEstimated: Boolean`, `EventType: MedicationEventType`, `StartEventId: Uuid?`, `AdministrationSite: String?`, `GelAreaCm2: Decimal?`, `GelWashAfterHours: Decimal?`, `SublingualDurationMinutes: Decimal?`, `PatchReleaseMcgPerDay: Decimal?`, `PlannedWearHours: Decimal?`, `Status: MedicationStatus`, `PlanDoseId: Uuid?`, `ScheduledAt: DateTimeOffset?`, `DeferredUntil: DateTimeOffset?`, `ScheduledDose: Decimal?`, `ScheduledDoseUnit: MedicationDoseUnit?`, `Snapshot: DoseSnapshot?`, `SourceApp: String?`, `ExternalId: String?`, `Dose: Decimal?`, `DoseUnit: MedicationDoseUnit?`, `IsDoseEstimated: Boolean`, `IsDoseUnknown: Boolean`, `Route: RouteOfAdministration`, `Notes: String?` |
+| `MedicationPlan` | `ProfileId: Uuid`, `Name: String`, `StartsOn: Date`, `EndsOn: Date?`, `Doses: PlanDose[]` |
+| `PlanDose` | `PlanId: Uuid`, `MedicationId: Uuid`, `Route: RouteOfAdministration`, `Quantity: Decimal`, `Unit: MedicationDoseUnit`, `UtcTime: Time`, `IntervalDays: Int32`, `Weekdays: DayOfWeek[]`, `EffectiveFrom: Date?`, `EffectiveThrough: Date?` |
+| `InventoryLot` | `ProfileId: Uuid`, `MedicationId: Uuid`, `BatchNumber: String?`, `ExpiresOn: Date?`, `OpenedOn: Date?`, `Unit: MedicationDoseUnit`, `LowStockThreshold: Decimal?`, `Entries: StockEntry[]` |
+| `LabMarker` | `ProfileId: Uuid?`, `Code: String`, `DisplayName: String`, `DefaultUnit: LabUnit?`, `CustomUnit: String?`, `Category: LabMarkerCategory`, `IsBuiltIn: Boolean` |
+| `LabReport` | `ProfileId: Uuid`, `CollectionDate: Date`, `CollectionTime: Time?`, `ReportDate: Date?`, `ReportTime: Time?`, `Specimen: String?`, `SourceApp: String?`, `ExternalId: String?`, `Laboratory: String?`, `Notes: String?`, `Items: LabItem[]` |
+| `LabItem` | `ReportId: Uuid`, `MarkerId: Uuid`, `Value: Decimal?`, `Unit: LabUnit?`, `ReportedValue: String?`, `ReportedUnit: String?`, `ReferenceRangeText: String?`, `AssayMethod: String?`, `DetectionLimit: Decimal?`, `QuantificationLimit: Decimal?`, `CalibrationReview: CalibrationReview`, `ReviewedAt: DateTimeOffset?`, `ReviewNotes: String?`, `RefRangeLow: Decimal?`, `RefRangeHigh: Decimal?`, `IsAbnormal: Boolean?`, `Notes: String?` |
+| `BodyMeasurementRecord` | `ProfileId: Uuid`, `Date: Date`, `Time: Time?`, `Height: Decimal?`, `HeightUnit: LengthUnit?`, `Weight: Decimal?`, `WeightUnit: MassUnit?`, `Bust: Decimal?`, `Underbust: Decimal?`, `Waist: Decimal?`, `Hips: Decimal?`, `CircumferenceUnit: LengthUnit?`, `Notes: String?` |
+| `GeneralMeasurementRecord` | `ProfileId: Uuid`, `Date: Date`, `Time: Time?`, `Type: GeneralMeasurementType`, `Value: Decimal`, `Unit: GeneralMeasurementUnit`, `Notes: String?` |
+| `JournalRecord` | `ProfileId: Uuid`, `Date: Date`, `Time: Time?`, `Title: String?`, `MoodScore: Double?`, `Content: String?` |
+| `MedicalEvent` | `ProfileId: Uuid`, `Type: MedicalEventType`, `Title: String`, `Date: Date`, `EndDate: Date?`, `Facility: String?`, `Notes: String?` |
+| `SymptomDefinition` | `ProfileId: Uuid`, `Name: String`, `Description: String?` |
+| `SymptomRecord` | `ProfileId: Uuid`, `SymptomDefinitionId: Uuid`, `JournalRecordId: Uuid?`, `StartedAt: DateTimeOffset`, `EndedAt: DateTimeOffset?`, `Severity: Int32?`, `Notes: String?` |
+| `Attachment` | `LabReportId: Uuid?`, `MedicationId: Uuid?`, `MedicalEventId: Uuid?`, `JournalRecordId: Uuid?`, `FileName: String`, `ContentType: String`, `Content: Bytes` |
+| `PersonalPkModel` | `ProfileId: Uuid`, `ModelName: String`, `ModelVersion: String`, `Revision: Int32`, `MedicationId: Uuid`, `Route: RouteOfAdministration`, `MarkerId: Uuid`, `FitMethod: String?`, `FittedAt: DateTimeOffset?`, `Notes: String?`, `Parameters: PkParameter[]`, `Observations: PkObservation[]` |
+| `PkParameter` | `ModelId: Uuid`, `Name: String`, `Value: Decimal`, `Unit: String` |
+| `PkObservation` | `ModelId: Uuid`, `LabItemId: Uuid`, `CollectedAt: DateTimeOffset`, `Observed: Decimal`, `Predicted: Decimal`, `Unit: String` |
+
+| Nested value | Members |
+| --- | --- |
+| `CompoundInfo` | `VehicleOrBase: String?`, `Notes: String?`, `GramsPerPump: Decimal?`, `MlPerPump: Decimal?`, `GramsPerSachet: Decimal?`, `ContainerVolumeMl: Decimal?`, `ContainerWeightGrams: Decimal?`, `Ingredients: ActiveIngredient[]` |
+| `ActiveIngredient` | `SubstanceName: String`, `SubstanceCode: String?`, `Strength: Decimal`, `PerUnit: MedicationDoseUnit`, `IsPercent: Boolean` |
+| `DoseSnapshot` | `MedicationId: Uuid?`, `GenericName: String`, `BrandName: String?`, `SubstanceCode: String?`, `ProductCode: String?`, `DosageForm: String?`, `IsCompounded: Boolean`, `Formulation: CompoundInfo?`, `PatchReleaseMcgPerDay: Decimal?`, `Quantity: Decimal?`, `Unit: MedicationDoseUnit?`, `Ingredients: IngredientDose[]` |
+| `IngredientDose` | `Name: String`, `Code: String?`, `CompoundMassMg: Decimal?`, `Conversion: HormoneMass?`, `ActiveEquivalentMg: Decimal?` |
+| `HormoneMass` | `ParentCode: String`, `MolecularWeight: Decimal`, `ParentMolecularWeight: Decimal` |
+| `StockEntry` | `Id: Uuid`, `RecordedAt: DateTimeOffset`, `Action: StockAction`, `Quantity: Decimal`, `Notes: String?` |
+
+### Relationships and preservation
+
+- Each tracked record appears once, with IDs unique within its record type across the snapshot. A `StockEntry.Id` is unique within its lot. References resolve by ID and target type inside the same snapshot, including references to archived records; their declaration order is irrelevant.
+- A present `ProfileId` must be non-zero and refer to a `Profile`. References between profile-owned records must stay within that profile. Built-in lab markers (`IsBuiltIn: true`) have no `ProfileId` and are shared; custom markers require a `ProfileId` and may be referenced only within that profile.
+- `MedicationPlan.Doses`, `LabReport.Items`, and `PersonalPkModel.Parameters` and `Observations` are the only locations for those child records. Children inherit the owning profile; do not write a separate `ProfileId` for them. Preserve their respective `PlanId`, `ReportId`, and `ModelId`; each must match its containing record's `Id`.
+- `MedicationId` refers to a `Medication`; `MarkerId` refers to a `LabMarker`; `SymptomDefinitionId` and `JournalRecordId` refer to a `SymptomDefinition` and `JournalRecord`; `LabItemId` refers to a nested `LabItem`. The lab item must belong to the fit's profile. Marker agreement is checked when linking the fit input, not when exporting it. Preserve the observed and predicted values at fit time even if the linked lab item's value or marker has since changed.
+- A `PlanDose` uses a positive `Quantity` and an `IntervalDays` of at least one. Recurrence counts UTC days from `EffectiveFrom`, or `MedicationPlan.StartsOn` if absent, and applies any `Weekdays` filter. An empty `Weekdays` array applies no weekday filter. Plan and dose end dates are inclusive.
+- An attachment has exactly one non-null parent reference, to the indicated lab report, medication, medical event, or journal record. It inherits that parent's profile. Its `Content` is the non-empty original byte sequence; preserve `FileName` and `ContentType`. A filename is metadata, not a path. Do not fetch or execute referenced content.
+- Export original lab result and unit text alongside any numeric readings. A censored or qualitative value is not necessarily a number. `ProductCode` is optional catalog metadata, not a reference to a catalog entry; `BatchNumber` is optional inventory lot metadata, not a substitute for a lot ID.
+- The static medication catalog, generated `ScheduledDose` values, `InventoryLot.Remaining`, `InventoryLot.IsLow`, and `PkObservation.Residual` are not exported. Built-in `LabMarker` records are exported as data, not regenerated from the library on read.
+
+### Medication logs and snapshots
+
+- `MedicationLog.PlanDoseId`, if present, refers to a nested `PlanDose` for the same profile and medication. The scheduled quantity, unit, and time are recorded separately from the actual dose and time. Do not turn unknown doses into zero or infer an actual dose from the schedule.
+- A patch or implant removal refers through `StartEventId` to a matching application or insertion for the same profile and medication. A completed administration, patch application, or implant insertion may carry an `InventoryLotId` that resolves to a lot for that profile and medication. A removal has no lot link of its own. A lot link does not imply a stock movement; preserve the lot's ordered `Entries` separately.
+- A log without `MedicationId` must be a completed, standalone `Administration` of a known dose, not a patch or implant event. It must have a `Snapshot` and no `PlanDoseId`, `StartEventId`, or `InventoryLotId`. For an ingredient-mass entry, preserve the non-empty list of ingredients and their positive `CompoundMassMg`; omit log `Dose` and `DoseUnit` and snapshot `Formulation`, `Quantity`, and `Unit`. For a preparation entry, preserve the `Formulation`, the positive administered quantity and its unit in both log and snapshot, and the recorded ingredient masses. Do not treat the quantity in a package as the quantity administered.
+- A completed administration, patch application, or implant insertion has a `Snapshot`; removals and non-completed logs do not. The snapshot's `MedicationId` must match the log's, including absence for direct entry. Preserve the snapshot as recorded, including its `ProductCode`, formulation, ingredient values, and conversion factors. Do not rebuild it from the current product or catalog. Do not export persistence-only fields such as `StartType`, `DeviceMedicationId`, or navigation objects.
+- A completed sublingual administration requires a positive `SublingualDurationMinutes`. Preserve the recorded decimal value without rounding.
+
+### Enumerations
+
+| Type | Accepted tokens |
+| --- | --- |
+| `BiologicalSex` | `Male`, `Female`, `Intersex` |
+| `CalibrationReview` | `Unreviewed`, `Reviewed`, `Excluded` |
+| `DayOfWeek` | `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` |
+| `GeneralMeasurementType` | `BloodPressureSystolic`, `BloodPressureDiastolic`, `HeartRate`, `BloodOxygen`, `BloodGlucose`, `BodyTemperature`, `BodyFatPercentage`, `Other` |
+| `GeneralMeasurementUnit` | `Mmhg`, `KPa`, `BeatsPerMinute`, `Celsius`, `Fahrenheit`, `Percentage`, `MmolPerL`, `MgPerDl` |
+| `HrtType` | `Feminizing`, `Masculinizing` |
+| `LabMarkerCategory` | `SexHormones`, `Gonadotropins`, `PituitaryHormones`, `Thyroid`, `BloodCount`, `LiverFunction`, `KidneyFunction`, `Lipids`, `GlucoseMetabolism`, `Other` |
+| `LabUnit` | `UgPerMl`, `UgPerDl`, `UgPerL`, `NgPerMl`, `NgPerDl`, `NgPerL`, `PgPerMl`, `PgPerDl`, `PgPerL`, `NmolPerMl`, `NmolPerDl`, `NmolPerL`, `PmolPerDl`, `PmolPerL`, `MmolPerL`, `IuPerMl`, `MiuPerMl`, `MicroIuPerMl`, `IuPerL`, `MiuPerL`, `MEqPerL`, `GPerL`, `GPerDl`, `MgPerDl`, `NumberPerMicroL`, `Percentage`, `UPerL` |
+| `LengthUnit` | `Centimeter`, `Inch` |
+| `MassUnit` | `Kilogram`, `Pound` |
+| `MedicalEventType` | `Other`, `Surgery`, `Gonadectomy`, `TherapyStarted`, `TherapyPaused`, `TherapyResumed`, `RegimenChanged`, `TherapyStopped` |
+| `MedicationCategory` | `Estrogen`, `Progestogen`, `Antiandrogen`, `FiveAlphaReductaseInhibitor`, `Serm`, `GnrhAgonist`, `GnrhAntagonist`, `UnspecifiedGnrhTherapy`, `Androgen`, `Other` |
+| `MedicationDoseUnit` | `Mg`, `Mcg`, `Ml`, `Gram`, `Drops`, `Pumps`, `Sachet`, `Tablet`, `Capsule`, `Spray`, `Patch`, `Implant`, `InternationalUnit`, `Vial`, `Syringe` |
+| `MedicationEventType` | `Administration`, `PatchApplied`, `PatchRemoved`, `ImplantInserted`, `ImplantRemoved` |
+| `MedicationStatus` | `Completed`, `Missed`, `Skipped`, `Deferred`, `Cancelled` |
+| `RouteOfAdministration` | `Oral`, `Sublingual`, `Buccal`, `TransdermalPatch`, `TransdermalGel`, `IntramuscularInjection`, `SubcutaneousInjection`, `Vaginal`, `Rectal`, `Intranasal`, `Implant`, `UnspecifiedInjection` |
+| `StockAction` | `Receipt`, `Use`, `Loss`, `Recount` |
+| `VersionType` | `Unknown`, `Release`, `Stable`, `Preview`, `Beta`, `Alpha`, `Canary`, `Nightly`, `Dev`, `Debug`, `Local` |
+
+### Example: empty snapshot
+
+JSON:
+
+```json
+{
+  "GeneralVersion": {"Major": 0, "Minor": 0, "Patch": 0, "Revision": 0, "Type": "Unknown", "Tag": null, "Hash": null, "Build": null, "Comment": null},
+  "Profiles": [], "Medications": [], "MedicationLogs": [], "MedicationPlans": [],
+  "InventoryLots": [], "LabMarkers": [], "LabReports": [], "BodyMeasurementRecords": [],
+  "GeneralMeasurementRecords": [], "JournalRecords": [], "MedicalEvents": [],
+  "SymptomDefinitions": [], "SymptomRecords": [], "Attachments": [], "PersonalPkModels": []
+}
+```
+
+YAML:
+
+```yaml
+GeneralVersion: {Major: 0, Minor: 0, Patch: 0, Revision: 0, Type: "Unknown", Tag: null, Hash: null, Build: null, Comment: null}
+Profiles: []
+Medications: []
+MedicationLogs: []
+MedicationPlans: []
+InventoryLots: []
+LabMarkers: []
+LabReports: []
+BodyMeasurementRecords: []
+GeneralMeasurementRecords: []
+JournalRecords: []
+MedicalEvents: []
+SymptomDefinitions: []
+SymptomRecords: []
+Attachments: []
+PersonalPkModels: []
+```
+
+## Encrypted envelope
+
+Serialize the entire snapshot first, then encrypt its exact bytes in the selected format: UTF-8 JSON/YAML text or one BSON document. The outer envelope uses the same format (JSON, YAML, or BSON) as the plaintext snapshot. It contains exactly the members below. All version and Domain data, including attachment metadata and content, remain inside the ciphertext. The envelope does not hide the approximate size of the snapshot.
+
+| Root member | Type and meaning |
+| --- | --- |
+| `KeyDerivation` | String, either `Argon2id` for a password or `HkdfSha512` for an external high-entropy key. |
+| `Salt` | `Bytes`; exactly 16 decoded bytes, generated independently for each export by a cryptographically secure random generator. JSON/YAML use canonical Base64; BSON uses binary subtype `0x00`. |
+| `Ciphertext` | `Bytes`; authenticated encrypted snapshot with the byte layout below. JSON/YAML use canonical Base64; BSON uses binary subtype `0x00`. |
+
+### Key derivation
+
+Derive exactly 64 bytes using the selected method. The first 32 bytes are the outer AES key and the last 32 bytes are the inner Twofish key. Do not serialize the password, external key, or derived key.
+
+- `Argon2id`: use Argon2id as specified by RFC 9106 (algorithm revision 1.3, identifier `0x13`), with 65,536 KiB memory, 3 iterations, 4 lanes, and the decoded `Salt`. The password is the UTF-8 encoding of the supplied Unicode string, with no BOM, trimming, normalization, or terminator. Do not supply an Argon2 secret or associated data.
+- `HkdfSha512`: use HKDF Extract and Expand (RFC 5869) with HMAC-SHA-512, the decoded `Salt`, and the ASCII bytes of `HRTDB DATA Encryption` as `info` (no terminator). Input key material must be an externally supplied cryptographically random key of at least 32 bytes, not a password or human-chosen phrase.
+
+The file cannot override key derivation parameters. Reject an unsupported method and invalid salt length before deriving a key.
+
+### Authentication and byte layout
+
+`||` denotes byte concatenation. Build the same associated data (`Aad`) for both encryption layers:
+
+```text
+Aad = ASCII("HRTDB DATA\n") || ASCII(Format) || ASCII("\n")
+      || ASCII(KeyDerivation) || ASCII("\n") || SaltBytes
+```
+
+`HRTDB DATA` is the associated-data prefix, not a file signature in this layout. `Format` is the exact ASCII token `Json`, `Yaml`, or `Bson`, corresponding to the selected file format. `KeyDerivation` is the exact field value, `\n` is one LF byte, and `SaltBytes` is the decoded salt, not its Base64 text or BSON encoding. There is no trailing delimiter after `SaltBytes`. This binds the outer format, key derivation method, and salt without depending on mapping order or serialized header whitespace.
+
+1. Generate independent random nonces for each encryption: 16 bytes for Twofish-EAX and 12 bytes for AES-GCM. Use 16-byte authentication tags for both layers.
+2. Encrypt the snapshot with Twofish-256-EAX (inner key, EAX nonce, `Aad`). The inner result is `EaxCiphertext || EaxTag`.
+3. Encrypt `EaxNonce || EaxCiphertext || EaxTag` with AES-256-GCM (outer key, GCM nonce, `Aad`). The outer result is `GcmCiphertext || GcmTag`.
+4. Store `GcmNonce || GcmCiphertext || GcmTag` in `Ciphertext`. JSON/YAML use its canonical Base64 encoding; BSON stores those bytes directly with binary subtype `0x00`. There are 60 bytes of overhead before Base64 encoding. The EAX nonce and tag are inside the outer ciphertext; they are not separate envelope fields.
+
+To read, validate the envelope and decode its binary members according to the selected format. Reject any ciphertext shorter than the fixed overhead. Derive the key, reconstruct `Aad`, authenticate and decrypt the GCM layer, then authenticate and decrypt the EAX layer. Release and parse the snapshot only after both authentications succeed. Reject the whole file on failure; do not fall back to plaintext or a different credential mode. After successful authentication, validate the decoded snapshot and check `GeneralVersion` before accepting any record.
+
+Twofish-EAX and AES-GCM operations must use established cryptographic libraries and the exact parameters above. The HRTDB `LayeredEncryption` primitive implements this byte layout and accepts `Aad` as application input. The library's XTS data-unit primitive is not an export format.
+
+## Conformance checks
+
+- JSON, YAML, and BSON for the same dataset decode to the same values, including decimal quantities, archived and nested records, historical dose snapshots, ordered stock entries, and exact attachment bytes.
+- Check a multi-profile snapshot with shared and custom lab markers, both forms of direct administration, a linked inventory lot without a batch number, and a UTC recurrence. Reject cross-profile references, a lot for a different medication, and a direct log missing its snapshot. Verify that an offset-bearing timestamp normalizes to the same instant and that a date-only record stays date-only.
+- Missing required members, duplicate keys or IDs, dangling typed references, unknown members or enum tokens, and unsupported version tuples are rejected without substituting defaults.
+- Test both credential modes in JSON, YAML, and BSON. An encrypted snapshot must round-trip. Incorrect credentials, changed salt, changed or truncated ciphertext, and a changed format must fail authentication or envelope validation without releasing any plaintext.
+- Do not log exported records, attachment contents, credentials, keys, or decrypted bytes. Bound input and allocation sizes before processing untrusted files; an implementation that cannot handle a file must reject it rather than silently truncate the export.
+
+## Swift repository references
+
+- [Domain models and enumerations](../Sources/HRTDBDomain/) and [serialization](../Sources/HRTDBData/HrtDbSerialization.swift) implement the record schema.
+- [SwiftData persistence](../Sources/HRTDBEntities/) stores the records separately from the portable export.
+- [Encryption and key derivation](../Sources/HRTDBCryptography/Encryption.swift) provide the algorithms used by the [envelope](../Sources/HRTDBData/Envelope.swift).
+- The original .NET reader requires the derived field `PkObservation.Residual`. Swift exports include that field by default for .NET interoperability. Pass `compatibility: .protocolDraft` to omit it as specified in this draft.
