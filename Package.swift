@@ -8,7 +8,9 @@ let components = [
 let libraries = components + ["HRTDB"]
 let package = Package(
   name: "HRTDB",
-  platforms: [.macOS(.v26), .iOS(.v26), .watchOS(.v26), .tvOS(.v26), .visionOS(.v26)],
+  platforms: [
+    .macOS(.v26), .iOS(.v26), .macCatalyst(.v26), .watchOS(.v26), .tvOS(.v26), .visionOS(.v26),
+  ],
   products: libraries.map { .library(name: $0, targets: [$0]) },
   targets: [
     .target(name: "CHRTCrypto", cxxSettings: [.define("Botan", to: "HRTDBBotan")]),
