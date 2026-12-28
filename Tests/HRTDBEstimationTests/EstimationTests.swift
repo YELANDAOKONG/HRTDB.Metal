@@ -10,64 +10,129 @@ private struct Vector: Decodable, Sendable {
     let name: String, request: Request, logs: [MedicationLog], reports: [LabReport]
   }
   struct Request: Decodable, Sendable {
-    let ProfileId: UUID, Hormone: HRTDBDomain.Hormone, AsOf: Instant, BodyWeightKg: Double,
-      Model: EstimationModel, Calibration: CalibrationMethod, LabMarkerId: UUID?, Baseline: Double?,
-      ParameterSetId: String, RouteAdjustments: [Adjustment], CalibrationOptions: Options
+    let profileId: UUID, hormone: HRTDBDomain.Hormone, asOf: Instant, bodyWeightKg: Double,
+      model: EstimationModel, calibration: CalibrationMethod, labMarkerId: UUID?, baseline: Double?,
+      parameterSetId: String, routeAdjustments: [Adjustment], calibrationOptions: Options
     var value: EstimationRequest {
       var r = EstimationRequest(
-        profileId: ProfileId, hormone: Hormone, asOf: AsOf, bodyWeightKg: BodyWeightKg,
-        model: Model, calibration: Calibration, labMarkerId: LabMarkerId, baseline: Baseline,
-        parameterSetId: ParameterSetId)
-      r.routeAdjustments = RouteAdjustments.map(\.value)
-      r.calibrationOptions = CalibrationOptions.value
+        profileId: profileId, hormone: hormone, asOf: asOf, bodyWeightKg: bodyWeightKg,
+        model: model, calibration: calibration, labMarkerId: labMarkerId, baseline: baseline,
+        parameterSetId: parameterSetId)
+      r.routeAdjustments = routeAdjustments.map(\.value)
+      r.calibrationOptions = calibrationOptions.value
       return r
+    }
+    enum CodingKeys: String, CodingKey {
+      case profileId = "ProfileId"
+      case hormone = "Hormone"
+      case asOf = "AsOf"
+      case bodyWeightKg = "BodyWeightKg"
+      case model = "Model"
+      case calibration = "Calibration"
+      case labMarkerId = "LabMarkerId"
+      case baseline = "Baseline"
+      case parameterSetId = "ParameterSetId"
+      case routeAdjustments = "RouteAdjustments"
+      case calibrationOptions = "CalibrationOptions"
     }
   }
   struct Options: Decodable, Sendable {
-    let MaximumAmplitudeFold: Double, MaximumAbsorptionFold: Double, LogResidualScale: Double,
-      MinimumDrugContribution: Double?, SampleClusterWidth: String, MinimumAbsorptionClusters: Int
+    let maximumAmplitudeFold: Double, maximumAbsorptionFold: Double, logResidualScale: Double,
+      minimumDrugContribution: Double?, sampleClusterWidth: String, minimumAbsorptionClusters: Int
     var value: CalibrationOptions {
       var o = CalibrationOptions()
-      o.maximumAmplitudeFold = MaximumAmplitudeFold
-      o.maximumAbsorptionFold = MaximumAbsorptionFold
-      o.logResidualScale = LogResidualScale
-      o.minimumDrugContribution = MinimumDrugContribution
-      o.minimumAbsorptionClusters = MinimumAbsorptionClusters
-      o.sampleClusterHours = Double(SampleClusterWidth.prefix(2))!
+      o.maximumAmplitudeFold = maximumAmplitudeFold
+      o.maximumAbsorptionFold = maximumAbsorptionFold
+      o.logResidualScale = logResidualScale
+      o.minimumDrugContribution = minimumDrugContribution
+      o.minimumAbsorptionClusters = minimumAbsorptionClusters
+      o.sampleClusterHours = Double(sampleClusterWidth.prefix(2))!
       return o
+    }
+    enum CodingKeys: String, CodingKey {
+      case maximumAmplitudeFold = "MaximumAmplitudeFold"
+      case maximumAbsorptionFold = "MaximumAbsorptionFold"
+      case logResidualScale = "LogResidualScale"
+      case minimumDrugContribution = "MinimumDrugContribution"
+      case sampleClusterWidth = "SampleClusterWidth"
+      case minimumAbsorptionClusters = "MinimumAbsorptionClusters"
     }
   }
   struct Adjustment: Decodable, Sendable {
-    let CompoundCode: String, Route: RouteOfAdministration, Source: String,
-      AbsorptionRateMultiplier: Double, HydrolysisRateMultiplier: Double,
-      EliminationRateMultiplier: Double, ExposureMultiplier: Double, FastFraction: Double?,
-      GelPenetrationMultiplier: Double, GelSurfaceLossMultiplier: Double
+    let compoundCode: String, route: RouteOfAdministration, source: String,
+      absorptionRateMultiplier: Double, hydrolysisRateMultiplier: Double,
+      eliminationRateMultiplier: Double, exposureMultiplier: Double, fastFraction: Double?,
+      gelPenetrationMultiplier: Double, gelSurfaceLossMultiplier: Double
     var value: RouteAdjustment {
-      var a = RouteAdjustment(compoundCode: CompoundCode, route: Route, source: Source)
-      a.absorptionRateMultiplier = AbsorptionRateMultiplier
-      a.hydrolysisRateMultiplier = HydrolysisRateMultiplier
-      a.eliminationRateMultiplier = EliminationRateMultiplier
-      a.exposureMultiplier = ExposureMultiplier
-      a.fastFraction = FastFraction
-      a.gelPenetrationMultiplier = GelPenetrationMultiplier
-      a.gelSurfaceLossMultiplier = GelSurfaceLossMultiplier
+      var a = RouteAdjustment(compoundCode: compoundCode, route: route, source: source)
+      a.absorptionRateMultiplier = absorptionRateMultiplier
+      a.hydrolysisRateMultiplier = hydrolysisRateMultiplier
+      a.eliminationRateMultiplier = eliminationRateMultiplier
+      a.exposureMultiplier = exposureMultiplier
+      a.fastFraction = fastFraction
+      a.gelPenetrationMultiplier = gelPenetrationMultiplier
+      a.gelSurfaceLossMultiplier = gelSurfaceLossMultiplier
       return a
+    }
+    enum CodingKeys: String, CodingKey {
+      case compoundCode = "CompoundCode"
+      case route = "Route"
+      case source = "Source"
+      case absorptionRateMultiplier = "AbsorptionRateMultiplier"
+      case hydrolysisRateMultiplier = "HydrolysisRateMultiplier"
+      case eliminationRateMultiplier = "EliminationRateMultiplier"
+      case exposureMultiplier = "ExposureMultiplier"
+      case fastFraction = "FastFraction"
+      case gelPenetrationMultiplier = "GelPenetrationMultiplier"
+      case gelSurfaceLossMultiplier = "GelSurfaceLossMultiplier"
     }
   }
   struct Output: Decodable, Sendable {
-    let points: [Point], CalibrationStatus: HRTDBEstimation.CalibrationStatus, Amplitude: Double,
-      DepotAbsorption: Double, IndependentSampleClusters: Int,
-      AbsorptionEvidence: AbsorptionDiagnostic, AmplitudeAtBound: Bool, DoseDiagnostics: [Dose],
-      LabDiagnostics: [Lab]
+    let points: [Point], calibrationStatus: HRTDBEstimation.CalibrationStatus, amplitude: Double,
+      depotAbsorption: Double, independentSampleClusters: Int,
+      absorptionEvidence: AbsorptionDiagnostic, amplitudeAtBound: Bool, doseDiagnostics: [Dose],
+      labDiagnostics: [Lab]
+    enum CodingKeys: String, CodingKey {
+      case points
+      case calibrationStatus = "CalibrationStatus"
+      case amplitude = "Amplitude"
+      case depotAbsorption = "DepotAbsorption"
+      case independentSampleClusters = "IndependentSampleClusters"
+      case absorptionEvidence = "AbsorptionEvidence"
+      case amplitudeAtBound = "AmplitudeAtBound"
+      case doseDiagnostics = "DoseDiagnostics"
+      case labDiagnostics = "LabDiagnostics"
+    }
   }
   struct Point: Decodable, Sendable {
-    let At: Instant, Exogenous: Double, Total: Double?, HasIncompleteHistory: Bool,
-      UsesPlannedWear: Bool
+    let at: Instant, exogenous: Double, total: Double?, hasIncompleteHistory: Bool,
+      usesPlannedWear: Bool
+    enum CodingKeys: String, CodingKey {
+      case at = "At"
+      case exogenous = "Exogenous"
+      case total = "Total"
+      case hasIncompleteHistory = "HasIncompleteHistory"
+      case usesPlannedWear = "UsesPlannedWear"
+    }
   }
-  struct Dose: Decodable, Sendable { let LogId: UUID, Issue: DoseIssue, CompoundCode: String? }
+  struct Dose: Decodable, Sendable {
+    let logId: UUID, issue: DoseIssue, compoundCode: String?
+    enum CodingKeys: String, CodingKey {
+      case logId = "LogId"
+      case issue = "Issue"
+      case compoundCode = "CompoundCode"
+    }
+  }
   struct Lab: Decodable, Sendable {
-    let ItemId: UUID, Disposition: LabDisposition, Observed: Double?, Predicted: Double?,
-      Residual: Double?
+    let itemId: UUID, disposition: LabDisposition, observed: Double?, predicted: Double?,
+      residual: Double?
+    enum CodingKeys: String, CodingKey {
+      case itemId = "ItemId"
+      case disposition = "Disposition"
+      case observed = "Observed"
+      case predicted = "Predicted"
+      case residual = "Residual"
+    }
   }
   let input: Input, output: Output?
   static let cases: Result<[Vector], any Error> = Result {
@@ -95,30 +160,30 @@ struct EstimationTests {
       return
     }
     let actual = try run()
-    #expect(actual.calibrationStatus == expected.CalibrationStatus, name)
-    #expect(actual.absorptionEvidence == expected.AbsorptionEvidence, name)
-    #expect(actual.independentSampleClusters == expected.IndependentSampleClusters, name)
-    #expect(actual.amplitudeAtBound == expected.AmplitudeAtBound, name)
-    #expect(close(actual.amplitude, expected.Amplitude), name)
-    #expect(close(actual.depotAbsorption, expected.DepotAbsorption), name)
-    #expect(actual.doseDiagnostics.map(\.issue) == expected.DoseDiagnostics.map(\.Issue), name)
-    #expect(actual.doseDiagnostics.map(\.logId) == expected.DoseDiagnostics.map(\.LogId), name)
+    #expect(actual.calibrationStatus == expected.calibrationStatus, name)
+    #expect(actual.absorptionEvidence == expected.absorptionEvidence, name)
+    #expect(actual.independentSampleClusters == expected.independentSampleClusters, name)
+    #expect(actual.amplitudeAtBound == expected.amplitudeAtBound, name)
+    #expect(close(actual.amplitude, expected.amplitude), name)
+    #expect(close(actual.depotAbsorption, expected.depotAbsorption), name)
+    #expect(actual.doseDiagnostics.map(\.issue) == expected.doseDiagnostics.map(\.issue), name)
+    #expect(actual.doseDiagnostics.map(\.logId) == expected.doseDiagnostics.map(\.logId), name)
     #expect(
-      actual.doseDiagnostics.map(\.code) == expected.DoseDiagnostics.map(\.CompoundCode), name)
+      actual.doseDiagnostics.map(\.code) == expected.doseDiagnostics.map(\.compoundCode), name)
     #expect(
-      actual.labDiagnostics.map(\.disposition) == expected.LabDiagnostics.map(\.Disposition), name)
-    for l in expected.LabDiagnostics {
-      let d = try #require(actual.labDiagnostics.first { $0.itemId == l.ItemId }, name)
-      #expect(close(d.observed, l.Observed), name)
-      #expect(close(d.predicted, l.Predicted), name)
-      #expect(close(d.residual, l.Residual), name)
+      actual.labDiagnostics.map(\.disposition) == expected.labDiagnostics.map(\.disposition), name)
+    for l in expected.labDiagnostics {
+      let d = try #require(actual.labDiagnostics.first { $0.itemId == l.itemId }, name)
+      #expect(close(d.observed, l.observed), name)
+      #expect(close(d.predicted, l.predicted), name)
+      #expect(close(d.residual, l.residual), name)
     }
     for p in expected.points {
-      let x = actual.at(p.At)
-      #expect(close(x.exogenous, p.Exogenous), name)
-      #expect(close(x.total, p.Total), name)
-      #expect(x.hasIncompleteHistory == p.HasIncompleteHistory, name)
-      #expect(x.usesPlannedWear == p.UsesPlannedWear, name)
+      let x = actual.at(p.at)
+      #expect(close(x.exogenous, p.exogenous), name)
+      #expect(close(x.total, p.total), name)
+      #expect(x.hasIncompleteHistory == p.hasIncompleteHistory, name)
+      #expect(x.usesPlannedWear == p.usesPlannedWear, name)
     }
   }
 }
