@@ -10,6 +10,10 @@ public struct Profile: TrackedRecord {
   public var agab: BiologicalSex?
   public var hrtType: HrtType?
   public var hrtStartDate: LocalDate?
+  public var height: Decimal?
+  public var heightUnit: LengthUnit?
+  public var weight: Decimal?
+  public var weightUnit: MassUnit?
   public var notes: String?
 
   public init(
@@ -22,6 +26,10 @@ public struct Profile: TrackedRecord {
     agab: BiologicalSex? = nil,
     hrtType: HrtType? = nil,
     hrtStartDate: LocalDate? = nil,
+    height: Decimal? = nil,
+    heightUnit: LengthUnit? = nil,
+    weight: Decimal? = nil,
+    weightUnit: MassUnit? = nil,
     notes: String? = nil
   ) {
     self.id = id
@@ -33,6 +41,10 @@ public struct Profile: TrackedRecord {
     self.agab = agab
     self.hrtType = hrtType
     self.hrtStartDate = hrtStartDate
+    self.height = height
+    self.heightUnit = heightUnit
+    self.weight = weight
+    self.weightUnit = weightUnit
     self.notes = notes
   }
 
@@ -46,6 +58,10 @@ public struct Profile: TrackedRecord {
     case agab = "Agab"
     case hrtType = "HrtType"
     case hrtStartDate = "HrtStartDate"
+    case height = "Height"
+    case heightUnit = "HeightUnit"
+    case weight = "Weight"
+    case weightUnit = "WeightUnit"
     case notes = "Notes"
   }
 }

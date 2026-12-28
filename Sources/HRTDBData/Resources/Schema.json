@@ -9,6 +9,10 @@
     "Agab": "BiologicalSex?",
     "HrtType": "HrtType?",
     "HrtStartDate": "Date?",
+    "Height": "Decimal?",
+    "HeightUnit": "LengthUnit?",
+    "Weight": "Decimal?",
+    "WeightUnit": "MassUnit?",
     "Notes": "String?"
   },
   "Medication": {

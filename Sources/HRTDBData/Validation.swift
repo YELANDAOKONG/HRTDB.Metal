@@ -15,6 +15,12 @@ extension DataSnapshot {
     try generalVersion.validate()
     guard generalVersion == GeneralVersion() else { throw HRTError.unsupportedVersion }
     let owners = try index(profiles)
+    for profile in profiles {
+      guard (profile.height == nil) == (profile.heightUnit == nil),
+        (profile.weight == nil) == (profile.weightUnit == nil),
+        (profile.height ?? 1) > 0, (profile.weight ?? 1) > 0
+      else { throw HRTError.invalidDocument }
+    }
     func owned<T: Identifiable>(_ rows: [T], _ key: KeyPath<T, UUID>) throws -> [UUID: T]
     where T.ID == UUID {
       guard rows.allSatisfy({ owners[$0[keyPath: key]] != nil }) else {

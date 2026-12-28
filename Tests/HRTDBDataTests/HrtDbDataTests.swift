@@ -102,6 +102,13 @@ extension HrtDbDataTests {
     let s = DataSnapshot(profiles: [profile], medicationLogs: [row])
     #expect(try HrtDbData.decode(HrtDbData.export(s, format: format), format: format) == s)
   }
+  @Test(arguments: DataFormat.allCases) func profileMeasurements(_ format: DataFormat) throws {
+    let profile = Profile(height: 170.5, heightUnit: .centimeter, weight: 140.25, weightUnit: .pound)
+    let snapshot = DataSnapshot(profiles: [profile])
+    let bytes = try HrtDbData.export(snapshot, format: format)
+    #expect(try HrtDbData.decode(bytes, format: format) == snapshot)
+  }
+
   @Test func encryptedFile() throws {
     let url = URL.temporaryDirectory.appending(path: UUID().uuidString + ".yml")
     defer { try? FileManager.default.removeItem(at: url) }
