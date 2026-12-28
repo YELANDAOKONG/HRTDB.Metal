@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+.crystal/
+.tempdir
+.DS_Store
