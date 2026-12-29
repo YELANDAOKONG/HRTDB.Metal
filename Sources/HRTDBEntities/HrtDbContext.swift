@@ -98,6 +98,7 @@ public actor HrtDbContext {
       case "SymptomDefinition": try append(\.symptomDefinitions)
       case "SymptomRecord": try append(\.symptomRecords)
       case "Attachment": try append(\.attachments)
+      case "EstimationPreference": try append(\.estimationPreferences)
       case "PersonalPkModel": try append(\.personalPkModels)
       default: throw HRTError.invalidDocument
       }
@@ -131,7 +132,9 @@ public actor HrtDbContext {
   {
     let context = ModelContext(container)
     context.autosaveEnabled = false
-    guard try read(context).id == revision else { throw HRTError.conflict }
+    let previous = try read(context)
+    guard previous.id == revision else { throw HRTError.conflict }
+    try snapshot.validateModelHistory(previous.snapshot)
     return try store(snapshot, context)
   }
   private func store(_ snapshot: DataSnapshot, _ context: ModelContext) throws -> DatabaseRevision {
@@ -176,6 +179,7 @@ public actor HrtDbContext {
     try save(snapshot.symptomDefinitions)
     try save(snapshot.symptomRecords)
     try save(snapshot.attachments)
+    try save(snapshot.estimationPreferences)
     try save(snapshot.personalPkModels)
     let header = Manifest(
       revision: UUID(), version: snapshot.generalVersion, records: keys,

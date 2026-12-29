@@ -257,23 +257,52 @@
     "ContentType": "String",
     "Content": "Bytes"
   },
+  "EstimationPreference": {
+    "Id": "Uuid",
+    "CreatedAt": "DateTimeOffset",
+    "UpdatedAt": "DateTimeOffset",
+    "ArchivedAt": "DateTimeOffset?",
+    "ProfileId": "Uuid",
+    "TargetId": "String",
+    "AlgorithmId": "String",
+    "ParameterSetId": "String",
+    "PersonalPkModelId": "Uuid?",
+    "MarkerId": "Uuid?",
+    "CalibrationMethodId": "String",
+    "Settings": "EstimationSetting[]"
+  },
   "PersonalPkModel": {
     "Id": "Uuid",
     "CreatedAt": "DateTimeOffset",
     "UpdatedAt": "DateTimeOffset",
     "ArchivedAt": "DateTimeOffset?",
     "ProfileId": "Uuid",
+    "TargetId": "String",
+    "AlgorithmId": "String",
+    "ParameterSetId": "String",
+    "SeriesId": "Uuid",
     "ModelName": "String",
     "ModelVersion": "String",
     "Revision": "Int32",
-    "MedicationId": "Uuid",
-    "Route": "RouteOfAdministration",
-    "MarkerId": "Uuid",
+    "MarkerId": "Uuid?",
     "FitMethod": "String?",
     "FittedAt": "DateTimeOffset?",
     "Notes": "String?",
+    "RouteAdjustments": "PkRouteAdjustment[]",
     "Parameters": "PkParameter[]",
     "Observations": "PkObservation[]"
+  },
+  "PkRouteAdjustment": {
+    "Id": "Uuid",
+    "CreatedAt": "DateTimeOffset",
+    "UpdatedAt": "DateTimeOffset",
+    "ArchivedAt": "DateTimeOffset?",
+    "ModelId": "Uuid",
+    "CompoundCode": "String",
+    "Route": "RouteOfAdministration",
+    "MedicationId": "Uuid?",
+    "Source": "String",
+    "Settings": "EstimationSetting[]"
   },
   "PkParameter": {
     "Id": "Uuid",
@@ -375,11 +404,19 @@
     "SymptomDefinitions": "SymptomDefinition[]",
     "SymptomRecords": "SymptomRecord[]",
     "Attachments": "Attachment[]",
+    "EstimationPreferences": "EstimationPreference[]",
     "PersonalPkModels": "PersonalPkModel[]"
   },
   "Envelope": {
     "KeyDerivation": "String",
     "Salt": "Bytes",
     "Ciphertext": "Bytes"
+  },
+  "EstimationSetting": {
+    "Name": "String",
+    "DecimalValue": "Decimal?",
+    "BooleanValue": "Boolean?",
+    "TextValue": "String?",
+    "Unit": "String?"
   }
 }

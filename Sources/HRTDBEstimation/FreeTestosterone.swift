@@ -4,12 +4,13 @@ import HRTDBDomain
 extension EstimationResult {
   /// Free T in ng/dL, available for complete total T estimates with an explicit baseline.
   public func freeTestosterone(
-    at time: Instant, shbgNmolPerL: Double = 30, albuminGPerDl: Double = 4.3
+    at time: Instant, shbgNmolPerL: Double? = nil, albuminGPerDl: Double? = nil
   ) throws -> Double? {
-    guard request.hormone == .testosterone else { throw HRTError.invalidRequest }
+    guard request.target == .testosterone else { throw HRTError.invalidRequest }
     guard let total = at(time).total else { return nil }
     return try Self.freeTestosterone(
-      totalNgPerDl: total, shbgNmolPerL: shbgNmolPerL, albuminGPerDl: albuminGPerDl)
+      totalNgPerDl: total, shbgNmolPerL: shbgNmolPerL ?? request.shbgNmolPerL ?? 30,
+      albuminGPerDl: albuminGPerDl ?? request.albuminGPerDl ?? 4.3)
   }
 
   /// Vermeulen binding calculation. Total and free testosterone are both in ng/dL.

@@ -56,7 +56,8 @@ func completeDataset() throws -> DataSnapshot {
       startedAt: instant, severity: 2)
   ]
   var model = PersonalPkModel(
-    profileId: profile, modelName: "Test", modelVersion: "1", medicationId: med, route: .oral,
+    profileId: profile, targetId: "Estradiol", algorithmId: "DualDepot", parameterSetId: "HRTDB",
+    modelName: "Test", modelVersion: "1",
     markerId: marker.id, fitMethod: "Test", fittedAt: instant)
   model.parameters = [.init(modelId: model.id, name: "a", value: 1, unit: "1")]
   model.observations = [
@@ -64,7 +65,19 @@ func completeDataset() throws -> DataSnapshot {
       modelId: model.id, labItemId: result.id, collectedAt: instant, observed: 37, predicted: 36,
       unit: "pg/mL")
   ]
+  model.routeAdjustments = [
+    .init(modelId: model.id, compoundCode: "EV", route: .oral, medicationId: med, source: "Sample")
+  ]
   data.personalPkModels = [model]
+  data.estimationPreferences = [
+    .init(
+      profileId: profile, targetId: "Estradiol", algorithmId: "DualDepot", parameterSetId: "HRTDB",
+      personalPkModelId: model.id, calibrationMethodId: "None",
+      settings: [.init(name: "Baseline", decimalValue: 15, unit: "pg/mL")]),
+    .init(
+      profileId: profile, targetId: "CyproteroneAcetate", algorithmId: "DualDepot",
+      parameterSetId: "HRTDB", calibrationMethodId: "None"),
+  ]
   return data
 }
 @Test(arguments: DataFormat.allCases) func allRecords(_ format: DataFormat) throws {
@@ -112,7 +125,7 @@ func completeDataset() throws -> DataSnapshot {
     { $0.inventoryLots[0].profileId = $0.profiles[1].id },
     { $0.medicationLogs[0].profileId = $0.profiles[1].id },
     { $0.medicationPlans[0].profileId = $0.profiles[1].id },
-    { $0.personalPkModels[0].profileId = $0.profiles[1].id },
+    { $0.estimationPreferences[0].profileId = $0.profiles[1].id },
     { $0.labReports[0].profileId = $0.profiles[1].id },
     { $0.journalRecords[0].profileId = $0.profiles[1].id },
     { $0.symptomRecords[0].profileId = $0.profiles[1].id },
@@ -135,14 +148,13 @@ func completeDataset() throws -> DataSnapshot {
 }
 
 @Test(arguments: DataFormat.allCases)
-func residualCompatibility(_ format: DataFormat) throws {
+func residualRoundTrip(_ format: DataFormat) throws {
   var snapshot = try completeDataset()
   for predicted in [Decimal(36), 37, 38] {
     snapshot.personalPkModels[0].observations[0].predicted = predicted
-    let draft = try HrtDbData.export(snapshot, format: format, compatibility: .protocolDraft)
-    #expect(try HrtDbData.export(snapshot, format: format) == draft)
-    #expect(try HrtDbData.decode(draft, format: format) == snapshot)
-    #expect(draft.range(of: Data("Residual".utf8)) != nil)
+    let encoded = try HrtDbData.export(snapshot, format: format)
+    #expect(try HrtDbData.decode(encoded, format: format) == snapshot)
+    #expect(encoded.range(of: Data("Residual".utf8)) != nil)
   }
 }
 
@@ -159,4 +171,71 @@ func residualCompatibility(_ format: DataFormat) throws {
   let decoded = try HrtDbData.decode(Data(wrong.utf8))
   #expect(decoded.personalPkModels[0].observations[0].residual == 1)
   #expect(try HrtDbData.export(decoded) == Data(text.utf8))
+}
+
+@Test func estimationPreferenceIntegrity() async throws {
+  let db = try HrtDbContext()
+  let saved = try await db.transaction { s in
+    s = try completeDataset()
+    for _ in 0..<2 {
+      var archived = s.estimationPreferences[0]
+      archived.id = UUID()
+      archived.archivedAt = .now
+      s.estimationPreferences.append(archived)
+    }
+  }
+  let invalid: [@Sendable (inout DataSnapshot) -> Void] = [
+    { $0.estimationPreferences[2].archivedAt = nil },
+    { $0.estimationPreferences[0].settings[0].booleanValue = false },
+    { $0.estimationPreferences[0].settings.append(.init(name: "Baseline", decimalValue: 1)) },
+    { $0.estimationPreferences[0].algorithmId = "Other" },
+    { $0.personalPkModels[0].archivedAt = .now },
+    {
+      $0.personalPkModels[0].routeAdjustments[0].settings = [.init(name: "Scale", decimalValue: 1)]
+    },
+    { $0.labReports[0].items[0].markerId = UUID() },
+    { $0.personalPkModels.removeAll() },
+    { s in
+      let model = s.personalPkModels[0]
+      s.personalPkModels.append(
+        .init(
+          profileId: model.profileId, targetId: "Other", algorithmId: "Custom",
+          parameterSetId: "Demo", seriesId: model.seriesId, modelName: "Example", modelVersion: "1",
+          revision: 2))
+    },
+  ]
+  for change in invalid {
+    await #expect(throws: HRTError.self) { try await db.transaction { change(&$0) } }
+  }
+  #expect(try await db.read().snapshot == saved.snapshot)
+  var replacement = saved.snapshot
+  replacement.personalPkModels[0].observations[0].observed = 99
+  await #expect(throws: HRTError.conflict) {
+    try await db.replace(with: replacement, expecting: saved.id)
+  }
+  let archived = try await db.transaction { s in
+    s.estimationPreferences[0].personalPkModelId = nil
+    s.personalPkModels[0].archivedAt = .now
+    s.labReports[0].items[0].archivedAt = .now
+    s.labReports[0].items[0].value = 50
+  }
+  #expect(archived.snapshot.personalPkModels[0].observations[0].observed == 37)
+  let deleted = try await db.transaction { $0 = DataSnapshot() }
+  #expect(deleted.snapshot.personalPkModels.isEmpty)
+}
+
+@Test func fitRequiresEligibleEvidence() async throws {
+  let db = try HrtDbContext()
+  await #expect(throws: HRTError.invalidReference) {
+    try await db.transaction { s in
+      s = try completeDataset()
+      s.labReports[0].archivedAt = .now
+    }
+  }
+  await #expect(throws: HRTError.invalidReference) {
+    try await db.transaction { s in
+      s = try completeDataset()
+      s.labReports[0].items[0].archivedAt = .now
+    }
+  }
 }

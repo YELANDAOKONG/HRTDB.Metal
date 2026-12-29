@@ -90,7 +90,7 @@ public struct AppliedDoseParameters: Sendable {
         * slow
     }
     let unitsPerMgPerLiter: Double =
-      switch p.hormone {
+      switch p.target {
       case .estradiol: 1e6
       case .testosterone: 1e5
       case .cyproteroneAcetate, .bicalutamide: 1e3

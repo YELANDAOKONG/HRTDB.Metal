@@ -14,6 +14,24 @@ private func distinct<T: Hashable>(_ keys: [T]) throws {
 }
 
 extension DataSnapshot {
+  func validateModelHistory(_ prior: Self) throws {
+    let currentProfiles = Set(profiles.map(\.id))
+    let byId = Dictionary(grouping: personalPkModels, by: \.id)
+    let bySeries = Dictionary(grouping: personalPkModels, by: \.seriesId)
+    for previous in prior.personalPkModels {
+      if let owner = bySeries[previous.seriesId]?.first {
+        guard owner.profileId == previous.profileId, owner.targetId == previous.targetId
+        else { throw HRTError.conflict }
+      }
+      guard previous.fittedAt != nil, currentProfiles.contains(previous.profileId) else { continue }
+      guard var current = byId[previous.id]?.first else { throw HRTError.conflict }
+      current.archivedAt = previous.archivedAt
+      current.notes = previous.notes
+      current.updatedAt = previous.updatedAt
+      guard current == previous else { throw HRTError.conflict }
+    }
+  }
+
   mutating func prepare(_ prior: Self) throws {
     let now = Instant.now
     func touch<T: TrackedRecord>(_ rows: inout [T], _ old: [T]) throws {
@@ -77,7 +95,9 @@ extension DataSnapshot {
       }
       try touch(&labReports[i].items, old)
     }
-    let items = labReports.flatMap(\.items)
+    try validateModelHistory(prior)
+    let items = labReports.filter { $0.archivedAt == nil }.flatMap(\.items)
+    try touch(&estimationPreferences, prior.estimationPreferences)
     for i in personalPkModels.indices {
       let model = personalPkModels[i]
       let old = prior.personalPkModels.first { $0.id == model.id }
@@ -87,6 +107,7 @@ extension DataSnapshot {
           item.archivedAt == nil, item.value != nil
         else { throw HRTError.invalidReference }
       }
+      try touch(&personalPkModels[i].routeAdjustments, old?.routeAdjustments ?? [])
       try touch(&personalPkModels[i].observations, old?.observations ?? [])
       try touch(&personalPkModels[i].parameters, old?.parameters ?? [])
     }
@@ -109,13 +130,6 @@ extension DataSnapshot {
   func validateForStorage() throws {
     try distinct(labMarkers.map { [$0.profileId?.uuidString ?? "", $0.code] })
     try distinct(symptomDefinitions.map { [$0.profileId.uuidString, $0.name] })
-    try distinct(
-      personalPkModels.map {
-        [
-          $0.medicationId.uuidString, $0.route.rawValue, $0.markerId.uuidString, $0.modelName,
-          $0.modelVersion, String($0.revision),
-        ]
-      })
     try distinct(
       medicationLogs.compactMap { l -> [String]? in
         guard let id = l.planDoseId, let time = l.scheduledAt else { return nil }

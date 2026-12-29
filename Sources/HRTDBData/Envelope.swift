@@ -34,10 +34,9 @@ public enum DataEncryptionCredentials: Sendable {
 }
 extension HrtDbData {
   public static func export(
-    _ snapshot: DataSnapshot, format: DataFormat = .json, credentials c: DataEncryptionCredentials,
-    compatibility: ExportCompatibility = .dotNet
+    _ snapshot: DataSnapshot, format: DataFormat = .json, credentials c: DataEncryptionCredentials
   ) throws -> Data {
-    var data = try export(snapshot, format: format, compatibility: compatibility)
+    var data = try export(snapshot, format: format)
     defer { data.resetBytes(in: 0..<data.count) }
     let salt = PasswordKeyDerivation.generateSalt()
     let payload = try LayeredEncryption.encrypt(
@@ -86,11 +85,10 @@ extension HrtDbData {
     try decode(Data(contentsOf: url), format: DataFormat(url: url), credentials: credentials)
   }
   public static func write(
-    _ snapshot: DataSnapshot, to url: URL, credentials: DataEncryptionCredentials,
-    compatibility: ExportCompatibility = .dotNet
+    _ snapshot: DataSnapshot, to url: URL, credentials: DataEncryptionCredentials
   ) throws {
     try export(
-      snapshot, format: DataFormat(url: url), credentials: credentials, compatibility: compatibility
+      snapshot, format: DataFormat(url: url), credentials: credentials
     ).write(
       to: url, options: .atomic)
   }

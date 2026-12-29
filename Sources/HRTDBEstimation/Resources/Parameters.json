@@ -9,7 +9,7 @@
     "Entries": [
       {
         "CompoundCode": "CPA",
-        "Hormone": "CyproteroneAcetate",
+        "Target": "CyproteroneAcetate",
         "Route": "Oral",
         "FastFraction": 0.5,
         "FastRate": 0.5,
@@ -32,7 +32,7 @@
       },
       {
         "CompoundCode": "BICA",
-        "Hormone": "Bicalutamide",
+        "Target": "Bicalutamide",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.10256574386709566,
@@ -55,7 +55,7 @@
       },
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -78,7 +78,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -101,7 +101,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -124,7 +124,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -147,7 +147,7 @@
       },
       {
         "CompoundCode": "TC",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.35,
         "FastRate": 0.016,
@@ -170,7 +170,7 @@
       },
       {
         "CompoundCode": "TE",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.35,
         "FastRate": 0.022,
@@ -193,7 +193,7 @@
       },
       {
         "CompoundCode": "TU",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.3,
         "FastRate": 0.005,
@@ -216,7 +216,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.32,
@@ -239,7 +239,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.05,
@@ -262,7 +262,7 @@
       },
       {
         "CompoundCode": "TU",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.450550912583251,
@@ -285,7 +285,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.06,
         "FastRate": 1.8,
@@ -308,7 +308,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -331,7 +331,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.022,
@@ -354,7 +354,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.05534590723252352,
@@ -377,7 +377,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -400,7 +400,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -423,7 +423,7 @@
       },
       {
         "CompoundCode": "EU",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 1,
         "FastRate": 0.00082,
@@ -446,7 +446,7 @@
       },
       {
         "CompoundCode": "TC",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "SubcutaneousInjection",
         "FastFraction": 0.35,
         "FastRate": 0.008,
@@ -469,7 +469,7 @@
       },
       {
         "CompoundCode": "TE",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "SubcutaneousInjection",
         "FastFraction": 0.35,
         "FastRate": 0.011,
@@ -499,7 +499,7 @@
     },
     "LayeredGelRoute": {
       "CompoundCode": "E2",
-      "Hormone": "Estradiol",
+      "Target": "Estradiol",
       "Route": "TransdermalGel",
       "FastFraction": 1,
       "FastRate": 0,
@@ -563,7 +563,7 @@
     "Entries": [
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -586,7 +586,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -609,7 +609,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -632,7 +632,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -655,7 +655,7 @@
       },
       {
         "CompoundCode": "TC",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.35,
         "FastRate": 0.016,
@@ -678,7 +678,7 @@
       },
       {
         "CompoundCode": "TE",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.35,
         "FastRate": 0.022,
@@ -701,7 +701,7 @@
       },
       {
         "CompoundCode": "TU",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.3,
         "FastRate": 0.005,
@@ -724,7 +724,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.32,
@@ -747,7 +747,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.05,
@@ -770,7 +770,7 @@
       },
       {
         "CompoundCode": "TU",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.450550912583251,
@@ -793,7 +793,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -816,7 +816,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -839,7 +839,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.022,
@@ -862,7 +862,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.05534590723252352,
@@ -885,7 +885,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -908,7 +908,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -949,7 +949,7 @@
     "Entries": [
       {
         "CompoundCode": "CPA",
-        "Hormone": "CyproteroneAcetate",
+        "Target": "CyproteroneAcetate",
         "Route": "Oral",
         "FastFraction": 0.868573910211172,
         "FastRate": 0.6,
@@ -972,7 +972,7 @@
       },
       {
         "CompoundCode": "BICA",
-        "Hormone": "Bicalutamide",
+        "Target": "Bicalutamide",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.1,
@@ -996,7 +996,7 @@
       },
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -1019,7 +1019,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -1042,7 +1042,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -1065,7 +1065,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -1088,7 +1088,7 @@
       },
       {
         "CompoundCode": "EU",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0,
         "FastRate": 0.00082,
@@ -1111,7 +1111,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.32,
@@ -1134,7 +1134,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.05,
@@ -1157,7 +1157,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -1180,7 +1180,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -1203,7 +1203,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -1233,7 +1233,7 @@
     },
     "LayeredGelRoute": {
       "CompoundCode": "E2",
-      "Hormone": "Estradiol",
+      "Target": "Estradiol",
       "Route": "TransdermalGel",
       "FastFraction": 1,
       "FastRate": 0,
@@ -1307,7 +1307,7 @@
     "Entries": [
       {
         "CompoundCode": "CPA",
-        "Hormone": "CyproteroneAcetate",
+        "Target": "CyproteroneAcetate",
         "Route": "Oral",
         "FastFraction": 0.868573910211172,
         "FastRate": 0.6,
@@ -1330,7 +1330,7 @@
       },
       {
         "CompoundCode": "BICA",
-        "Hormone": "Bicalutamide",
+        "Target": "Bicalutamide",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.1,
@@ -1354,7 +1354,7 @@
       },
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -1377,7 +1377,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -1400,7 +1400,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -1423,7 +1423,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -1446,7 +1446,7 @@
       },
       {
         "CompoundCode": "EU",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0,
         "FastRate": 0.00082,
@@ -1469,7 +1469,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.045,
@@ -1492,7 +1492,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.045,
@@ -1515,7 +1515,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -1538,7 +1538,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.06,
         "FastRate": 1.8,
@@ -1561,7 +1561,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.06,
         "FastRate": 1.8,
@@ -1591,7 +1591,7 @@
     },
     "LayeredGelRoute": {
       "CompoundCode": "E2",
-      "Hormone": "Estradiol",
+      "Target": "Estradiol",
       "Route": "TransdermalGel",
       "FastFraction": 1,
       "FastRate": 0,
@@ -1665,7 +1665,7 @@
     "Entries": [
       {
         "CompoundCode": "CPA",
-        "Hormone": "CyproteroneAcetate",
+        "Target": "CyproteroneAcetate",
         "Route": "Oral",
         "FastFraction": 0.5,
         "FastRate": 0.5,
@@ -1688,7 +1688,7 @@
       },
       {
         "CompoundCode": "BICA",
-        "Hormone": "Bicalutamide",
+        "Target": "Bicalutamide",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.10256574386709566,
@@ -1711,7 +1711,7 @@
       },
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -1734,7 +1734,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -1757,7 +1757,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -1780,7 +1780,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -1803,7 +1803,7 @@
       },
       {
         "CompoundCode": "EU",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.08,
         "FastRate": 0.006,
@@ -1826,7 +1826,7 @@
       },
       {
         "CompoundCode": "TC",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.35,
         "FastRate": 0.025,
@@ -1849,7 +1849,7 @@
       },
       {
         "CompoundCode": "TE",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.035,
@@ -1872,7 +1872,7 @@
       },
       {
         "CompoundCode": "TU",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "IntramuscularInjection",
         "FastFraction": 0,
         "FastRate": 0.0005776226504666211,
@@ -1895,7 +1895,7 @@
       },
       {
         "CompoundCode": "TC",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "SubcutaneousInjection",
         "FastFraction": 0.35,
         "FastRate": 0.0125,
@@ -1918,7 +1918,7 @@
       },
       {
         "CompoundCode": "TE",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "SubcutaneousInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0175,
@@ -1941,7 +1941,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.32,
@@ -1964,7 +1964,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.05,
@@ -1987,7 +1987,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.0193,
@@ -2010,7 +2010,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -2033,7 +2033,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -2056,7 +2056,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.11,
         "FastRate": 1.8,
@@ -2079,7 +2079,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.05,
@@ -2102,7 +2102,7 @@
       },
       {
         "CompoundCode": "T",
-        "Hormone": "Testosterone",
+        "Target": "Testosterone",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -2143,7 +2143,7 @@
     "Entries": [
       {
         "CompoundCode": "EB",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.9,
         "FastRate": 0.144,
@@ -2166,7 +2166,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.4,
         "FastRate": 0.0216,
@@ -2189,7 +2189,7 @@
       },
       {
         "CompoundCode": "EC",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.229164549,
         "FastRate": 0.005035046,
@@ -2212,7 +2212,7 @@
       },
       {
         "CompoundCode": "EN",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0.05,
         "FastRate": 0.001,
@@ -2235,7 +2235,7 @@
       },
       {
         "CompoundCode": "EU",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "IntramuscularInjection",
         "FastFraction": 0,
         "FastRate": 0.00082,
@@ -2258,7 +2258,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.045,
@@ -2281,7 +2281,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Oral",
         "FastFraction": 1,
         "FastRate": 0.045,
@@ -2304,7 +2304,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
         "FastRate": 0,
@@ -2327,7 +2327,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "TransdermalGel",
         "FastFraction": 1,
         "FastRate": 0.04,
@@ -2350,7 +2350,7 @@
       },
       {
         "CompoundCode": "E2",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.08,
         "FastRate": 1.8,
@@ -2373,7 +2373,7 @@
       },
       {
         "CompoundCode": "EV",
-        "Hormone": "Estradiol",
+        "Target": "Estradiol",
         "Route": "Sublingual",
         "FastFraction": 0.08,
         "FastRate": 1.8,

@@ -17,6 +17,10 @@ struct HrtDbDataTests {
     for value in [clear, encrypted] {
       #expect(value.profiles.first?.displayName == "示例")
       #expect(value.labMarkers.count == 29)
+      let settings = try #require(value.estimationPreferences.first?.settings)
+      #expect(settings.first { $0.name == "Enabled" }?.booleanValue == false)
+      #expect(settings.first { $0.name == "Mode" }?.textValue == "Test")
+      #expect(settings.first { $0.name == "Scale" }?.decimalValue == 1.25)
       #expect(value.medicationLogs.first?.snapshot?.ingredients.first?.compoundMassMg == 2)
       #expect(value.attachments.first?.content == Data([1, 2, 3]))
       #expect(
@@ -103,7 +107,8 @@ extension HrtDbDataTests {
     #expect(try HrtDbData.decode(HrtDbData.export(s, format: format), format: format) == s)
   }
   @Test(arguments: DataFormat.allCases) func profileMeasurements(_ format: DataFormat) throws {
-    let profile = Profile(height: 170.5, heightUnit: .centimeter, weight: 140.25, weightUnit: .pound)
+    let profile = Profile(
+      height: 170.5, heightUnit: .centimeter, weight: 140.25, weightUnit: .pound)
     let snapshot = DataSnapshot(profiles: [profile])
     let bytes = try HrtDbData.export(snapshot, format: format)
     #expect(try HrtDbData.decode(bytes, format: format) == snapshot)

@@ -1,9 +1,6 @@
 import Foundation
 import HRTDBDomain
 
-/// Both options use the same wire schema as the current .NET implementation.
-public enum ExportCompatibility: Sendable { case dotNet, protocolDraft }
-
 /// Serializes individual protocol objects. Use HrtDbData to validate relationships
 /// and the supported version when importing or exporting a complete dataset.
 public enum HrtDbSerialization {
@@ -13,7 +10,7 @@ public enum HrtDbSerialization {
     return name
   }
   public static func encode<T: Encodable>(
-    _ value: T, format: DataFormat = .json, compatibility _: ExportCompatibility = .dotNet
+    _ value: T, format: DataFormat = .json
   ) throws -> Data {
     let name = try root(T.self)
     var parser = WireParser(try JSONEncoder().encode(value))

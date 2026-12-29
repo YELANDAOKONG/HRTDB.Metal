@@ -53,7 +53,9 @@ extension DataSnapshot {
     }
     _ = try owned(generalMeasurementRecords, \.profileId)
     _ = try owned(symptomRecords, \.profileId)
-    _ = try owned(personalPkModels, \.profileId)
+    let models = try owned(personalPkModels, \.profileId)
+    _ = try owned(estimationPreferences, \.profileId)
+    _ = try index(personalPkModels.flatMap(\.routeAdjustments))
     _ = try index(personalPkModels.flatMap(\.parameters))
     _ = try index(personalPkModels.flatMap(\.observations))
     _ = try index(attachments)
@@ -82,13 +84,46 @@ extension DataSnapshot {
       guard r.items.allSatisfy({ $0.reportId == r.id && validMarker($0.markerId, r.profileId) })
       else { throw HRTError.invalidReference }
     }
+    var active = [UUID: Set<String>]()
+    for preference in estimationPreferences {
+      guard preference.hasValidSettings else { throw HRTError.invalidDocument }
+      guard preference.matches(preference.personalPkModelId.flatMap { models[$0] }),
+        preference.markerId.map({ validMarker($0, preference.profileId) }) ?? true
+      else { throw HRTError.invalidReference }
+      if preference.archivedAt == nil,
+        !active[preference.profileId, default: []].insert(preference.targetId).inserted
+      {
+        throw HRTError.invalidDocument
+      }
+    }
+    var series = [UUID: PersonalPkModel]()
+    var revisions = [UUID: Set<Int32>]()
     for model in personalPkModels {
-      guard meds[model.medicationId]?.profileId == model.profileId,
-        validMarker(model.markerId, model.profileId),
+      let owner = series[model.seriesId] ?? model
+      guard model.hasValidDefinition, owner.profileId == model.profileId,
+        owner.targetId == model.targetId,
+        revisions[model.seriesId, default: []].insert(model.revision).inserted,
+        Set(model.parameters.map(\.name)).count == model.parameters.count,
+        Set(model.observations.map(\.labItemId)).count == model.observations.count
+      else { throw HRTError.invalidDocument }
+      series[model.seriesId] = model
+      guard model.markerId.map({ validMarker($0, model.profileId) }) ?? true,
         model.parameters.allSatisfy({ $0.modelId == model.id })
       else { throw HRTError.invalidReference }
+      var scopes = Set<[String]>()
+      for a in model.routeAdjustments {
+        guard a.modelId == model.id,
+          a.medicationId.map({ meds[$0]?.profileId == model.profileId }) ?? true
+        else { throw HRTError.invalidReference }
+        let scope = [
+          PkRouteAdjustment.normalizeCode(a.compoundCode), a.route.rawValue,
+          a.medicationId?.uuidString ?? "",
+        ]
+        guard a.hasValidSettings, a.archivedAt != nil || scopes.insert(scope).inserted
+        else { throw HRTError.invalidDocument }
+      }
       for o in model.observations {
-        guard o.modelId == model.id, let item = items[o.labItemId],
+        guard o.modelId == model.id, let item = items[o.labItemId], item.markerId == model.markerId,
           reports[item.reportId]?.profileId == model.profileId
         else { throw HRTError.invalidReference }
       }

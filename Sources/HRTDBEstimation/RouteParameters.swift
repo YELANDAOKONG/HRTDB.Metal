@@ -3,7 +3,7 @@ import HRTDBDomain
 
 public struct RouteParameters: Codable, Sendable, Equatable {
   public var compoundCode: String
-  public var hormone: Hormone
+  public var target: EstimationTarget
   public var route: RouteOfAdministration
   public var fastFraction: Double
   public var fastRate: Double
@@ -28,7 +28,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
 
   public init(
     compoundCode: String,
-    hormone: Hormone,
+    target: EstimationTarget,
     route: RouteOfAdministration,
     fastFraction: Double,
     fastRate: Double,
@@ -51,7 +51,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     requiresOilVehicle: Bool = false
   ) {
     self.compoundCode = compoundCode
-    self.hormone = hormone
+    self.target = target
     self.route = route
     self.fastFraction = fastFraction
     self.fastRate = fastRate
@@ -76,7 +76,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
 
   enum CodingKeys: String, CodingKey {
     case compoundCode = "CompoundCode"
-    case hormone = "Hormone"
+    case target = "Target"
     case route = "Route"
     case fastFraction = "FastFraction"
     case fastRate = "FastRate"

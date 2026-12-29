@@ -40,7 +40,7 @@ extension EstimationResult {
     guard let source = item.unit,
       let value = try? source.convert(
         n, to: unit,
-        molecularWeight: request.hormone == .estradiol
+        molecularWeight: request.target == .estradiol
           ? MolecularWeights.estradiol : MolecularWeights.testosterone
       ).scalar
     else { return diagnostic(.unsupportedUnit) }
@@ -49,7 +49,7 @@ extension EstimationResult {
       return diagnostic(.incompleteDoseHistory, value)
     }
     let threshold =
-      request.calibrationOptions.minimumDrugContribution ?? (request.hormone == .estradiol ? 1 : 5)
+      request.calibrationOptions.minimumDrugContribution ?? (request.target == .estradiol ? 1 : 5)
     return diagnostic(sum(collected, 1) < threshold ? .insufficientDrugContribution : .used, value)
   }
   mutating func calibrate(_ reports: [LabReport]) throws {

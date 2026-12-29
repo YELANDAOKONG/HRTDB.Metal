@@ -1,6 +1,6 @@
 import Foundation
 
-public enum Hormone: String, Codable, CaseIterable, Sendable {
+public enum EstimationTarget: String, Codable, CaseIterable, Sendable {
   case estradiol = "Estradiol"
   case testosterone = "Testosterone"
   case cyproteroneAcetate = "CyproteroneAcetate"

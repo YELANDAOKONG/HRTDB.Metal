@@ -17,6 +17,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
   public var symptomDefinitions: [SymptomDefinition]
   public var symptomRecords: [SymptomRecord]
   public var attachments: [Attachment]
+  public var estimationPreferences: [EstimationPreference]
   public var personalPkModels: [PersonalPkModel]
 
   public init(
@@ -35,6 +36,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     symptomDefinitions: [SymptomDefinition] = [],
     symptomRecords: [SymptomRecord] = [],
     attachments: [Attachment] = [],
+    estimationPreferences: [EstimationPreference] = [],
     personalPkModels: [PersonalPkModel] = []
   ) {
     self.generalVersion = generalVersion
@@ -52,6 +54,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     self.symptomDefinitions = symptomDefinitions
     self.symptomRecords = symptomRecords
     self.attachments = attachments
+    self.estimationPreferences = estimationPreferences
     self.personalPkModels = personalPkModels
   }
 
@@ -71,6 +74,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     case symptomDefinitions = "SymptomDefinitions"
     case symptomRecords = "SymptomRecords"
     case attachments = "Attachments"
+    case estimationPreferences = "EstimationPreferences"
     case personalPkModels = "PersonalPkModels"
   }
 }

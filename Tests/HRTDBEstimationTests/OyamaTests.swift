@@ -11,9 +11,83 @@ struct OyamaTests {
     start = try Instant("2026-01-01T09:00:00Z")
   }
 
-  private func request(_ hormone: HRTDBDomain.Hormone) throws -> EstimationRequest {
+  @Test func savedOverridesReplaceGeneralAdjustment() throws {
+    let product = Medication(
+      profileId: profile, genericName: "CPA", substanceCode: "CPA", category: .antiandrogen)
+    let direct = try dose("CPA", 100)
+    var log = MedicationLog(
+      createdAt: start, updatedAt: start, profileId: profile, medicationId: product.id,
+      date: direct.date, time: direct.time, dose: 100, doseUnit: .mg, route: .oral)
+    try log.captureDose(product)
+    var model = PersonalPkModel(
+      profileId: profile, targetId: "CyproteroneAcetate", algorithmId: "DualDepot",
+      parameterSetId: "Oyama", modelName: "Test", modelVersion: "1")
+    model.parameters = [.init(modelId: model.id, name: "ExposureMultiplier", value: 99, unit: "1")]
+    model.routeAdjustments = [
+      .init(
+        modelId: model.id, compoundCode: "CPA", route: .oral, source: "General",
+        settings: [.init(name: "ExposureMultiplier", decimalValue: 2)]),
+      .init(
+        modelId: model.id, compoundCode: "CPA", route: .oral, medicationId: product.id,
+        source: "Product", settings: [.init(name: "ExposureMultiplier", decimalValue: 3)]),
+    ]
+    let preference = EstimationPreference(
+      profileId: profile, targetId: model.targetId, algorithmId: model.algorithmId,
+      parameterSetId: model.parameterSetId, personalPkModelId: model.id, calibrationMethodId: "None"
+    )
+    let time = try Instant("2026-01-01T12:00:00Z")
+    let input = ConcentrationInput(asOf: time, bodyWeightKg: 70, medicationLogs: [direct, log])
+    let result = try HormoneEstimator.engine.run(preference, model: model, input: input)
+    #expect(abs(result.at(time).exogenous - 5 * 284.9988856537512) < 1e-8)
+    model.routeAdjustments[0].settings[0].decimalValue = -1
+    #expect(throws: HRTError.invalidRequest) {
+      try HormoneEstimator.engine.run(preference, model: model, input: input)
+    }
+  }
+
+  @Test func externalAlgorithmAndTypedSettings() throws {
+    var p = EstimationPreference(
+      profileId: profile, targetId: "External", algorithmId: "Scale",
+      parameterSetId: "Example", calibrationMethodId: "Custom",
+      settings: [.init(name: "Factor", decimalValue: 2)])
+    let engine = EstimationEngine<Decimal, Decimal>(algorithms: [
+      "Scale": { preference, _, input in
+        guard let factor = preference.settings.first?.decimalValue else {
+          throw HRTError.invalidRequest
+        }
+        return input * factor
+      }
+    ])
+    #expect(try engine.run(p, input: 3) == 6)
+    let input = ConcentrationInput(asOf: start, bodyWeightKg: 70, medicationLogs: [])
+    #expect(throws: HRTError.invalidRequest) { try HormoneEstimator.engine.run(p, input: input) }
+    p = .init(
+      profileId: profile, targetId: "Testosterone", algorithmId: "DualDepot",
+      parameterSetId: "Oyama",
+      calibrationMethodId: "None",
+      settings: [
+        .init(name: "Baseline", decimalValue: 500, unit: "ng/dL"),
+        .init(name: "Shbg", decimalValue: 40, unit: "nmol/L"),
+        .init(name: "Albumin", decimalValue: 4),
+      ])
+    let result = try HormoneEstimator.engine.run(p, input: input)
+    #expect(
+      try result.freeTestosterone(at: start)
+        == EstimationResult.freeTestosterone(totalNgPerDl: 500, shbgNmolPerL: 40, albuminGPerDl: 4))
+    for bad in [
+      EstimationSetting(name: "Baseline", decimalValue: 1, unit: "ng/mL"),
+      .init(name: "Unknown", decimalValue: 1),
+      .init(name: "Baseline", textValue: "1"),
+      .init(name: "MinimumAbsorptionClusters", decimalValue: 3.5),
+    ] {
+      p.settings = [bad]
+      #expect(throws: HRTError.invalidRequest) { try HormoneEstimator.engine.run(p, input: input) }
+    }
+  }
+
+  private func request(_ target: HRTDBEstimation.EstimationTarget) throws -> EstimationRequest {
     try EstimationRequest(
-      profileId: profile, hormone: hormone, asOf: Instant("2026-01-29T09:00:00Z"),
+      profileId: profile, target: target, asOf: Instant("2026-01-29T09:00:00Z"),
       bodyWeightKg: 70, model: .dualDepot, calibration: .none)
   }
 
@@ -26,15 +100,19 @@ struct OyamaTests {
   }
 
   @Test(arguments: [
-    (HRTDBDomain.Hormone.cyproteroneAcetate, "CPA", 100, "2026-01-01T12:00:00Z", 284.9988856537512),
+    (
+      HRTDBEstimation.EstimationTarget.cyproteroneAcetate, "CPA", 100, "2026-01-01T12:00:00Z",
+      284.9988856537512
+    ),
     (.cyproteroneAcetate, "CPA", 100, "2026-01-04T09:00:00Z", 21.396698149005772),
     (.bicalutamide, "BICA", 50, "2026-01-02T16:00:00Z", 266.71629422188744),
     (.bicalutamide, "BICAL", 50, "2026-01-04T09:00:00Z", 228.35572764619926),
   ])
   func oralReference(
-    hormone: HRTDBDomain.Hormone, code: String, mass: Int, timestamp: String, expected: Double
+    target: HRTDBEstimation.EstimationTarget, code: String, mass: Int, timestamp: String,
+    expected: Double
   ) throws {
-    var r = try request(hormone)
+    var r = try request(target)
     r.parameterSetId = "Oyama"
     let logs = try [dose(code, Decimal(mass)), dose("EV", 2)]
     let result = try HormoneEstimator.run(r, medicationLogs: logs)
@@ -58,10 +136,10 @@ struct OyamaTests {
   @Test(arguments: ["HRTDB", "Oyama", "Transmtf", "Kira"])
   func oralModels(_ set: String) throws {
     func estimate(
-      _ hormone: HRTDBDomain.Hormone, _ code: String, _ mass: Decimal, days: Int,
+      _ target: HRTDBEstimation.EstimationTarget, _ code: String, _ mass: Decimal, days: Int,
       at timestamp: String, kg: Double = 70
     ) throws -> Double {
-      var r = try request(hormone)
+      var r = try request(target)
       r.parameterSetId = set
       r.bodyWeightKg = kg
       r.asOf = try Instant("2026-03-02T09:00:00Z")

@@ -21,7 +21,7 @@ public struct EstimationResult: Sendable {
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit {
-    switch request.hormone {
+    switch request.target {
     case .estradiol: .pgPerMl
     case .testosterone: .ngPerDl
     case .cyproteroneAcetate, .bicalutamide: .ngPerMl
@@ -40,7 +40,7 @@ public struct EstimationResult: Sendable {
   public func at(_ time: Instant) -> ConcentrationEstimate {
     let partial = time.ticks >= firstGap
     let x = amplitude * sum(time, 1)
-    let baseline = request.hormone.isAntiandrogen ? 0 : request.baseline
+    let baseline = request.target.isAntiandrogen ? 0 : request.baseline
     return .init(
       at: time, exogenous: x, total: partial ? nil : baseline.map { $0 + x },
       hasIncompleteHistory: partial, usesPlannedWear: time.ticks >= plannedWear)
@@ -72,7 +72,7 @@ extension DoseSnapshot {
     ].contains(vehicle)
   }
 }
-extension Hormone {
+extension EstimationTarget {
   var isAntiandrogen: Bool { self == .cyproteroneAcetate || self == .bicalutamide }
 }
 
@@ -81,7 +81,10 @@ public enum HormoneEstimator {
     _ r: EstimationRequest, medicationLogs: [MedicationLog], labReports: [LabReport] = []
   ) throws -> EstimationResult {
     let cutoff = r.asOf
-    guard r.profileId != .zero, cutoff.ticks > 0, r.bodyWeightKg.isFinite, r.bodyWeightKg >= 1,
+    guard
+      [r.shbgNmolPerL, r.albuminGPerDl].compactMap({ $0 }).allSatisfy({
+        r.target == .testosterone && $0.isFinite && $0 >= 0
+      }), r.profileId != .zero, cutoff.ticks > 0, r.bodyWeightKg.isFinite, r.bodyWeightKg >= 1,
       (r.baseline ?? 0).isFinite, (r.baseline ?? 0) >= 0, r.calibrationOptions.valid,
       r.calibration == .none || (r.labMarkerId ?? .zero != .zero && r.baseline != nil),
       let set = ParameterCatalog.availableSets.first(where: {
@@ -91,23 +94,25 @@ public enum HormoneEstimator {
     let layered = r.model == .dualDepotWithLayeredGel
     var routes = set.entries
     if layered {
-      routes.removeAll { $0.hormone == .estradiol && $0.route == .transdermalGel }
+      routes.removeAll { $0.target == .estradiol && $0.route == .transdermalGel }
       if let gel = set.layeredGelRoute { routes.append(gel) }
     }
-    routes.removeAll { $0.hormone != r.hormone }
-    if r.hormone.isAntiandrogen {
+    routes.removeAll { $0.target != r.target }
+    if r.target.isAntiandrogen {
       guard !routes.isEmpty, r.calibration == .none, r.labMarkerId == nil, (r.baseline ?? 0) == 0
       else { throw HRTError.invalidRequest }
     }
-    var adjusted = Set<Int>()
+    var adjusted = [Int: Set<UUID?>]()
     for a in r.routeAdjustments {
       let indices = routes.indices.filter {
         routes[$0].compoundCode == a.compoundCode && routes[$0].route == a.route
       }
       guard !indices.isEmpty else { throw HRTError.invalidRequest }
       for i in indices {
-        guard adjusted.insert(i).inserted else { throw HRTError.invalidRequest }
-        try a.apply(&routes[i], layered: layered)
+        guard a.medicationId != .zero, adjusted[i, default: []].insert(a.medicationId).inserted
+        else { throw HRTError.invalidRequest }
+        var candidate = routes[i]
+        try a.apply(&candidate, layered: layered)
       }
     }
     let logs = medicationLogs.filter { $0.profileId == r.profileId }.sorted {
@@ -123,7 +128,7 @@ public enum HormoneEstimator {
     let starts = Set(
       visible.filter { $0.eventType == .patchApplied && $0.status == .completed }.map(\.id))
     let parent =
-      switch r.hormone {
+      switch r.target {
       case .estradiol: "E2"
       case .testosterone: "T"
       case .cyproteroneAcetate: "CPA"
@@ -153,7 +158,7 @@ public enum HormoneEstimator {
       }
       if future { continue }
       if row.removal {
-        if !r.hormone.isAntiandrogen, row.eventType == .patchRemoved, row.status == .completed,
+        if !r.target.isAntiandrogen, row.eventType == .patchRemoved, row.status == .completed,
           !starts.contains(row.startEventId ?? .zero)
         {
           result.firstGap = 0
@@ -185,9 +190,7 @@ public enum HormoneEstimator {
         continue
       }
       for item in relevant {
-        code = item.code?.normalized
-        if code == "EEN" { code = "EN" }
-        if code == "BICAL" { code = "BICA" }
+        code = item.code.map(PkRouteAdjustment.normalizeCode)
         guard let key = code, !key.isEmpty else {
           gap(.unidentifiedIngredient)
           continue
@@ -204,8 +207,14 @@ public enum HormoneEstimator {
           gap(.unsupportedPreparationOrRoute)
           continue
         }
-        let adj = r.routeAdjustments.first { $0.compoundCode == key && $0.route == row.route }
-        let amount = r.hormone.isAntiandrogen ? item.compoundMassMg : item.activeEquivalentMg
+        let candidates = r.routeAdjustments.lazy.filter {
+          $0.compoundCode == key && $0.route == row.route
+        }
+        let adj =
+          candidates.first { $0.medicationId == row.medicationId }
+          ?? candidates.first { $0.medicationId == nil }
+        try adj?.apply(&p, layered: layered)
+        let amount = r.target.isAntiandrogen ? item.compoundMassMg : item.activeEquivalentMg
         var mass = amount?.scalar ?? 0
         var wear: Double?
         var gel: AppliedGelParameters?
@@ -256,14 +265,14 @@ public enum HormoneEstimator {
             let site = row.administrationSite?.normalized ?? ""
             let allowed =
               ["ARM", "UPPER ARM"]
-              + (r.hormone == .estradiol ? ["THIGH", "ABDOMEN"] : ["SHOULDER", "SHOULDERS"])
+              + (r.target == .estradiol ? ["THIGH", "ABDOMEN"] : ["SHOULDER", "SHOULDERS"])
             guard allowed.contains(site), (row.gelAreaCm2 ?? 1) > 0,
               (row.gelWashAfterHours ?? 0) >= 0
             else {
               gap(.unsupportedGelApplication)
               continue
             }
-            if layered && r.hormone == .estradiol {
+            if layered && r.target == .estradiol {
               guard
                 let g = set.layeredGels?.first(where: {
                   s.matches($0.brandName) && s.strength(key, .gram, $0.strengthMgPerGram)

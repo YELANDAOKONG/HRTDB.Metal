@@ -10,12 +10,13 @@ private struct Vector: Decodable, Sendable {
     let name: String, request: Request, logs: [MedicationLog], reports: [LabReport]
   }
   struct Request: Decodable, Sendable {
-    let profileId: UUID, hormone: HRTDBDomain.Hormone, asOf: Instant, bodyWeightKg: Double,
+    let profileId: UUID, target: HRTDBEstimation.EstimationTarget, asOf: Instant,
+      bodyWeightKg: Double,
       model: EstimationModel, calibration: CalibrationMethod, labMarkerId: UUID?, baseline: Double?,
       parameterSetId: String, routeAdjustments: [Adjustment], calibrationOptions: Options
     var value: EstimationRequest {
       var r = EstimationRequest(
-        profileId: profileId, hormone: hormone, asOf: asOf, bodyWeightKg: bodyWeightKg,
+        profileId: profileId, target: target, asOf: asOf, bodyWeightKg: bodyWeightKg,
         model: model, calibration: calibration, labMarkerId: labMarkerId, baseline: baseline,
         parameterSetId: parameterSetId)
       r.routeAdjustments = routeAdjustments.map(\.value)
@@ -24,7 +25,7 @@ private struct Vector: Decodable, Sendable {
     }
     enum CodingKeys: String, CodingKey {
       case profileId = "ProfileId"
-      case hormone = "Hormone"
+      case target = "Target"
       case asOf = "AsOf"
       case bodyWeightKg = "BodyWeightKg"
       case model = "Model"

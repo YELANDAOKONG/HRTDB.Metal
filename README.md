@@ -74,7 +74,7 @@ func restore(from url: URL, key: SymmetricKey, into db: HrtDbContext) async thro
 ```
 
 - Use `HrtDbData.export` and `decode` for in-memory data. The `write` and `read` methods select the format by file extension. Supported extensions are `.json`, `.yaml`, `.yml`, and `.bson`. Omit `credentials` for plaintext files. For encrypted files, pass `.password(...)` or `.key(...)`. The authenticated data includes the format. Use `HrtDbSerialization` for individual protocol objects. It skips dataset-wide relationship checks.
-- The current protocol version is `0.0.0.0`. Every `PkObservation` must include a `Decimal` field named `Residual`, even when its value is zero. The importer validates the field's presence and format, then recalculates it as `Observed - Predicted` using the values from the fit. Swift's `.dotNet` and `.protocolDraft` options produce identical output. For observations created under earlier drafts that omit this field, add the calculated value before importing.
+- The current protocol version is `0.0.0.0`. Every `PkObservation` must include a `Decimal` field named `Residual`, even when its value is zero. The importer validates the field's presence and format, then recalculates it as `Observed - Predicted` using the values from the fit.
 - The YAML reader and writer support the HRTDB subset, including indented mappings, sequences, and JSON-style scalars emitted by the .NET implementation. Quote string values. Tags, aliases, merge keys, multiple documents, and some multiline forms are unsupported.
 - For exact decimal values, use `Decimal(string:)` with an explicit locale that defines the decimal separator. The protocol allows a 96-bit coefficient and up to 28 fractional digits. Swift may convert a `Decimal` literal through `Double` first.
 
@@ -89,6 +89,29 @@ Model 1.3.0 supports oral cyproterone acetate (CPA) and bicalutamide (BICA) in `
 For total testosterone results, `try result.freeTestosterone(at: instant)` returns calculated free testosterone in ng/dL. An absent baseline or incomplete history yields `nil`. Use `try EstimationResult.freeTestosterone(totalNgPerDl:shbgNmolPerL:albuminGPerDl:)` for a measured total. Both methods default to SHBG of 30 nmol/L and albumin of 4.3 g/dL. Supply measured values to override these assumptions.
 
 Historical replay depends on the record versions available at the cutoff. The database cannot automatically reconstruct overwritten versions. Do not use this model to determine medication doses. See [REFERENCES.md](REFERENCES.md) for parameter and labeling sources.
+
+### Saved preferences and custom estimators
+
+Use one active `EstimationPreference` per profile and target. Pass the selected `PersonalPkModel` revision if the preference pins one. Omit the model argument for a population estimate. Both medication products and direct ingredient logs are supported.
+
+```swift
+let input = ConcentrationInput(asOf: cutoff, bodyWeightKg: weight, medicationLogs: logs, labReports: reports)
+let result = try HormoneEstimator.engine.run(preference, model: selectedRevision, input: input)
+```
+
+Register a dictionary of algorithm IDs and functions with `EstimationEngine` to define a family of estimators with your own input and output types. The engine validates the preference and selected revision before dispatch. Algorithms interpret their own typed settings. The [data protocol](Protocols/GeneralDataProtocol.md) supports exchanging an external configuration even on a client that cannot run it.
+
+The built-in engine uses the names of `EstimationTarget`, `EstimationModel` and `CalibrationMethod` cases as wire IDs (for example `CyproteroneAcetate`, `DualDepot` and `None`), plus a catalog ID such as `Oyama`. It rejects unknown settings, incorrect types and mismatched units. All built-in settings are decimal. Omitted units imply the units below.
+
+| Scope | Setting | Unit |
+| --- | --- | --- |
+| Preference | `Baseline`, `MinimumDrugContribution` | Output unit (pg/mL for E2, ng/dL for T, ng/mL for CPA and BICA) |
+| Testosterone preference | `Shbg`, `Albumin` | nmol/L and g/dL respectively |
+| Preference | `SampleClusterHours` | h |
+| Preference | `MaximumAmplitudeFold`, `MaximumAbsorptionFold`, `LogResidualScale`, `MinimumAbsorptionClusters` (integer) | 1 |
+| Route adjustment | `AbsorptionRateMultiplier`, `HydrolysisRateMultiplier`, `EliminationRateMultiplier`, `ExposureMultiplier`, `GelPenetrationMultiplier`, `GelSurfaceLossMultiplier`, `FastFraction` | 1 |
+
+A product-specific adjustment replaces the general adjustment for its compound and route. Direct logs use the general adjustment. Stored fit parameters and observations are historical evidence. Only explicit adjustments affect a run before calibration. To change a fitted revision, create another revision in the same series and update the preference.
 
 ## Cryptography
 

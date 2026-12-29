@@ -19,19 +19,15 @@ public struct RouteAdjustment: Sendable {
   public var absorptionRateMultiplier = 1.0, hydrolysisRateMultiplier = 1.0,
     eliminationRateMultiplier = 1.0, exposureMultiplier = 1.0, gelPenetrationMultiplier = 1.0,
     gelSurfaceLossMultiplier = 1.0
+  public var medicationId: UUID?
   public var fastFraction: Double?
   public init(compoundCode: String, route: RouteOfAdministration, source: String) {
-    self.compoundCode =
-      switch compoundCode.normalized {
-      case "EEN": "EN"
-      case "BICAL": "BICA"
-      default: compoundCode.normalized
-      }
+    self.compoundCode = PkRouteAdjustment.normalizeCode(compoundCode)
     self.route = route
     self.source = source
   }
   func apply(_ p: inout RouteParameters, layered: Bool) throws {
-    let gel = layered && p.route == .transdermalGel && p.hormone == .estradiol
+    let gel = layered && p.route == .transdermalGel && p.target == .estradiol
     guard !source.trimmed.isEmpty,
       [
         absorptionRateMultiplier, hydrolysisRateMultiplier, eliminationRateMultiplier,
@@ -54,18 +50,20 @@ public struct RouteAdjustment: Sendable {
   }
 }
 public struct EstimationRequest: Sendable {
-  public var profileId: UUID, hormone: Hormone, asOf: Instant, bodyWeightKg: Double,
+  public var profileId: UUID, target: EstimationTarget, asOf: Instant, bodyWeightKg: Double,
     model: EstimationModel, calibration: CalibrationMethod
   public var labMarkerId: UUID?, baseline: Double?, parameterSetId: String
+  public var shbgNmolPerL: Double?, albuminGPerDl: Double?
   public var routeAdjustments: [RouteAdjustment] = []
   public var calibrationOptions = CalibrationOptions()
   public init(
-    profileId: UUID, hormone: Hormone, asOf: Instant, bodyWeightKg: Double, model: EstimationModel,
+    profileId: UUID, target: EstimationTarget, asOf: Instant, bodyWeightKg: Double,
+    model: EstimationModel,
     calibration: CalibrationMethod, labMarkerId: UUID? = nil, baseline: Double? = nil,
     parameterSetId: String = "HRTDB"
   ) {
     self.profileId = profileId
-    self.hormone = hormone
+    self.target = target
     self.asOf = asOf
     self.bodyWeightKg = bodyWeightKg
     self.model = model

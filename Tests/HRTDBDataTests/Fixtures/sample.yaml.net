@@ -11,12 +11,12 @@ GeneralVersion:
 Profiles:
   -
     DisplayName: "示例"
-    Id: "23a670f0-0620-4c3b-ad95-5d51c1a3c9ea"
-    CreatedAt: "2026-12-28T11:44:38.6714160Z"
-    UpdatedAt: "2026-12-28T11:44:38.6714160Z"
+    Id: "79f79ae2-8338-4444-9068-c351f1aca610"
+    CreatedAt: "2026-12-28T11:44:38.6714380Z"
+    UpdatedAt: "2026-12-28T11:44:38.6714392Z"
 Medications:
   -
-    ProfileId: "23a670f0-0620-4c3b-ad95-5d51c1a3c9ea"
+    ProfileId: "79f79ae2-8338-4444-9068-c351f1aca610"
     GenericName: "Estradiol valerate"
     BrandName: "Progynova"
     SubstanceCode: "EV"
@@ -30,23 +30,23 @@ Medications:
         -
           SubstanceName: "Estradiol valerate"
           SubstanceCode: "EV"
-          Strength: 1
+          Strength: 1.0
           PerUnit: "Tablet"
           IsPercent: false
-    Id: "04c417bc-00df-4ec0-af8b-6be184a91302"
-    CreatedAt: "2026-12-28T11:44:38.6765918Z"
-    UpdatedAt: "2026-12-28T11:44:38.6765918Z"
+    Id: "9fbd7e1a-9509-4a0a-9780-d4c84c816c90"
+    CreatedAt: "2026-12-28T11:44:38.6765900Z"
+    UpdatedAt: "2026-12-28T11:44:38.6765910Z"
 MedicationLogs:
   -
-    ProfileId: "23a670f0-0620-4c3b-ad95-5d51c1a3c9ea"
-    MedicationId: "04c417bc-00df-4ec0-af8b-6be184a91302"
+    ProfileId: "79f79ae2-8338-4444-9068-c351f1aca610"
+    MedicationId: "9fbd7e1a-9509-4a0a-9780-d4c84c816c90"
     Date: "2024-02-29"
     Time: "12:34:56.0000001"
     IsTimestampEstimated: false
     EventType: "Administration"
     Status: "Completed"
     Snapshot:
-      MedicationId: "04c417bc-00df-4ec0-af8b-6be184a91302"
+      MedicationId: "9fbd7e1a-9509-4a0a-9780-d4c84c816c90"
       GenericName: "Estradiol valerate"
       BrandName: "Progynova"
       SubstanceCode: "EV"
@@ -57,29 +57,29 @@ MedicationLogs:
           -
             SubstanceName: "Estradiol valerate"
             SubstanceCode: "EV"
-            Strength: 1
+            Strength: 1.0
             PerUnit: "Tablet"
             IsPercent: false
-      Quantity: 2
+      Quantity: 2.0
       Unit: "Tablet"
       Ingredients:
         -
           Name: "Estradiol valerate"
           Code: "EV"
-          CompoundMassMg: 2
+          CompoundMassMg: 2.0
           Conversion:
             ParentCode: "E2"
             MolecularWeight: 356.5
             ParentMolecularWeight: 272.38
           ActiveEquivalentMg: 1.5280785413744740532959326788
-    Dose: 2
+    Dose: 2.0
     DoseUnit: "Tablet"
     IsDoseEstimated: false
     IsDoseUnknown: false
     Route: "Oral"
-    Id: "9cb75a2a-745d-44a0-b59f-3271a5d29781"
-    CreatedAt: "2026-12-28T11:44:38.6849430Z"
-    UpdatedAt: "2026-12-28T11:44:38.6849430Z"
+    Id: "c01be606-a231-449c-9c6e-bec1f5757b86"
+    CreatedAt: "2026-12-28T11:44:38.6848970Z"
+    UpdatedAt: "2026-12-28T11:44:38.6848970Z"
 MedicationPlans: []
 InventoryLots: []
 LabMarkers:
@@ -353,11 +353,32 @@ SymptomDefinitions: []
 SymptomRecords: []
 Attachments:
   -
-    MedicationId: "04c417bc-00df-4ec0-af8b-6be184a91302"
+    MedicationId: "9fbd7e1a-9509-4a0a-9780-d4c84c816c90"
     FileName: "a"
     ContentType: "text/plain"
     Content: "AQID"
-    Id: "fb2a82f3-3f3c-4da2-8f5c-d175fe90a991"
-    CreatedAt: "2026-12-28T11:44:38.6855320Z"
-    UpdatedAt: "2026-12-28T11:44:38.6855320Z"
+    Id: "917c093d-a998-4bcb-8123-6ccb4fb3c317"
+    CreatedAt: "2026-12-28T11:44:38.6855312Z"
+    UpdatedAt: "2026-12-28T11:44:38.6855312Z"
+EstimationPreferences:
+  -
+    ProfileId: "79f79ae2-8338-4444-9068-c351f1aca610"
+    TargetId: "External"
+    AlgorithmId: "Example"
+    ParameterSetId: "v1"
+    CalibrationMethodId: "None"
+    Settings:
+      -
+        Name: "Enabled"
+        BooleanValue: false
+      -
+        Name: "Mode"
+        TextValue: "Test"
+      -
+        Name: "Scale"
+        DecimalValue: 1.25
+        Unit: "1"
+    Id: "d5cce5c2-79ca-494d-a872-72d5c0c16a77"
+    CreatedAt: "0001-01-01T00:00:00.0000000Z"
+    UpdatedAt: "0001-01-01T00:00:00.0000000Z"
 PersonalPkModels: []
