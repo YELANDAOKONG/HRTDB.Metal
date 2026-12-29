@@ -95,7 +95,8 @@ public struct AppliedDoseParameters: Sendable {
       case .testosterone: 1e5
       case .cyproteroneAcetate, .bicalutamide: 1e3
       }
-    return amount * fraction * (adjustment?.exposureMultiplier ?? 1)
-      * unitsPerMgPerLiter / p.litersPerKg / kg
+    let volumeLiters = p.fixedVolumeLiters ?? p.litersPerKg * kg
+    return amount * fraction * (adjustment?.exposureMultiplier ?? 1) * unitsPerMgPerLiter
+      / volumeLiters
   }
 }

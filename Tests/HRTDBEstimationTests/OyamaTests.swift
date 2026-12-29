@@ -54,6 +54,61 @@ struct OyamaTests {
     #expect(throws: HRTError.invalidRequest) { try HormoneEstimator.run(r, medicationLogs: logs) }
   }
 
+  // Reference values from Oyama runSimulation and the Transmtf/Kira pk.ts kernels.
+  @Test(arguments: ["HRTDB", "Oyama", "Transmtf", "Kira"])
+  func oralModels(_ set: String) throws {
+    func estimate(
+      _ hormone: HRTDBDomain.Hormone, _ code: String, _ mass: Decimal, days: Int,
+      at timestamp: String, kg: Double = 70
+    ) throws -> Double {
+      var r = try request(hormone)
+      r.parameterSetId = set
+      r.bodyWeightKg = kg
+      r.asOf = try Instant("2026-03-02T09:00:00Z")
+      let logs = try (0..<days).map { day in
+        var log = try dose(code, mass)
+        let instant = try Instant(start.date.addingTimeInterval(Double(day) * 86400))
+        log.date = try LocalDate(String(instant.description.prefix(10)))
+        log.createdAt = instant
+        log.updatedAt = instant
+        return log
+      }
+      let result = try HormoneEstimator.run(r, medicationLogs: logs)
+      return try #require(result.at(Instant(timestamp)).total)
+    }
+    let fixed = set == "Transmtf" || set == "Kira"
+    let cpa = try estimate(.cyproteroneAcetate, "CPA", 100, days: 1, at: "2026-01-01T12:00:00Z")
+    let low = try estimate(.cyproteroneAcetate, "CPA", 2, days: 1, at: "2026-01-01T10:36:00Z")
+    #expect(abs(low - (fixed ? 4.97145470572695 : 4.891177484837635)) < 1e-8)
+    let cpa28 = try estimate(.cyproteroneAcetate, "CPA", 10, days: 28, at: "2026-01-29T09:00:00Z")
+    let bica = try estimate(.bicalutamide, "BICA", 50, days: 1, at: "2026-01-02T16:00:00Z")
+    let bica60 = try estimate(.bicalutamide, "BICA", 50, days: 60, at: "2026-03-02T09:00:00Z")
+    let heavier = try estimate(
+      .bicalutamide, "BICA", 50, days: 1, at: "2026-01-02T16:00:00Z", kg: 90)
+    #expect(abs(cpa - (fixed ? 285.7974316979632 : 284.9988856537512)) < 1e-8)
+    #expect(abs(cpa28 - (fixed ? 14.323094355698817 : 14.709283122050923)) < 1e-8)
+    #expect(abs(bica - (fixed ? 851.0538215111225 : 266.71629422188744)) < 1e-8)
+    #expect(abs(bica60 - (fixed ? 8146.451470177394 : 2544.405661035239)) < 1e-8)
+    #expect(abs(heavier - (fixed ? bica : bica * 70 / 90)) < 1e-8)
+  }
+
+  @Test func oralHistoryIgnoresUnmatchedPatchRemoval() throws {
+    var removal = try dose("E2", 1)
+    removal.eventType = .patchRemoved
+    removal.route = .transdermalPatch
+    removal.startEventId = UUID()
+    removal.snapshot = nil
+    var r = try request(.cyproteroneAcetate)
+    let logs = try [dose("CPA", 100), removal]
+    let result = try HormoneEstimator.run(r, medicationLogs: logs)
+    #expect(result.doseDiagnostics.isEmpty)
+    #expect(try result.at(Instant("2026-01-01T12:00:00Z")).total != nil)
+    var adjustment = RouteAdjustment(compoundCode: "CPA", route: .oral, source: "Test")
+    adjustment.fastFraction = 1
+    r.routeAdjustments = [adjustment]
+    #expect(throws: HRTError.invalidRequest) { try HormoneEstimator.run(r, medicationLogs: logs) }
+  }
+
   @Test func mixedAndRepeatedDoses() throws {
     var mixed = try dose("CPA", 1)
     try mixed.captureDirectDose([

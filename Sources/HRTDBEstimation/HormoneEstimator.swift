@@ -17,7 +17,7 @@ public struct ConcentrationEstimate: Sendable {
     usesPlannedWear: Bool
 }
 public struct EstimationResult: Sendable {
-  public var modelVersion: String { "1.2.0" }
+  public var modelVersion: String { "1.3.0" }
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit {
@@ -153,7 +153,7 @@ public enum HormoneEstimator {
       }
       if future { continue }
       if row.removal {
-        if row.eventType == .patchRemoved, row.status == .completed,
+        if !r.hormone.isAntiandrogen, row.eventType == .patchRemoved, row.status == .completed,
           !starts.contains(row.startEventId ?? .zero)
         {
           result.firstGap = 0

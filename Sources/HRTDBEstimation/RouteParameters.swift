@@ -13,6 +13,8 @@ public struct RouteParameters: Codable, Sendable, Equatable {
   public var fastExposure: Double
   public var slowExposure: Double
   public var fastLagHours: Double
+  /// Fixed apparent volume in liters takes precedence over weight scaling.
+  public var fixedVolumeLiters: Double?
   public var litersPerKg: Double
   public var source: String
   public var brandName: String?
@@ -37,6 +39,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     slowExposure: Double,
     fastLagHours: Double,
     litersPerKg: Double,
+    fixedVolumeLiters: Double? = nil,
     source: String,
     brandName: String? = nil,
     strengthMg: Decimal? = nil,
@@ -59,6 +62,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     self.slowExposure = slowExposure
     self.fastLagHours = fastLagHours
     self.litersPerKg = litersPerKg
+    self.fixedVolumeLiters = fixedVolumeLiters
     self.source = source
     self.brandName = brandName
     self.strengthMg = strengthMg
@@ -82,6 +86,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     case fastExposure = "FastExposure"
     case slowExposure = "SlowExposure"
     case fastLagHours = "FastLagHours"
+    case fixedVolumeLiters = "FixedVolumeLiters"
     case litersPerKg = "LitersPerKg"
     case source = "Source"
     case brandName = "BrandName"
