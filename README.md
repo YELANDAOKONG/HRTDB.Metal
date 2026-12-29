@@ -17,7 +17,7 @@ For the full library, link `HRTDB` and use `import HRTDB`. You can also link ind
 | HRTDBCryptography | Key derivation, encryption, hybrid key exchange, and signatures | CryptoKit, internal CHRTCrypto target |
 | HRTDBData | Snapshot validation, JSON, YAML, BSON, and encrypted files | HRTDBDomain, HRTDBCryptography |
 | HRTDBEntities | SwiftData persistence, revision checks, and transactions | HRTDBDomain, HRTDBData, HRTDBCryptography |
-| HRTDBEstimation | Estradiol (E2) and testosterone concentration estimates, calibration, and diagnostics | HRTDBDomain |
+| HRTDBEstimation | E2 and total testosterone estimation and calibration, derived free testosterone, oral CPA and BICA concentrations | HRTDBDomain |
 | HRTDB | Re-exports all six modules via `@_exported import` | All six products above |
 
 For a SwiftPM app, add these entries to the corresponding dependency lists in your package manifest.
@@ -82,7 +82,11 @@ func restore(from url: URL, key: SymmetricKey, into db: HrtDbContext) async thro
 
 Pass an `EstimationRequest` containing the profile ID, body weight, UTC cutoff, model, and calibration method to `HormoneEstimator.run(_:medicationLogs:labReports:)`. Query the result at any instant with `result.at(instant)`. Available parameter sets include HRTDB, Recorder, Transmtf, Kira, Oyama, and Featherline. The estimator runs in memory and leaves the database untouched.
 
-With no endogenous baseline, the estimator returns only the exogenous contribution. Incomplete history yields a `nil` total. Calibration requires an explicit baseline and the corresponding lab marker ID. Review the dose and lab diagnostics, planned wear flags, and evidence for absorption rates alongside the estimates.
+For E2 and total testosterone, set an explicit endogenous baseline to obtain a total concentration alongside the contribution from recorded doses. Incomplete history yields a `nil` total. Calibration requires an explicit baseline and the corresponding lab marker ID. Review the dose and lab diagnostics, planned wear flags, and evidence for absorption rates alongside the estimates.
+
+The default `HRTDB` and `Oyama` sets support oral cyproterone acetate (CPA) and bicalutamide (BICA). Request each compound separately with `.cyproteroneAcetate` or `.bicalutamide`. Both use the recorded compound mass in mg and return ng/mL. Choose `.none` for calibration, omit the lab marker, and omit the baseline or set it to zero. With complete history, the total equals the modeled drug contribution. These curves estimate drug exposure independently of E2 and T. They do not predict testosterone suppression.
+
+For total testosterone results, `try result.freeTestosterone(at: instant)` returns calculated free testosterone in ng/dL. An absent baseline or incomplete history yields `nil`. Use `try EstimationResult.freeTestosterone(totalNgPerDl:shbgNmolPerL:albuminGPerDl:)` for a measured total. Both methods default to SHBG of 30 nmol/L and albumin of 4.3 g/dL. Supply measured values to override these assumptions.
 
 Historical replay depends on the record versions available at the cutoff. The database cannot automatically reconstruct overwritten versions. Do not use this model to determine medication doses. See [REFERENCES.md](REFERENCES.md) for parameter and labeling sources.
 

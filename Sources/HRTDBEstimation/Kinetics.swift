@@ -89,7 +89,13 @@ public struct AppliedDoseParameters: Sendable {
         p.fastFraction * p.fastExposure * fast + ((1 - p.fastFraction) * p.slowExposure + recycled)
         * slow
     }
+    let unitsPerMgPerLiter: Double =
+      switch p.hormone {
+      case .estradiol: 1e6
+      case .testosterone: 1e5
+      case .cyproteroneAcetate, .bicalutamide: 1e3
+      }
     return amount * fraction * (adjustment?.exposureMultiplier ?? 1)
-      * (p.hormone == .estradiol ? 1e6 : 1e5) / p.litersPerKg / kg
+      * unitsPerMgPerLiter / p.litersPerKg / kg
   }
 }

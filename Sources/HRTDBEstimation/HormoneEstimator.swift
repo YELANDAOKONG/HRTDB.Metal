@@ -20,7 +20,13 @@ public struct EstimationResult: Sendable {
   public var modelVersion: String { "1.2.0" }
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
-  public var unit: LabUnit { request.hormone == .estradiol ? .pgPerMl : .ngPerDl }
+  public var unit: LabUnit {
+    switch request.hormone {
+    case .estradiol: .pgPerMl
+    case .testosterone: .ngPerDl
+    case .cyproteroneAcetate, .bicalutamide: .ngPerMl
+    }
+  }
   public internal(set) var calibrationStatus = CalibrationStatus.notRequested,
     absorptionEvidence = AbsorptionDiagnostic.notRequested
   public internal(set) var amplitude = 1.0, depotAbsorption = 1.0, independentSampleClusters = 0,
@@ -34,8 +40,9 @@ public struct EstimationResult: Sendable {
   public func at(_ time: Instant) -> ConcentrationEstimate {
     let partial = time.ticks >= firstGap
     let x = amplitude * sum(time, 1)
+    let baseline = request.hormone.isAntiandrogen ? 0 : request.baseline
     return .init(
-      at: time, exogenous: x, total: partial ? nil : request.baseline.map { $0 + x },
+      at: time, exogenous: x, total: partial ? nil : baseline.map { $0 + x },
       hasIncompleteHistory: partial, usesPlannedWear: time.ticks >= plannedWear)
   }
 }
@@ -65,6 +72,10 @@ extension DoseSnapshot {
     ].contains(vehicle)
   }
 }
+extension Hormone {
+  var isAntiandrogen: Bool { self == .cyproteroneAcetate || self == .bicalutamide }
+}
+
 public enum HormoneEstimator {
   public static func run(
     _ r: EstimationRequest, medicationLogs: [MedicationLog], labReports: [LabReport] = []
@@ -84,6 +95,10 @@ public enum HormoneEstimator {
       if let gel = set.layeredGelRoute { routes.append(gel) }
     }
     routes.removeAll { $0.hormone != r.hormone }
+    if r.hormone.isAntiandrogen {
+      guard !routes.isEmpty, r.calibration == .none, r.labMarkerId == nil, (r.baseline ?? 0) == 0
+      else { throw HRTError.invalidRequest }
+    }
     var adjusted = Set<Int>()
     for a in r.routeAdjustments {
       let indices = routes.indices.filter {
@@ -107,7 +122,13 @@ public enum HormoneEstimator {
     }
     let starts = Set(
       visible.filter { $0.eventType == .patchApplied && $0.status == .completed }.map(\.id))
-    let parent = r.hormone == .estradiol ? "E2" : "T"
+    let parent =
+      switch r.hormone {
+      case .estradiol: "E2"
+      case .testosterone: "T"
+      case .cyproteroneAcetate: "CPA"
+      case .bicalutamide: "BICA"
+      }
     var result = EstimationResult(request: r, parameterSet: set.info)
     for row in logs {
       var code: String?
@@ -146,7 +167,8 @@ public enum HormoneEstimator {
           return known == parent
         }
         guard let key = i.code, let substance = MedicationCatalog.find(key) else { return true }
-        return parent == "E2" && ["PEP", "EMP"].contains(substance.code)
+        return substance.code == parent
+          || parent == "E2" && ["PEP", "EMP"].contains(substance.code)
       }
       if !items.isEmpty && relevant.isEmpty { continue }
       if row.createdAt.ticks == 0 || (row.updatedAt.ticks > 0 && row.updatedAt < row.createdAt) {
@@ -165,6 +187,7 @@ public enum HormoneEstimator {
       for item in relevant {
         code = item.code?.normalized
         if code == "EEN" { code = "EN" }
+        if code == "BICAL" { code = "BICA" }
         guard let key = code, !key.isEmpty else {
           gap(.unidentifiedIngredient)
           continue
@@ -182,7 +205,8 @@ public enum HormoneEstimator {
           continue
         }
         let adj = r.routeAdjustments.first { $0.compoundCode == key && $0.route == row.route }
-        var mass = item.activeEquivalentMg?.scalar ?? 0
+        let amount = r.hormone.isAntiandrogen ? item.compoundMassMg : item.activeEquivalentMg
+        var mass = amount?.scalar ?? 0
         var wear: Double?
         var gel: AppliedGelParameters?
         if row.eventType == .patchApplied {

@@ -21,7 +21,12 @@ public struct RouteAdjustment: Sendable {
     gelSurfaceLossMultiplier = 1.0
   public var fastFraction: Double?
   public init(compoundCode: String, route: RouteOfAdministration, source: String) {
-    self.compoundCode = compoundCode.normalized == "EEN" ? "EN" : compoundCode.normalized
+    self.compoundCode =
+      switch compoundCode.normalized {
+      case "EEN": "EN"
+      case "BICAL": "BICA"
+      default: compoundCode.normalized
+      }
     self.route = route
     self.source = source
   }
