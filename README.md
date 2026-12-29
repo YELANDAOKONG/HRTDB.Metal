@@ -130,6 +130,26 @@ The [vendoring script](Tools/vendor-botan.sh) pins the Botan commit, build optio
 
 The implementation has passed interoperability tests. The implementation has yet to undergo an independent cryptographic security audit. Run password derivation, key generation, and large file operations off the main thread.
 
+### Extending the bundled Botan build
+
+The vendoring script uses `--minimized-build` with an explicit `--enable-modules` list. Botan includes those modules and their dependencies. Check the `BOTAN_HAS_*` definitions in [botan_all.h](Sources/CHRTCrypto/botan_all.h) before adding an algorithm. For a single missing module, add its name to the list and regenerate the sources.
+
+If new algorithms require frequent changes to the list, consider switching to [Botan's default module selection](https://botan.randombit.net/handbook/building.html). Platform support still limits the available modules. Experimental modules and features requiring external libraries may need explicit opt-in.
+
+1. In [vendor-botan.sh](Tools/vendor-botan.sh#L10), remove `--minimized-build` and the entire `--enable-modules=...` line. Keep the pinned commit, amalgamation settings, and HashML-DSA patch. Review that patch before adding standard ML-DSA because it changes domain separation for every ML-DSA caller in this build.
+2. From the repository root, run the following commands. Regeneration requires Git, Python 3, and network access.
+
+   ```sh
+   sh Tools/vendor-botan.sh
+   git diff --stat
+   swift test --filter HRTDBCryptographyTests
+   swift test -c release
+   ```
+
+3. Confirm the required modules in the generated header. Check builds on the supported Apple platforms and compare clean build times and release binary sizes before adopting the broader build. Commit the script and regenerated `botan_all.h` and `botan_all.cpp` together.
+
+To expose a new algorithm to Swift, add the C declaration in [CHRTCrypto.h](Sources/CHRTCrypto/include/CHRTCrypto.h), implement it in [Bridge.cpp](Sources/CHRTCrypto/Bridge.cpp), and add the Swift wrapper and interoperability tests.
+
 ## Verification
 
 ```sh
