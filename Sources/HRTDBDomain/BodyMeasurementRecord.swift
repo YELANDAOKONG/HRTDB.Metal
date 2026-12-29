@@ -13,10 +13,13 @@ public struct BodyMeasurementRecord: TrackedRecord {
   public var weight: Decimal?
   public var weightUnit: MassUnit?
   public var bust: Decimal?
+  public var bustUnit: LengthUnit?
   public var underbust: Decimal?
+  public var underbustUnit: LengthUnit?
   public var waist: Decimal?
+  public var waistUnit: LengthUnit?
   public var hips: Decimal?
-  public var circumferenceUnit: LengthUnit?
+  public var hipsUnit: LengthUnit?
   public var notes: String?
 
   public init(
@@ -32,10 +35,13 @@ public struct BodyMeasurementRecord: TrackedRecord {
     weight: Decimal? = nil,
     weightUnit: MassUnit? = nil,
     bust: Decimal? = nil,
+    bustUnit: LengthUnit? = nil,
     underbust: Decimal? = nil,
+    underbustUnit: LengthUnit? = nil,
     waist: Decimal? = nil,
+    waistUnit: LengthUnit? = nil,
     hips: Decimal? = nil,
-    circumferenceUnit: LengthUnit? = nil,
+    hipsUnit: LengthUnit? = nil,
     notes: String? = nil
   ) {
     self.id = id
@@ -50,10 +56,13 @@ public struct BodyMeasurementRecord: TrackedRecord {
     self.weight = weight
     self.weightUnit = weightUnit
     self.bust = bust
+    self.bustUnit = bustUnit
     self.underbust = underbust
+    self.underbustUnit = underbustUnit
     self.waist = waist
+    self.waistUnit = waistUnit
     self.hips = hips
-    self.circumferenceUnit = circumferenceUnit
+    self.hipsUnit = hipsUnit
     self.notes = notes
   }
 
@@ -70,10 +79,13 @@ public struct BodyMeasurementRecord: TrackedRecord {
     case weight = "Weight"
     case weightUnit = "WeightUnit"
     case bust = "Bust"
+    case bustUnit = "BustUnit"
     case underbust = "Underbust"
+    case underbustUnit = "UnderbustUnit"
     case waist = "Waist"
+    case waistUnit = "WaistUnit"
     case hips = "Hips"
-    case circumferenceUnit = "CircumferenceUnit"
+    case hipsUnit = "HipsUnit"
     case notes = "Notes"
   }
 }

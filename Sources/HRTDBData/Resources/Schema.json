@@ -175,10 +175,13 @@
     "Weight": "Decimal?",
     "WeightUnit": "MassUnit?",
     "Bust": "Decimal?",
+    "BustUnit": "LengthUnit?",
     "Underbust": "Decimal?",
+    "UnderbustUnit": "LengthUnit?",
     "Waist": "Decimal?",
+    "WaistUnit": "LengthUnit?",
     "Hips": "Decimal?",
-    "CircumferenceUnit": "LengthUnit?",
+    "HipsUnit": "LengthUnit?",
     "Notes": "String?"
   },
   "GeneralMeasurementRecord": {

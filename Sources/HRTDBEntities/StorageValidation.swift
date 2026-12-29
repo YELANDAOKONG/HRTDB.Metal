@@ -164,14 +164,6 @@ extension DataSnapshot {
       for p in m.parameters { try require(!p.name.trimmed.isEmpty && !p.unit.trimmed.isEmpty) }
       for o in m.observations { try require(!o.unit.trimmed.isEmpty && o.collectedAt.ticks > 0) }
     }
-    for b in bodyMeasurementRecords {
-      let sizes = [b.bust, b.underbust, b.waist, b.hips].compactMap { $0 }
-      try require(sizes.isEmpty == (b.circumferenceUnit == nil) && sizes.allSatisfy { $0 > 0 })
-      try require(
-        (b.height ?? 1) > 0 && (b.weight ?? 1) > 0 && (b.height == nil) == (b.heightUnit == nil)
-          && (b.weight == nil) == (b.weightUnit == nil))
-      try require(b.height != nil || b.weight != nil || !sizes.isEmpty)
-    }
     for j in journalRecords { try require((0...1).contains(j.moodScore ?? 0)) }
     for m in labMarkers {
       try require(

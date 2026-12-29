@@ -34,7 +34,10 @@ func completeDataset() throws -> DataSnapshot {
   report.items = [result]
   data.labReports = [report]
   data.bodyMeasurementRecords = [
-    .init(profileId: profile, date: day, weight: 70, weightUnit: .kilogram)
+    .init(
+      profileId: profile, date: day, weight: 70, weightUnit: .kilogram,
+      bust: 90, bustUnit: .centimeter, underbust: 30, underbustUnit: .inch,
+      waist: 68, waistUnit: .centimeter, hips: 37, hipsUnit: .inch)
   ]
   data.generalMeasurementRecords = [
     .init(profileId: profile, date: day, type: .heartRate, value: 72, unit: .beatsPerMinute)
@@ -69,6 +72,24 @@ func completeDataset() throws -> DataSnapshot {
   let encoded = try HrtDbData.export(source, format: format)
   #expect(try HrtDbData.decode(encoded, format: format) == source)
 }
+@Test func measurementPairs() async throws {
+  let db = try HrtDbContext()
+  let saved = try await db.transaction { $0 = try completeDataset() }
+  let invalid: [@Sendable (inout BodyMeasurementRecord) -> Void] = [
+    { $0.bustUnit = nil }, { $0.underbust = nil }, { $0.waist = 0 }, { $0.hips = -1 },
+    { $0 = .init(profileId: $0.profileId, date: $0.date) },
+  ]
+  for change in invalid {
+    var snapshot = saved.snapshot
+    change(&snapshot.bodyMeasurementRecords[0])
+    #expect(throws: HRTError.invalidDocument) { try HrtDbData.export(snapshot) }
+    await #expect(throws: HRTError.invalidDocument) {
+      try await db.transaction { change(&$0.bodyMeasurementRecords[0]) }
+    }
+  }
+  #expect(try await db.read().snapshot == saved.snapshot)
+}
+
 @Test func fullPersistence() async throws {
   let database = try HrtDbContext(inMemory: .encrypted(.init(size: .bits256)))
   let saved = try await database.transaction { $0 = try completeDataset() }

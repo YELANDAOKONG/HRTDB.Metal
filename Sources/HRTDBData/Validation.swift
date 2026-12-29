@@ -40,6 +40,17 @@ extension DataSnapshot {
     let events = try owned(medicalEvents, \.profileId)
     let definitions = try owned(symptomDefinitions, \.profileId)
     _ = try owned(bodyMeasurementRecords, \.profileId)
+    for record in bodyMeasurementRecords {
+      let lengths = [
+        (record.height, record.heightUnit), (record.bust, record.bustUnit),
+        (record.underbust, record.underbustUnit), (record.waist, record.waistUnit),
+        (record.hips, record.hipsUnit),
+      ]
+      guard record.weight != nil || lengths.contains(where: { $0.0 != nil }),
+        (record.weight == nil) == (record.weightUnit == nil), (record.weight ?? 1) > 0,
+        lengths.allSatisfy({ value, unit in (value == nil) == (unit == nil) && (value ?? 1) > 0 })
+      else { throw HRTError.invalidDocument }
+    }
     _ = try owned(generalMeasurementRecords, \.profileId)
     _ = try owned(symptomRecords, \.profileId)
     _ = try owned(personalPkModels, \.profileId)
