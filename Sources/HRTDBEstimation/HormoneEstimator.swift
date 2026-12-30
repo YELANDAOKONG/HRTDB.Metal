@@ -17,7 +17,7 @@ public struct ConcentrationEstimate: Sendable {
     usesPlannedWear: Bool
 }
 public struct EstimationResult: Sendable {
-  public var modelVersion: String { "1.3.0" }
+  public var modelVersion: String { "1.4.0" }
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit {
@@ -35,8 +35,20 @@ public struct EstimationResult: Sendable {
     appliedParameters = [AppliedDoseParameters]()
   let weights: WeightHistory
   var firstGap = Int64.max, plannedWear = Int64.max
+  func volumeWeight(at time: Instant) -> Double {
+    let kg = weights.at(time)
+    let floorKg = 45.0
+    let blendKg = 3.0
+    guard parameterSet.id == "Kira", request.target == .estradiol, kg < floorKg + blendKg
+    else { return kg }
+    if kg <= floorKg { return floorKg }
+    // Kira's cubic joins the constant floor to the linear weight curve with matching slopes.
+    let u = (kg - floorKg) / blendKg
+    return floorKg + blendKg * (2 * u * u - u * u * u)
+  }
+
   func sum(_ time: Instant, _ rate: Double) -> Double {
-    let weight = weights.at(time)
+    let weight = volumeWeight(at: time)
     return appliedParameters.reduce(0) { $0 + $1.concentration(time, rate, weight) }
   }
   public func at(_ time: Instant) -> ConcentrationEstimate {
@@ -337,9 +349,7 @@ public enum HormoneEstimator {
                 ? ParameterCatalog.availableSets.first { $0.info.id == "Kira" }?.sublingual
                 : set.sublingual
               if let t = tiers {
-                p.fastFraction =
-                  minutes >= 15
-                  ? t.strict : minutes >= 10 ? t.standard : minutes >= 5 ? t.casual : t.quick
+                p.fastFraction = t.fraction(at: minutes)
               }
             }
             warn(.uncertainSublingualExposure)

@@ -336,3 +336,24 @@ extension OyamaTests {
     #expect(try result.at(Instant("2026-01-02T09:00:00Z")).exogenous > 0)
   }
 }
+
+extension OyamaTests {
+  @Test func kiraVolumeAndHoldPresets() throws {
+    let presets: [SublingualDetails] = [.quick, .casual, .standard, .strict]
+    #expect(presets.map(\.durationMinutes) == [2, 5, 10, 15])
+    var log = try dose("E2", 1)
+    log.route = .sublingual
+    log.administration.sublingual = .init(durationMinutes: 7.5)
+    var r = try request(.estradiol)
+    r.parameterSetId = "Kira"
+    let time = try Instant("2026-01-01T10:00:00Z")
+    let reference = try HormoneEstimator.run(r, medicationLogs: [log])
+    let fraction = try #require(reference.appliedParameters.first?.parameters.fastFraction)
+    #expect(abs(fraction - 0.045) < 1e-12)
+    for (kg, effective) in [(40.0, 45.0), (45, 45), (46.5, 46.125), (48, 48), (55, 55)] {
+      r.bodyWeightKg = kg
+      let estimate = try HormoneEstimator.run(r, medicationLogs: [log])
+      #expect(abs(estimate.at(time).exogenous - reference.at(time).exogenous * 70 / effective) < 1e-9)
+    }
+  }
+}

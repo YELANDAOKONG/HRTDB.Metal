@@ -1302,7 +1302,7 @@
       "Id": "Kira",
       "Name": "Kira HRT Tracker",
       "Source": "Kira d9967b0",
-      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, labeled patches and named layered gels. No T or low-weight volume correction."
+      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, labeled patches and named layered gels. E2 volume uses a 45 kg floor with a smooth transition to 48 kg. No T."
     },
     "Entries": [
       {
