@@ -122,6 +122,7 @@ extension DataSnapshot {
     try touch(&bodyMeasurementRecords, prior.bodyMeasurementRecords)
     try touch(&generalMeasurementRecords, prior.generalMeasurementRecords)
     try touch(&journalRecords, prior.journalRecords)
+    try touch(&milestones, prior.milestones)
     try touch(&medicalEvents, prior.medicalEvents)
     try touch(&symptomDefinitions, prior.symptomDefinitions)
     try touch(&symptomRecords, prior.symptomRecords)

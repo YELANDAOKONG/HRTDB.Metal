@@ -16,6 +16,12 @@ struct HrtDbDataTests {
       file("enc"), format: format, credentials: .key(SymmetricKey(data: Data(0..<32))))
     for value in [clear, encrypted] {
       #expect(value.profiles.first?.displayName == "示例")
+      let milestone = try #require(value.milestones.first)
+      #expect(value.milestones.count == 1)
+      #expect(milestone.profileId == value.profiles.first?.id)
+      #expect(milestone.name == "Name change")
+      #expect(milestone.date == (try LocalDate("2030-02-03")))
+      #expect(milestone.notes == "Sample milestone")
       #expect(value.labMarkers.count == 29)
       let settings = try #require(value.estimationPreferences.first?.settings)
       #expect(settings.first { $0.name == "Enabled" }?.booleanValue == false)

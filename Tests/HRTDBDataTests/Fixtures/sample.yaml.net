@@ -351,6 +351,15 @@ LabReports: []
 BodyMeasurementRecords: []
 GeneralMeasurementRecords: []
 JournalRecords: []
+Milestones:
+  -
+    ProfileId: "79f79ae2-8338-4444-9068-c351f1aca610"
+    Name: "Name change"
+    Date: "2030-02-03"
+    Notes: "Sample milestone"
+    Id: "93f7d320-1c52-4f68-a561-d46f1f490a76"
+    CreatedAt: "0001-01-01T00:00:00.0000000Z"
+    UpdatedAt: "0001-01-01T00:00:00.0000000Z"
 MedicalEvents: []
 SymptomDefinitions: []
 SymptomRecords: []

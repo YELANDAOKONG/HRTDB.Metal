@@ -37,6 +37,10 @@ extension DataSnapshot {
     let items = try index(labReports.flatMap(\.items))
     let markers = try index(labMarkers)
     let journals = try owned(journalRecords, \.profileId)
+    _ = try owned(milestones, \.profileId)
+    guard milestones.allSatisfy({ !$0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
+      throw HRTError.invalidDocument
+    }
     let events = try owned(medicalEvents, \.profileId)
     let definitions = try owned(symptomDefinitions, \.profileId)
     _ = try owned(bodyMeasurementRecords, \.profileId)

@@ -68,6 +68,10 @@ func completeDataset() throws -> DataSnapshot {
   ]
   let journal = JournalRecord(profileId: profile, date: day, moodScore: 0.75, content: "Sample")
   data.journalRecords = [journal]
+  data.milestones = [
+    Milestone(archivedAt: instant, profileId: profile, name: "  Name change  ", date: day, notes: "Sample"),
+    Milestone(profileId: profile, name: "Planned milestone", date: try LocalDate("2030-02-03")),
+  ]
   data.medicalEvents = [
     MedicalEvent(
       archivedAt: .now, profileId: profile, type: .other, title: "Archived event", date: day)
@@ -116,6 +120,17 @@ func completeDataset() throws -> DataSnapshot {
   let encoded = try HrtDbData.export(source, format: format)
   #expect(try HrtDbData.decode(encoded, format: format) == source)
 }
+@Test func invalidMilestonesAreRejected() throws {
+  var snapshot = try completeDataset()
+  let milestone = try #require(snapshot.milestones.first)
+  snapshot.milestones = [milestone, milestone]
+  #expect(throws: HRTError.invalidReference) { try HrtDbData.export(snapshot) }
+  snapshot.milestones = [Milestone(profileId: UUID(), name: milestone.name, date: milestone.date)]
+  #expect(throws: HRTError.invalidReference) { try HrtDbData.export(snapshot) }
+  snapshot.milestones = [Milestone(profileId: milestone.profileId, name: " \t", date: milestone.date)]
+  #expect(throws: HRTError.invalidDocument) { try HrtDbData.export(snapshot) }
+}
+
 @Test func measurementPairs() async throws {
   let db = try HrtDbContext()
   let saved = try await db.transaction { $0 = try completeDataset() }

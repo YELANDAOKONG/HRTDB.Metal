@@ -14,6 +14,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
   public var bodyMeasurementRecords: [BodyMeasurementRecord]
   public var generalMeasurementRecords: [GeneralMeasurementRecord]
   public var journalRecords: [JournalRecord]
+  public var milestones: [Milestone]
   public var medicalEvents: [MedicalEvent]
   public var symptomDefinitions: [SymptomDefinition]
   public var symptomRecords: [SymptomRecord]
@@ -34,6 +35,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     bodyMeasurementRecords: [BodyMeasurementRecord] = [],
     generalMeasurementRecords: [GeneralMeasurementRecord] = [],
     journalRecords: [JournalRecord] = [],
+    milestones: [Milestone] = [],
     medicalEvents: [MedicalEvent] = [],
     symptomDefinitions: [SymptomDefinition] = [],
     symptomRecords: [SymptomRecord] = [],
@@ -53,6 +55,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     self.bodyMeasurementRecords = bodyMeasurementRecords
     self.generalMeasurementRecords = generalMeasurementRecords
     self.journalRecords = journalRecords
+    self.milestones = milestones
     self.medicalEvents = medicalEvents
     self.symptomDefinitions = symptomDefinitions
     self.symptomRecords = symptomRecords
@@ -74,6 +77,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     case bodyMeasurementRecords = "BodyMeasurementRecords"
     case generalMeasurementRecords = "GeneralMeasurementRecords"
     case journalRecords = "JournalRecords"
+    case milestones = "Milestones"
     case medicalEvents = "MedicalEvents"
     case symptomDefinitions = "SymptomDefinitions"
     case symptomRecords = "SymptomRecords"

@@ -211,6 +211,16 @@
     "MoodScore": "Double?",
     "Content": "String?"
   },
+  "Milestone": {
+    "Id": "Uuid",
+    "CreatedAt": "DateTimeOffset",
+    "UpdatedAt": "DateTimeOffset",
+    "ArchivedAt": "DateTimeOffset?",
+    "ProfileId": "Uuid",
+    "Name": "String",
+    "Date": "Date",
+    "Notes": "String?"
+  },
   "MedicalEvent": {
     "Id": "Uuid",
     "CreatedAt": "DateTimeOffset",
@@ -409,6 +419,7 @@
     "BodyMeasurementRecords": "BodyMeasurementRecord[]",
     "GeneralMeasurementRecords": "GeneralMeasurementRecord[]",
     "JournalRecords": "JournalRecord[]",
+    "Milestones": "Milestone[]",
     "MedicalEvents": "MedicalEvent[]",
     "SymptomDefinitions": "SymptomDefinition[]",
     "SymptomRecords": "SymptomRecord[]",
