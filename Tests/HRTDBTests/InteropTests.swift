@@ -47,7 +47,25 @@
     try await send(signer.signature(for: message, domain: domain))
     let verifier = try HybridSignature.PublicKey(rawRepresentation: receive())
     #expect(try verifier.isValidSignature(receive(), for: message, domain: domain))
-    let snapshot = try completeDataset()
+    var snapshot = try completeDataset()
+    let profileId = try #require(snapshot.profiles.first?.id)
+    let day = try LocalDate("2026-01-01")
+    let startTime = try LocalTime("09:00:00.0000000")
+    var nasal = MedicationLog(profileId: profileId, date: day, time: startTime, route: .intranasal)
+    try nasal.captureDirectDose([.init(name: "Estradiol", code: "E2", massMg: 0.3)])
+    var implant = MedicationLog(profileId: profileId, date: day, time: startTime, route: .implant)
+    try implant.recordAdministration(
+      .init(
+        device: .init(name: "Estradiol", code: "E2", loadedMassMg: 50), quantity: 1,
+        unit: .implant, route: .implant))
+    implant.estimationInputs = [
+      .init(algorithmId: "DualDepot", name: "ImplantReleaseHours", value: 24, unit: "h")
+    ]
+    let removal = try MedicationLog(
+      profileId: profileId, date: day, time: LocalTime("21:00:00.0000000"),
+      eventType: .implantRemoved,
+      startEventId: implant.id, route: .implant)
+    snapshot.medicationLogs += [nasal, implant, removal]
     let password = DataEncryptionCredentials.password("test-only-密码")
     for format in [DataFormat.json, .yaml, .bson] {
       try send(HrtDbData.export(snapshot, format: format, credentials: password))

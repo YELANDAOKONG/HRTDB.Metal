@@ -70,7 +70,11 @@ public struct AppliedDoseParameters: Sendable {
     parameters.route == .transdermalPatch && parameters.fastRate == 0 ? amount : nil
   }
   public let wearHours: Double?
-  let wearCutoff: Instant
+  let wearCutoff: Instant?
+  /// Implant load divided by its full release duration, before exposure scaling.
+  public let implantInputMgPerHour: Double?
+  /// Modeled implant delivery window in hours, capped by a known removal.
+  public let implantReleaseHours: Double?
   public let gel: AppliedGelParameters?
   public let adjustment: RouteAdjustment?
   public let topicalExposure: Double
@@ -83,8 +87,8 @@ public struct AppliedDoseParameters: Sendable {
     let fraction: Double
     if let gel {
       fraction = gel.fraction(t, e)
-    } else if p.route == .transdermalPatch {
-      let delivery = min(t, wearHours ?? wearCutoff.hours(since: at))
+    } else if p.route == .transdermalPatch || implantReleaseHours != nil {
+      let delivery = min(t, implantReleaseHours ?? wearHours ?? wearCutoff?.hours(since: at) ?? t)
       let input =
         p.fastRate == 0
         ? -expm1(-e * delivery) / e
@@ -108,7 +112,7 @@ public struct AppliedDoseParameters: Sendable {
       case .cyproteroneAcetate, .bicalutamide: 1e3
       }
     let volumeLiters = p.fixedVolumeLiters ?? p.litersPerKg * kg
-    return amount * fraction * exposureMultiplier * unitsPerMgPerLiter
+    return (implantInputMgPerHour ?? amount) * fraction * exposureMultiplier * unitsPerMgPerLiter
       / volumeLiters
   }
 }

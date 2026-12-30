@@ -21,6 +21,8 @@ public struct RouteParameters: Codable, Sendable, Equatable {
   public var strengthMg: Decimal?
   public var strengthUnit: MedicationDoseUnit?
   public var patchReleaseMcgPerDay: Decimal?
+  /// Default time for an implant to release its full load at a constant rate.
+  public var defaultImplantReleaseHours: Double?
   public var fastEliminationRate: Double?
   public var slowTransitRate: Double?
   public var swallowedRecyclingExposure: Double
@@ -45,6 +47,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     strengthMg: Decimal? = nil,
     strengthUnit: MedicationDoseUnit? = nil,
     patchReleaseMcgPerDay: Decimal? = nil,
+    defaultImplantReleaseHours: Double? = nil,
     fastEliminationRate: Double? = nil,
     slowTransitRate: Double? = nil,
     swallowedRecyclingExposure: Double,
@@ -68,6 +71,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     self.strengthMg = strengthMg
     self.strengthUnit = strengthUnit
     self.patchReleaseMcgPerDay = patchReleaseMcgPerDay
+    self.defaultImplantReleaseHours = defaultImplantReleaseHours
     self.fastEliminationRate = fastEliminationRate
     self.slowTransitRate = slowTransitRate
     self.swallowedRecyclingExposure = swallowedRecyclingExposure
@@ -93,6 +97,7 @@ public struct RouteParameters: Codable, Sendable, Equatable {
     case strengthMg = "StrengthMg"
     case strengthUnit = "StrengthUnit"
     case patchReleaseMcgPerDay = "PatchReleaseMcgPerDay"
+    case defaultImplantReleaseHours = "DefaultImplantReleaseHours"
     case fastEliminationRate = "FastEliminationRate"
     case slowTransitRate = "SlowTransitRate"
     case swallowedRecyclingExposure = "SwallowedRecyclingExposure"

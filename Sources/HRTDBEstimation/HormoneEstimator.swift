@@ -17,7 +17,7 @@ public struct ConcentrationEstimate: Sendable {
     usesPlannedWear: Bool
 }
 public struct EstimationResult: Sendable {
-  public var modelVersion: String { "1.5.0" }
+  public var modelVersion: String { "1.7.0" }
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit {
@@ -63,6 +63,17 @@ public struct EstimationResult: Sendable {
 extension MedicationLog {
   fileprivate var instant: Instant? { time.map { Instant(date: date, time: $0) } }
   fileprivate var dayStart: Int64 { Int64(date.dayNumber) * Instant.day }
+
+  fileprivate func hasUnverifiableVersion(at cutoff: Instant) -> Bool {
+    createdAt.ticks == 0 || updatedAt > cutoff || (updatedAt.ticks > 0 && updatedAt < createdAt)
+  }
+
+  fileprivate func removalTime(for start: MedicationLog, cutoff: Instant) -> Instant? {
+    guard !hasUnverifiableVersion(at: cutoff), !isTimestampEstimated, route == start.route,
+      medicationId == start.medicationId
+    else { return nil }
+    return instant
+  }
 }
 extension DoseSnapshot {
   fileprivate func matches(_ brand: String) -> Bool {
@@ -85,6 +96,7 @@ public enum HormoneEstimator {
     _ r: EstimationRequest, medicationLogs: [MedicationLog], labReports: [LabReport] = []
   ) throws -> EstimationResult {
     let cutoff = r.asOf
+    let wearCutoff = r.limitOpenPatchWearToCutoff ? cutoff : nil
     guard
       [r.shbgNmolPerL, r.albuminGPerDl].compactMap({ $0 }).allSatisfy({
         r.target == .testosterone && $0.isFinite && $0 >= 0
@@ -132,6 +144,11 @@ public enum HormoneEstimator {
     }
     let starts = Set(
       visible.filter { $0.eventType == .patchApplied && $0.status == .completed }.map(\.id))
+    var removals = [UUID: [MedicationLog]]()
+    for row in visible
+    where row.removal && (row.status == .completed || row.hasUnverifiableVersion(at: cutoff)) {
+      if let id = row.startEventId { removals[id, default: []].append(row) }
+    }
     let parent =
       switch r.target {
       case .estradiol: "E2"
@@ -182,7 +199,7 @@ public enum HormoneEstimator {
           || parent == "E2" && ["PEP", "EMP"].contains(substance.code)
       }
       if !items.isEmpty && relevant.isEmpty { continue }
-      if row.createdAt.ticks == 0 || (row.updatedAt.ticks > 0 && row.updatedAt < row.createdAt) {
+      if row.hasUnverifiableVersion(at: cutoff) {
         gap(.versionUnverifiable)
         continue
       }
@@ -195,6 +212,16 @@ public enum HormoneEstimator {
         gap(.missingDoseSnapshot)
         continue
       }
+      let expectedEvent: MedicationEventType =
+        switch row.route {
+        case .transdermalPatch: .patchApplied
+        case .implant: .implantInserted
+        default: .administration
+        }
+      let removalType: MedicationEventType =
+        row.eventType == .implantInserted ? .implantRemoved : .patchRemoved
+      let ends = (removals[row.id] ?? []).filter { $0.eventType == removalType }
+      let end = ends.count == 1 ? ends.first?.removalTime(for: row, cutoff: cutoff) : nil
       for item in relevant {
         code = item.code.map(PkRouteAdjustment.normalizeCode)
         guard let key = code, !key.isEmpty else {
@@ -209,7 +236,7 @@ public enum HormoneEstimator {
               && (p.strengthMg.map { s.strength(key, p.strengthUnit, $0) } ?? true)
               && (p.patchReleaseMcgPerDay.map { s.patchReleaseMcgPerDay == $0 && release == $0 }
                 ?? true)
-          }), row.eventType == (row.route == .transdermalPatch ? .patchApplied : .administration)
+          }), row.eventType == expectedEvent
         else {
           gap(.unsupportedPreparationOrRoute)
           continue
@@ -224,6 +251,8 @@ public enum HormoneEstimator {
         let amount = r.target.isAntiandrogen ? item.compoundMassMg : item.activeEquivalentMg
         var mass = amount?.scalar ?? 0
         var wear: Double?
+        var implantInput: Double?
+        var implantReleaseHours: Double?
         var gel: AppliedGelParameters?
         var topicalExposure = 1.0
         let vehicle = s.formulation?.vehicle
@@ -232,6 +261,12 @@ public enum HormoneEstimator {
         let knownForm = form.map(PreparationForm.builtIns.contains)
         if knownVehicle == false { warn(.unrecognizedVehicle) }
         if knownForm == false { warn(.unrecognizedPreparationForm) }
+        if row.eventType != .patchApplied {
+          guard !row.isDoseUnknown, !row.isDoseEstimated, mass > 0 else {
+            gap(.unknownOrEstimatedMass)
+            continue
+          }
+        }
         if row.eventType == .patchApplied {
           if let release, release > 0 {
             mass = release.scalar / 24000
@@ -245,16 +280,8 @@ public enum HormoneEstimator {
             gap(.missingReleaseRate)
             continue
           }
-          let ends = visible.filter {
-            $0.eventType == .patchRemoved && $0.startEventId == row.id
-              && ($0.status == .completed || $0.updatedAt > cutoff || $0.createdAt.ticks == 0)
-          }
-          if ends.count == 1, let end = ends.first, end.updatedAt <= cutoff,
-            end.createdAt.ticks > 0, end.updatedAt.ticks == 0 || end.updatedAt >= end.createdAt,
-            !end.isTimestampEstimated, end.route == row.route, end.medicationId == row.medicationId,
-            let t = end.instant, t > at
-          {
-            wear = t.hours(since: at)
+          if let end, end > at {
+            wear = end.hours(since: at)
           } else if ends.isEmpty, let planned = row.administration.patch?.plannedWearHours,
             planned > 0
           {
@@ -262,18 +289,37 @@ public enum HormoneEstimator {
             warn(.plannedWearUsed)
             result.plannedWear = min(result.plannedWear, at.ticks)
           } else if ends.isEmpty, row.administration.patch?.plannedWearHours == nil {
-            result.firstGap = min(result.firstGap, cutoff.ticks + 1)
+            if let wearCutoff { result.firstGap = min(result.firstGap, wearCutoff.ticks + 1) }
             warn(.patchWearOpen)
           } else {
             gap(.missingOrInvalidWearInterval)
             continue
           }
           if release == nil { warn(.patchLoadUsed) }
-        } else {
-          guard !row.isDoseUnknown, !row.isDoseEstimated, mass > 0 else {
-            gap(.unknownOrEstimatedMass)
-            continue
+        } else if let defaultHours = p.defaultImplantReleaseHours {
+          let inputs = row.estimationInputs.filter {
+            $0.algorithmId == r.model.rawValue && $0.name == "ImplantReleaseHours"
           }
+          let releaseHours: Double
+          if let input = inputs.first {
+            guard inputs.count == 1, input.unit == nil || input.unit == "h", input.value > 0
+            else { throw HRTError.invalidRequest }
+            releaseHours = input.value.scalar
+          } else {
+            releaseHours = defaultHours
+          }
+          if ends.isEmpty {
+            implantReleaseHours = releaseHours
+          } else {
+            guard let end, end >= at else {
+              gap(.missingOrInvalidWearInterval)
+              continue
+            }
+            // Removal discards the remaining load without increasing the release rate.
+            implantReleaseHours = min(releaseHours, end.hours(since: at))
+          }
+          implantInput = mass / releaseHours
+        } else {
           if p.requiresOilVehicle {
             if (knownVehicle == true && vehicle != .oil) || (knownForm == true && form != .solution)
               || (vehicle == nil && (s.medicationId != nil || s.formulation?.vehicleOrBase != nil))
@@ -369,7 +415,9 @@ public enum HormoneEstimator {
         }
         result.appliedParameters.append(
           .init(
-            logId: row.id, at: at, parameters: p, amount: mass, wearHours: wear, wearCutoff: cutoff,
+            logId: row.id, at: at, parameters: p, amount: mass, wearHours: wear,
+            wearCutoff: wearCutoff,
+            implantInputMgPerHour: implantInput, implantReleaseHours: implantReleaseHours,
             gel: gel,
             adjustment: adj, topicalExposure: gel == nil ? 1 : topicalExposure))
       }

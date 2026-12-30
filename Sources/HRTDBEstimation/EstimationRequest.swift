@@ -58,6 +58,8 @@ public struct EstimationRequest: Sendable {
   public var weightHistory: [BodyMeasurementRecord] = []
   public var routeAdjustments: [RouteAdjustment] = []
   public var calibrationOptions = CalibrationOptions()
+  /// Limit delivery to `asOf` for patches with no known removal or planned duration.
+  public var limitOpenPatchWearToCutoff = false
   public init(
     profileId: UUID, target: EstimationTarget, asOf: Instant, bodyWeightKg: Double,
     model: EstimationModel,

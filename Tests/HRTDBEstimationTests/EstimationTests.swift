@@ -13,6 +13,7 @@ private struct Vector: Decodable, Sendable {
       bodyWeightKg: Double,
       model: EstimationModel, calibration: CalibrationMethod, labMarkerId: UUID?, baseline: Double?,
       parameterSetId: String, routeAdjustments: [Adjustment], calibrationOptions: Options
+    let limitOpenPatchWearToCutoff: Bool?
     var value: EstimationRequest {
       var r = EstimationRequest(
         profileId: profileId, target: target, asOf: asOf, bodyWeightKg: bodyWeightKg,
@@ -20,6 +21,7 @@ private struct Vector: Decodable, Sendable {
         parameterSetId: parameterSetId)
       r.routeAdjustments = routeAdjustments.map(\.value)
       r.calibrationOptions = calibrationOptions.value
+      r.limitOpenPatchWearToCutoff = limitOpenPatchWearToCutoff ?? false
       return r
     }
     enum CodingKeys: String, CodingKey {
@@ -34,6 +36,7 @@ private struct Vector: Decodable, Sendable {
       case parameterSetId = "ParameterSetId"
       case routeAdjustments = "RouteAdjustments"
       case calibrationOptions = "CalibrationOptions"
+      case limitOpenPatchWearToCutoff = "LimitOpenPatchWearToCutoff"
     }
   }
   struct Options: Decodable, Sendable {
@@ -92,6 +95,7 @@ private struct Vector: Decodable, Sendable {
       depotAbsorption: Double, independentSampleClusters: Int,
       absorptionEvidence: AbsorptionDiagnostic, amplitudeAtBound: Bool, doseDiagnostics: [Dose],
       labDiagnostics: [Lab]
+    let appliedImplants: [Implant]?
     enum CodingKeys: String, CodingKey {
       case points
       case calibrationStatus = "CalibrationStatus"
@@ -102,6 +106,19 @@ private struct Vector: Decodable, Sendable {
       case amplitudeAtBound = "AmplitudeAtBound"
       case doseDiagnostics = "DoseDiagnostics"
       case labDiagnostics = "LabDiagnostics"
+      case appliedImplants
+    }
+  }
+  struct Implant: Decodable, Sendable {
+    let logId: UUID, activeMassMg: Double, implantInputMgPerHour: Double,
+      implantReleaseHours: Double,
+      defaultImplantReleaseHours: Double
+    enum CodingKeys: String, CodingKey {
+      case logId = "LogId"
+      case activeMassMg = "ActiveMassMg"
+      case implantInputMgPerHour = "ImplantInputMgPerHour"
+      case implantReleaseHours = "ImplantReleaseHours"
+      case defaultImplantReleaseHours = "DefaultImplantReleaseHours"
     }
   }
   struct Point: Decodable, Sendable {
@@ -136,7 +153,7 @@ private struct Vector: Decodable, Sendable {
   }
   let input: Input, output: Output?
   static let cases: Result<[Vector], any Error> = Result {
-    try ["Cases", "Patches"].flatMap { resource in
+    try ["Cases", "Patches", "NasalAndImplants"].flatMap { resource in
       let url = try #require(Bundle.module.url(forResource: resource, withExtension: "json"))
       return try JSONDecoder().decode([Vector].self, from: Data(contentsOf: url))
     }
@@ -159,7 +176,7 @@ struct EstimationTests {
       adjustment.absorptionRateMultiplier = 2
       request.routeAdjustments = [adjustment]
       let result = try HormoneEstimator.run(request, medicationLogs: input.logs)
-      #expect(result.modelVersion == "1.5.0")
+      #expect(result.modelVersion == "1.7.0")
       return try #require(result.appliedParameters.first)
     }
     let load = try applied("Load")
@@ -179,9 +196,30 @@ struct EstimationTests {
     }
   }
 
-  @Test(arguments: 0..<164) func reference(_ index: Int) throws {
+  @Test func enginePassesThePatchCutoffOption() throws {
+    let input = try #require(
+      Vector.cases.get().first { $0.input.name == "Patch_E2_HRTDB_Rate_Limited" }?.input)
+    let request = input.request.value
+    let preference = EstimationPreference(
+      profileId: request.profileId, targetId: request.target.rawValue,
+      algorithmId: request.model.rawValue, parameterSetId: request.parameterSetId,
+      calibrationMethodId: request.calibration.rawValue,
+      settings: [.init(name: "Baseline", decimalValue: 10)])
+    let afterCutoff = try Instant("2026-01-03T11:00:00Z")
+    let expected = try HormoneEstimator.run(request, medicationLogs: input.logs).at(afterCutoff)
+    let result = try HormoneEstimator.engine.run(
+      preference,
+      input: .init(
+        asOf: request.asOf, bodyWeightKg: request.bodyWeightKg, medicationLogs: input.logs,
+        limitOpenPatchWearToCutoff: true))
+    #expect(result.at(afterCutoff).hasIncompleteHistory)
+    #expect(result.at(afterCutoff).total == nil)
+    #expect(close(result.at(afterCutoff).exogenous, expected.exogenous))
+  }
+
+  @Test(arguments: 0..<184) func reference(_ index: Int) throws {
     let cases = try Vector.cases.get()
-    try #require(cases.count == 164)
+    try #require(cases.count == 184)
     let v = cases[index]
     let input = v.input
     let name = Comment(rawValue: input.name)
@@ -206,6 +244,20 @@ struct EstimationTests {
       actual.doseDiagnostics.map(\.code) == expected.doseDiagnostics.map(\.compoundCode), name)
     #expect(
       actual.labDiagnostics.map(\.disposition) == expected.labDiagnostics.map(\.disposition), name)
+    if let implants = expected.appliedImplants {
+      let applied = actual.appliedParameters.filter { $0.parameters.route == .implant }
+      #expect(applied.map(\.logId) == implants.map(\.logId), name)
+      for implant in implants {
+        let dose = try #require(applied.first { $0.logId == implant.logId }, name)
+        #expect(close(dose.activeMassMg, implant.activeMassMg), name)
+        #expect(close(dose.implantInputMgPerHour, implant.implantInputMgPerHour), name)
+        #expect(close(dose.implantReleaseHours, implant.implantReleaseHours), name)
+        #expect(
+          close(dose.parameters.defaultImplantReleaseHours, implant.defaultImplantReleaseHours),
+          name)
+        #expect(dose.patchInputMgPerHour == nil && dose.wearHours == nil, name)
+      }
+    }
     for l in expected.labDiagnostics {
       let d = try #require(actual.labDiagnostics.first { $0.itemId == l.itemId }, name)
       #expect(close(d.observed, l.observed), name)
