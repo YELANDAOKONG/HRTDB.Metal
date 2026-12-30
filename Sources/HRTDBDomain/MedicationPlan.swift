@@ -48,18 +48,54 @@ public struct MedicationPlan: TrackedRecord {
 extension MedicationPlan {
   public func occurrences(on day: LocalDate) throws -> [ScheduledDose] {
     guard archivedAt == nil, day >= startsOn, day <= endsOn ?? day else { return [] }
-    return try doses.sorted { $0.utcTime < $1.utcTime }.compactMap { dose in
-      guard dose.archivedAt == nil else { return nil }
-      guard dose.intervalDays > 0 else { throw HRTError.invalidDose }
-      let anchor = dose.effectiveFrom ?? startsOn
-      guard day >= anchor, day <= dose.effectiveThrough ?? day,
-        (day.dayNumber - anchor.dayNumber) % Int(dose.intervalDays) == 0,
-        dose.weekdays.isEmpty || dose.weekdays.contains(day.weekday)
-      else { return nil }
-      return ScheduledDose(
-        profileId: profileId, planDoseId: dose.id, medicationId: dose.medicationId,
-        scheduledAt: .init(date: day, time: dose.utcTime), route: dose.route,
-        quantity: dose.quantity, unit: dose.unit)
+    var result: [ScheduledDose] = []
+    for item in doses where item.archivedAt == nil {
+      for at in try item.instants(on: day, start: startsOn) {
+        result.append(
+          .init(profileId: profileId, planDoseId: item.id, scheduledAt: at, dose: item.dose))
+      }
+    }
+    return result.sorted {
+      ($0.scheduledAt, $0.planDoseId.uuidString) < ($1.scheduledAt, $1.planDoseId.uuidString)
     }
   }
+}
+
+extension PlanDose {
+  public var hasValidRecurrence: Bool {
+    if let effectiveFrom, let effectiveThrough, effectiveThrough < effectiveFrom { return false }
+    switch recurrence {
+    case .calendar:
+      return anchorAt == nil && interval == nil && intervalDays > 0
+        && Set(weekdays).count == weekdays.count
+    case .fixedInterval:
+      return anchorAt != nil && (interval?.ticks ?? 0) >= 600_000_000 && weekdays.isEmpty
+        && utcTime == .midnight && intervalDays == 1
+    }
+  }
+  fileprivate func instants(on day: LocalDate, start: LocalDate) throws -> [Instant] {
+    guard hasValidRecurrence else { throw HRTError.invalidDose }
+    guard day >= effectiveFrom ?? start, day <= effectiveThrough ?? day else { return [] }
+    if let anchorAt, let step = interval?.ticks {
+      let midnight = Instant(date: day, time: .midnight).ticks
+      var offset = anchorAt.ticks - midnight
+      if offset < 0 { offset = (step - (-offset % step)) % step }
+      var result: [Instant] = []
+      while offset < Instant.day {
+        result.append(Instant(ticks: midnight + offset))
+        guard step < Instant.day - offset else { break }
+        offset += step
+      }
+      return result
+    }
+    let anchor = effectiveFrom ?? start
+    guard (day.dayNumber - anchor.dayNumber) % Int(intervalDays) == 0,
+      weekdays.isEmpty || weekdays.contains(day.weekday)
+    else { return [] }
+    return [Instant(date: day, time: utcTime)]
+  }
+}
+
+extension MedicationTemplate {
+  public func makePlanDose(planId: UUID) -> PlanDose { .init(planId: planId, dose: dose) }
 }

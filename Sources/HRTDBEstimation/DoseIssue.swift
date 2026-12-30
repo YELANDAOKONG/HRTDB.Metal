@@ -18,5 +18,9 @@ public enum DoseIssue: String, Sendable, Codable {
   case experimentalDepotPrior = "ExperimentalDepotPrior"
   case uncertainSublingualExposure = "UncertainSublingualExposure"
   case uncertainLayeredGelExposure = "UncertainLayeredGelExposure"
+  case unrecognizedPreparationForm = "UnrecognizedPreparationForm"
+  case unrecognizedVehicle = "UnrecognizedVehicle"
+  case unrecognizedApplicationSite = "UnrecognizedApplicationSite"
+  case unmodeledTopicalProduct = "UnmodeledTopicalProduct"
   case assumedOilVehicle = "AssumedOilVehicle"
 }

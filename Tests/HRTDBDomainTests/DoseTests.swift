@@ -125,8 +125,8 @@ struct MedicationLogTests {
     #expect(throws: HRTError.invalidReference) {
       try log.linkSchedule(
         .init(
-          profileId: log.profileId, planDoseId: UUID(), medicationId: UUID(), scheduledAt: .now,
-          route: .oral, quantity: 1, unit: .mg))
+          profileId: log.profileId, planDoseId: UUID(), scheduledAt: .now,
+          dose: .init(medicationId: UUID(), quantity: 1, unit: .mg, route: .oral)))
     }
     log.inventoryLotId = UUID()
     #expect(throws: HRTError.invalidDose) {

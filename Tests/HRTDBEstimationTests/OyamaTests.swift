@@ -22,7 +22,9 @@ struct OyamaTests {
     var model = PersonalPkModel(
       profileId: profile, targetId: "CyproteroneAcetate", algorithmId: "DualDepot",
       parameterSetId: "Oyama", modelName: "Test", modelVersion: "1")
-    model.parameters = [.init(modelId: model.id, name: "ExposureMultiplier", value: 99, unit: "1")]
+    model.parameters = [
+      .init(modelId: model.id, name: "ExposureMultiplier", unit: "1", values: [.init(value: 99)])
+    ]
     model.routeAdjustments = [
       .init(
         modelId: model.id, compoundCode: "CPA", route: .oral, source: "General",
@@ -229,5 +231,108 @@ struct OyamaTests {
     #expect(throws: HRTError.invalidRequest) {
       try EstimationResult.freeTestosterone(totalNgPerDl: .nan)
     }
+  }
+}
+
+extension OyamaTests {
+  @Test func timeDependentWeight() throws {
+    var log = try dose("EV", 5)
+    log.route = .intramuscularInjection
+    var r = try request(.estradiol)
+    let base = try HormoneEstimator.run(r, medicationLogs: [log])
+    log.bodyWeightKg = 80
+    var another = try dose("CPA", 1)
+    another.time = try LocalTime("12:00:00.0000000")
+    another.bodyWeightKg = 60
+    let measurement = BodyMeasurementRecord(
+      createdAt: start, updatedAt: start, profileId: profile, date: log.date, time: another.time,
+      weight: 90, weightUnit: .kilogram)
+    var unknown = measurement
+    unknown.time = nil
+    unknown.weight = 40
+    var future = measurement
+    future.createdAt = try Instant("2026-02-01T10:00:00Z")
+    future.weight = 50
+    r.weightHistory = [measurement, unknown, future]
+    let result = try HormoneEstimator.run(r, medicationLogs: [log, another])
+    for (hour, kg) in [("10", 80.0), ("12", 90.0), ("14", 90.0)] {
+      let t = try Instant("2026-01-01T" + hour + ":00:00Z")
+      #expect(base.at(t).exogenous > 0)
+      #expect(abs(result.at(t).exogenous - base.at(t).exogenous * 70 / kg) < 1e-9)
+    }
+    var conflict = measurement
+    conflict.id = UUID()
+    conflict.weight = 95
+    r.weightHistory.append(conflict)
+    #expect(throws: HRTError.invalidRequest) { try HormoneEstimator.run(r, medicationLogs: [log]) }
+  }
+
+  @Test func singleDosePrecedence() throws {
+    var log = try dose("E2", 1)
+    log.route = .sublingual
+    var r = try request(.estradiol)
+    let missing = try HormoneEstimator.run(r, medicationLogs: [log])
+    #expect(missing.doseDiagnostics.first?.issue == .missingSublingualDuration)
+    var adjustment = RouteAdjustment(compoundCode: "E2", route: .sublingual, source: "Test")
+    adjustment.fastFraction = 0.08
+    r.routeAdjustments = [adjustment]
+    log.estimationInputs = [.init(algorithmId: "external", name: "FastFraction", value: 0.99)]
+    func fraction() throws -> Double? {
+      try HormoneEstimator.run(r, medicationLogs: [log]).appliedParameters.first?.parameters
+        .fastFraction
+    }
+    #expect(try fraction() == 0.08)
+    log.estimationInputs.append(
+      .init(algorithmId: r.model.rawValue, name: "FastFraction", value: 0.12, unit: "1"))
+    #expect(try fraction() == 0.12)
+    log.estimationInputs[1].unit = "mg"
+    #expect(throws: HRTError.invalidRequest) { try fraction() }
+  }
+
+  @Test(arguments: ["Transmtf", "Kira"]) func topicalExposure(_ set: String) throws {
+    let med = Medication(
+      profileId: profile, genericName: "Estradiol", brandName: "Divigel", substanceCode: "E2",
+      category: .estrogen,
+      compoundInfo: .init(ingredients: [
+        .init(substanceName: "Estradiol", substanceCode: "E2", strength: 1, perUnit: .gram)
+      ]))
+    var log = try dose("E2", 1)
+    try log.recordAdministration(
+      .init(medicationId: med.id, quantity: 1, unit: .gram, route: .transdermalGel), product: med)
+    var r = try request(.estradiol)
+    r.model = .dualDepotWithLayeredGel
+    r.parameterSetId = set
+    func run() throws -> EstimationResult { try HormoneEstimator.run(r, medicationLogs: [log]) }
+    #expect(try run().doseDiagnostics.first?.issue == .unsupportedGelApplication)
+    log.administration.site = .init(region: .thigh)
+    let baseline = try run()
+    for (product, factor) in [(TopicalProduct.sunscreen, 0.84), (.moisturizer, 1.38)] {
+      log.administration.gel = .init(coApplied: product)
+      #expect(try run().appliedParameters.first?.exposureMultiplier == factor)
+    }
+    log.administration = .init(
+      site: .init(region: try BodyRegion("external.site")),
+      gel: .init(coApplied: try TopicalProduct("external")))
+    let other = try run()
+    let t = try Instant("2026-01-01T11:00:00Z")
+    #expect(other.at(t).exogenous == baseline.at(t).exogenous)
+    #expect(other.doseDiagnostics.contains { $0.issue == .unrecognizedApplicationSite })
+    #expect(other.doseDiagnostics.contains { $0.issue == .unmodeledTopicalProduct })
+  }
+
+  @Test func directPatchWithoutLoadedMass() throws {
+    var log = try dose("E2", 1)
+    try log.recordAdministration(
+      .init(
+        device: .init(name: "Estradiol", code: "E2"), quantity: 1, unit: .patch,
+        route: .transdermalPatch, administration: .init(patch: .init(releaseMcgPerDay: 50))))
+    let end = try MedicationLog(
+      createdAt: start, updatedAt: start, profileId: profile, date: LocalDate("2026-01-03"),
+      time: log.time, eventType: .patchRemoved, startEventId: log.id, route: log.route)
+    var r = try request(.estradiol)
+    r.parameterSetId = "Kira"
+    let result = try HormoneEstimator.run(r, medicationLogs: [log, end])
+    #expect(result.appliedParameters.first?.wearHours == 48)
+    #expect(try result.at(Instant("2026-01-02T09:00:00Z")).exogenous > 0)
   }
 }

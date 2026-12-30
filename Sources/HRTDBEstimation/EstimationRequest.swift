@@ -54,6 +54,7 @@ public struct EstimationRequest: Sendable {
     model: EstimationModel, calibration: CalibrationMethod
   public var labMarkerId: UUID?, baseline: Double?, parameterSetId: String
   public var shbgNmolPerL: Double?, albuminGPerDl: Double?
+  public var weightHistory: [BodyMeasurementRecord] = []
   public var routeAdjustments: [RouteAdjustment] = []
   public var calibrationOptions = CalibrationOptions()
   public init(

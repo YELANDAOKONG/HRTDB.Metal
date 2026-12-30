@@ -6,7 +6,7 @@ extension Instant {
   func hours(since start: Instant) -> Double { Double(ticks - start.ticks) / 36e9 }
 }
 extension RouteOfAdministration {
-  var depot: Bool { self == .intramuscularInjection || self == .subcutaneousInjection }
+  var depot: Bool { isSpecifiedInjection }
 }
 enum Kinetics {
   static func integral(_ a: Double, _ b: Double, _ t: Double) -> Double {
@@ -67,6 +67,8 @@ public struct AppliedDoseParameters: Sendable {
   public let wearHours: Double?
   public let gel: AppliedGelParameters?
   public let adjustment: RouteAdjustment?
+  public let topicalExposure: Double
+  public var exposureMultiplier: Double { topicalExposure * (adjustment?.exposureMultiplier ?? 1) }
   func concentration(_ time: Instant, _ scale: Double, _ kg: Double) -> Double {
     let t = time.hours(since: at)
     if t <= 0 { return 0 }
@@ -96,7 +98,7 @@ public struct AppliedDoseParameters: Sendable {
       case .cyproteroneAcetate, .bicalutamide: 1e3
       }
     let volumeLiters = p.fixedVolumeLiters ?? p.litersPerKg * kg
-    return amount * fraction * (adjustment?.exposureMultiplier ?? 1) * unitsPerMgPerLiter
+    return amount * fraction * exposureMultiplier * unitsPerMgPerLiter
       / volumeLiters
   }
 }

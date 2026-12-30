@@ -13,18 +13,14 @@ public struct MedicationLog: TrackedRecord {
   public var isTimestampEstimated: Bool
   public var eventType: MedicationEventType
   public var startEventId: UUID?
-  public var administrationSite: String?
-  public var gelAreaCm2: Decimal?
-  public var gelWashAfterHours: Decimal?
-  public var sublingualDurationMinutes: Decimal?
-  public var patchReleaseMcgPerDay: Decimal?
-  public var plannedWearHours: Decimal?
+  public var administration: AdministrationDetails
+  public var bodyWeightKg: Decimal?
+  public var estimationInputs: [DoseEstimationInput]
   public var status: MedicationStatus
   public var planDoseId: UUID?
   public var scheduledAt: Instant?
   public var deferredUntil: Instant?
-  public var scheduledDose: Decimal?
-  public var scheduledDoseUnit: MedicationDoseUnit?
+  public var plannedDose: DoseDefinition?
   public var snapshot: DoseSnapshot?
   public var sourceApp: String?
   public var externalId: String?
@@ -48,18 +44,14 @@ public struct MedicationLog: TrackedRecord {
     isTimestampEstimated: Bool = false,
     eventType: MedicationEventType = .administration,
     startEventId: UUID? = nil,
-    administrationSite: String? = nil,
-    gelAreaCm2: Decimal? = nil,
-    gelWashAfterHours: Decimal? = nil,
-    sublingualDurationMinutes: Decimal? = nil,
-    patchReleaseMcgPerDay: Decimal? = nil,
-    plannedWearHours: Decimal? = nil,
+    administration: AdministrationDetails = .init(),
+    bodyWeightKg: Decimal? = nil,
+    estimationInputs: [DoseEstimationInput] = [],
     status: MedicationStatus = .completed,
     planDoseId: UUID? = nil,
     scheduledAt: Instant? = nil,
     deferredUntil: Instant? = nil,
-    scheduledDose: Decimal? = nil,
-    scheduledDoseUnit: MedicationDoseUnit? = nil,
+    plannedDose: DoseDefinition? = nil,
     snapshot: DoseSnapshot? = nil,
     sourceApp: String? = nil,
     externalId: String? = nil,
@@ -82,18 +74,14 @@ public struct MedicationLog: TrackedRecord {
     self.isTimestampEstimated = isTimestampEstimated
     self.eventType = eventType
     self.startEventId = startEventId
-    self.administrationSite = administrationSite
-    self.gelAreaCm2 = gelAreaCm2
-    self.gelWashAfterHours = gelWashAfterHours
-    self.sublingualDurationMinutes = sublingualDurationMinutes
-    self.patchReleaseMcgPerDay = patchReleaseMcgPerDay
-    self.plannedWearHours = plannedWearHours
+    self.administration = administration
+    self.bodyWeightKg = bodyWeightKg
+    self.estimationInputs = estimationInputs
     self.status = status
     self.planDoseId = planDoseId
     self.scheduledAt = scheduledAt
     self.deferredUntil = deferredUntil
-    self.scheduledDose = scheduledDose
-    self.scheduledDoseUnit = scheduledDoseUnit
+    self.plannedDose = plannedDose
     self.snapshot = snapshot
     self.sourceApp = sourceApp
     self.externalId = externalId
@@ -118,18 +106,14 @@ public struct MedicationLog: TrackedRecord {
     case isTimestampEstimated = "IsTimestampEstimated"
     case eventType = "EventType"
     case startEventId = "StartEventId"
-    case administrationSite = "AdministrationSite"
-    case gelAreaCm2 = "GelAreaCm2"
-    case gelWashAfterHours = "GelWashAfterHours"
-    case sublingualDurationMinutes = "SublingualDurationMinutes"
-    case patchReleaseMcgPerDay = "PatchReleaseMcgPerDay"
-    case plannedWearHours = "PlannedWearHours"
+    case administration = "Administration"
+    case bodyWeightKg = "BodyWeightKg"
+    case estimationInputs = "EstimationInputs"
     case status = "Status"
     case planDoseId = "PlanDoseId"
     case scheduledAt = "ScheduledAt"
     case deferredUntil = "DeferredUntil"
-    case scheduledDose = "ScheduledDose"
-    case scheduledDoseUnit = "ScheduledDoseUnit"
+    case plannedDose = "PlannedDose"
     case snapshot = "Snapshot"
     case sourceApp = "SourceApp"
     case externalId = "ExternalId"

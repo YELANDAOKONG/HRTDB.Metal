@@ -82,7 +82,7 @@
     "CommonRoutes": [
       "Oral",
       "Sublingual",
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -90,7 +90,7 @@
     "Name": "Estradiol benzoate",
     "Category": "Estrogen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -98,7 +98,7 @@
     "Name": "Estradiol cypionate",
     "Category": "Estrogen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -106,7 +106,7 @@
     "Name": "Estradiol enanthate",
     "Category": "Estrogen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -114,7 +114,7 @@
     "Name": "Estradiol undecylate",
     "Category": "Estrogen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -133,7 +133,8 @@
     "Name": "Testosterone cypionate",
     "Category": "Androgen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection",
+      "SubcutaneousInjection"
     ]
   },
   {
@@ -141,7 +142,8 @@
     "Name": "Testosterone enanthate",
     "Category": "Androgen",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection",
+      "SubcutaneousInjection"
     ]
   },
   {
@@ -150,7 +152,7 @@
     "Category": "Androgen",
     "CommonRoutes": [
       "Oral",
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {
@@ -182,7 +184,8 @@
     "Name": "Medroxyprogesterone acetate",
     "Category": "Progestogen",
     "CommonRoutes": [
-      "Oral"
+      "Oral",
+      "IntramuscularInjection"
     ]
   },
   {
@@ -262,7 +265,8 @@
     "Name": "Leuprorelin",
     "Category": "GnrhAgonist",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection",
+      "SubcutaneousInjection"
     ]
   },
   {
@@ -270,7 +274,7 @@
     "Name": "Triptorelin",
     "Category": "GnrhAgonist",
     "CommonRoutes": [
-      "UnspecifiedInjection"
+      "IntramuscularInjection"
     ]
   },
   {

@@ -6,6 +6,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
   public var profiles: [Profile]
   public var medications: [Medication]
   public var medicationLogs: [MedicationLog]
+  public var medicationTemplates: [MedicationTemplate]
   public var medicationPlans: [MedicationPlan]
   public var inventoryLots: [InventoryLot]
   public var labMarkers: [LabMarker]
@@ -25,6 +26,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     profiles: [Profile] = [],
     medications: [Medication] = [],
     medicationLogs: [MedicationLog] = [],
+    medicationTemplates: [MedicationTemplate] = [],
     medicationPlans: [MedicationPlan] = [],
     inventoryLots: [InventoryLot] = [],
     labMarkers: [LabMarker] = [],
@@ -43,6 +45,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     self.profiles = profiles
     self.medications = medications
     self.medicationLogs = medicationLogs
+    self.medicationTemplates = medicationTemplates
     self.medicationPlans = medicationPlans
     self.inventoryLots = inventoryLots
     self.labMarkers = labMarkers
@@ -63,6 +66,7 @@ public struct DataSnapshot: Codable, Sendable, Equatable {
     case profiles = "Profiles"
     case medications = "Medications"
     case medicationLogs = "MedicationLogs"
+    case medicationTemplates = "MedicationTemplates"
     case medicationPlans = "MedicationPlans"
     case inventoryLots = "InventoryLots"
     case labMarkers = "LabMarkers"

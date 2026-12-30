@@ -16,7 +16,7 @@ extension ActiveIngredient {
 }
 extension CompoundInfo {
   public func validate() throws {
-    guard
+    guard formName == nil || (form != nil && formName?.trimmed.isEmpty == false),
       [gramsPerPump, mlPerPump, gramsPerSachet, containerVolumeMl, containerWeightGrams].compactMap(
         { $0 }).allSatisfy({ $0 > 0 })
     else { throw HRTError.invalidDose }
@@ -58,6 +58,12 @@ extension DoseSnapshot {
     let items = formulation?.ingredients ?? []
     if medicationId == nil {
       if formulation == nil {
+        if let u, u == unit, u == .patch || u == .implant, quantity == 1, amount == 1,
+          ingredients.count == 1, !ingredients[0].name.trimmed.isEmpty,
+          (ingredients[0].compoundMassMg ?? 1) > 0
+        {
+          return self
+        }
         guard amount == nil, quantity == nil, unit == nil, !ingredients.isEmpty,
           ingredients.allSatisfy({ !$0.name.trimmed.isEmpty && ($0.compoundMassMg ?? 0) > 0 })
         else { throw HRTError.invalidDose }
@@ -87,22 +93,59 @@ extension DoseSnapshot {
 extension MedicationLog {
   package var removal: Bool { eventType == .patchRemoved || eventType == .implantRemoved }
   package func requireDirect() throws {
-    guard inventoryLotId == nil, medicationId == nil, planDoseId == nil, startEventId == nil,
+    guard inventoryLotId == nil, medicationId == nil, startEventId == nil,
       status == .completed, eventType == .administration, route != .implant,
       route != .transdermalPatch
     else { throw HRTError.invalidDose }
   }
   public mutating func linkSchedule(_ s: ScheduledDose) throws {
-    guard profileId == s.profileId, s.medicationId != .zero,
-      medicationId == nil || medicationId == s.medicationId,
-      snapshot == nil || snapshot?.medicationId != nil
+    guard profileId == s.profileId, s.planDoseId != .zero,
+      medicationId == nil || medicationId == s.dose.medicationId,
+      snapshot == nil || snapshot?.medicationId == s.dose.medicationId
     else { throw HRTError.invalidReference }
-    medicationId = s.medicationId
+    try s.dose.validate()
+    medicationId = s.dose.medicationId
     planDoseId = s.planDoseId
     scheduledAt = s.scheduledAt
-    scheduledDose = s.quantity
-    scheduledDoseUnit = s.unit
-    route = s.route
+    plannedDose = s.dose
+    if snapshot == nil { route = s.dose.route }
+  }
+
+  public mutating func recordAdministration(
+    _ definition: DoseDefinition, product: Medication? = nil
+  ) throws {
+    try definition.validate()
+    guard status == .completed, startEventId == nil, definition.medicationId == product?.id,
+      product == nil || product?.profileId == profileId, inventoryLotId == nil || product != nil,
+      plannedDose == nil || plannedDose?.medicationId == definition.medicationId
+    else { throw HRTError.invalidReference }
+    var row = self
+    row.medicationId = definition.medicationId
+    row.route = definition.route
+    row.eventType =
+      definition.route == .implant
+      ? .implantInserted : definition.route == .transdermalPatch ? .patchApplied : .administration
+    row.administration = definition.administration
+    row.dose = definition.quantity
+    row.doseUnit = definition.unit
+    row.isDoseUnknown = false
+    row.snapshot = nil
+    if let product {
+      try row.captureDose(product)
+    } else if let device = definition.device {
+      row.snapshot = try DoseSnapshot(
+        genericName: device.name, substanceCode: device.code,
+        patchReleaseMcgPerDay: definition.administration.patch?.releaseMcgPerDay, quantity: 1,
+        unit: definition.unit,
+        ingredients: [.make(device.name, device.code, device.loadedMassMg, .find(device.code))])
+    } else if let f = definition.formulation, let q = definition.quantity,
+      let unit = definition.unit
+    {
+      try row.captureDirectDose(f, quantity: q, unit: unit)
+    } else {
+      try row.captureDirectDose(definition.directIngredients)
+    }
+    self = row
   }
   public mutating func captureDirectDose(_ amounts: [IngredientAmount]) throws {
     try requireDirect()
@@ -132,7 +175,12 @@ extension MedicationLog {
   }
   public mutating func captureDose(_ product: Medication?) throws {
     guard let p = product else {
-      try requireDirect()
+      guard medicationId == nil, inventoryLotId == nil else { throw HRTError.invalidReference }
+      guard status == .completed, !removal else {
+        snapshot = nil
+        return
+      }
+      if eventType == .administration { try requireDirect() }
       guard let snapshot, snapshot.medicationId == nil, !isDoseUnknown else {
         throw HRTError.invalidDose
       }
@@ -151,8 +199,11 @@ extension MedicationLog {
       original = DoseSnapshot(product: p)
     }
     snapshot = try original.withDose(dose, unit: doseUnit)
-    if eventType == .patchApplied, patchReleaseMcgPerDay == nil {
-      patchReleaseMcgPerDay = snapshot?.patchReleaseMcgPerDay
+    if eventType == .patchApplied, administration.patch?.releaseMcgPerDay == nil,
+      let rate = snapshot?.patchReleaseMcgPerDay
+    {
+      administration.patch = .init(
+        releaseMcgPerDay: rate, plannedWearHours: administration.patch?.plannedWearHours)
     }
   }
 }

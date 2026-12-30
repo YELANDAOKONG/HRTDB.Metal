@@ -26,6 +26,7 @@ extension HormoneEstimator {
       profileId: preference.profileId, target: target, asOf: input.asOf,
       bodyWeightKg: input.bodyWeightKg, model: algorithm, calibration: calibration,
       labMarkerId: preference.markerId, parameterSetId: preference.parameterSetId)
+    request.weightHistory = input.weightHistory
     let unit = target == .estradiol ? "pg/mL" : target == .testosterone ? "ng/dL" : "ng/mL"
     for setting in preference.settings {
       switch setting.name {

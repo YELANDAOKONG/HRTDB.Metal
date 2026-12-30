@@ -114,6 +114,7 @@ extension DataSnapshot {
     try touch(&profiles, prior.profiles)
     try touch(&medications, prior.medications)
     try touch(&medicationLogs, prior.medicationLogs)
+    try touch(&medicationTemplates, prior.medicationTemplates)
     try touch(&medicationPlans, prior.medicationPlans)
     try touch(&inventoryLots, prior.inventoryLots)
     try touch(&labMarkers, prior.labMarkers)
@@ -144,7 +145,6 @@ extension DataSnapshot {
     for m in medications { try require((m.patchReleaseMcgPerDay ?? 1) > 0) }
     let logs = Dictionary(uniqueKeysWithValues: medicationLogs.map { ($0.id, $0) })
     for l in medicationLogs {
-      try l.validateForStorage()
       if let id = l.startEventId, let start = logs[id] {
         try require(l.date > start.date || (l.date == start.date && ordered(start.time, l.time)))
       }
@@ -175,7 +175,6 @@ extension DataSnapshot {
           && (m.fittedAt != nil) == (m.fitMethod?.trimmed.isEmpty == false))
       try distinct(m.parameters.map(\.name))
       try distinct(m.observations.map(\.labItemId))
-      for p in m.parameters { try require(!p.name.trimmed.isEmpty && !p.unit.trimmed.isEmpty) }
       for o in m.observations { try require(!o.unit.trimmed.isEmpty && o.collectedAt.ticks > 0) }
     }
     for j in journalRecords { try require((0...1).contains(j.moodScore ?? 0)) }
@@ -196,50 +195,6 @@ extension DataSnapshot {
             ? i.reportedValue?.trimmed.isEmpty == false
             : i.unit != nil || i.reportedUnit?.trimmed.isEmpty == false)
       }
-    }
-  }
-}
-
-extension MedicationLog {
-  fileprivate func validateForStorage() throws {
-    try require((scheduledDose == nil) == (scheduledDoseUnit == nil) && (scheduledDose ?? 1) > 0)
-    try require(planDoseId == nil || (scheduledAt != nil && scheduledDose != nil))
-    try require((status == .deferred) == (deferredUntil != nil))
-    if let scheduledAt, let deferredUntil { try require(deferredUntil > scheduledAt) }
-    if let patchReleaseMcgPerDay {
-      try require(eventType == .patchApplied && patchReleaseMcgPerDay > 0)
-    }
-    if let plannedWearHours { try require(eventType == .patchApplied && plannedWearHours > 0) }
-    if let gelAreaCm2 { try require(route == .transdermalGel && gelAreaCm2 > 0) }
-    if let gelWashAfterHours { try require(route == .transdermalGel && gelWashAfterHours >= 0) }
-    if let sublingualDurationMinutes {
-      try require(route == .sublingual && sublingualDurationMinutes > 0)
-    }
-    if status != .completed {
-      try require(
-        eventType == .administration && dose == nil && doseUnit == nil && !isDoseEstimated
-          && !isDoseUnknown && administrationSite == nil && gelAreaCm2 == nil
-          && gelWashAfterHours == nil && sublingualDurationMinutes == nil)
-      return
-    }
-    if isDoseUnknown {
-      try require(
-        eventType == .administration && !isDoseEstimated && dose == nil && doseUnit == nil)
-    }
-    switch eventType {
-    case .administration:
-      try require(
-        route != .implant && route != .transdermalPatch && doseUnit != .implant
-          && doseUnit != .patch)
-      try require(
-        isDoseUnknown || (medicationId == nil && dose == nil && doseUnit == nil)
-          || ((dose ?? 0) > 0 && doseUnit != nil))
-    case .patchApplied: try require(route == .transdermalPatch && dose == 1 && doseUnit == .patch)
-    case .implantInserted: try require(route == .implant && dose == 1 && doseUnit == .implant)
-    case .patchRemoved, .implantRemoved:
-      try require(
-        route == (eventType == .patchRemoved ? .transdermalPatch : .implant) && dose == nil
-          && doseUnit == nil && !isDoseEstimated)
     }
   }
 }

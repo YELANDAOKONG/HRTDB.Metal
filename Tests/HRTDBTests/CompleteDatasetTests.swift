@@ -14,11 +14,30 @@ func completeDataset() throws -> DataSnapshot {
   var plan = MedicationPlan(profileId: profile, name: "Test schedule", startsOn: day)
   plan.doses = [
     PlanDose(
-      planId: plan.id, medicationId: med, route: .oral, quantity: 1, unit: .tablet, utcTime: clock,
+      planId: plan.id, dose: .init(medicationId: med, quantity: 1, unit: .tablet, route: .oral),
+      utcTime: clock,
       weekdays: [.thursday])
   ]
   data.medicationPlans = [plan]
   try data.medicationLogs[0].linkSchedule(#require(plan.occurrences(on: day).first))
+  data.medicationTemplates = [
+    .init(
+      profileId: profile, name: "Test gel",
+      dose: .init(
+        directIngredients: [.init(name: "Estradiol", code: "E2", massMg: 1)],
+        route: .transdermalGel,
+        administration: .init(
+          site: .init(region: try BodyRegion("example.site"), side: .left),
+          gel: .init(areaCm2: 100, washAfterHours: 2, coApplied: .sunscreen))))
+  ]
+  var fixed = data.medicationTemplates[0].makePlanDose(planId: plan.id)
+  fixed.recurrence = .fixedInterval
+  fixed.anchorAt = instant
+  fixed.interval = try TimeSpan("3.12:00:00")
+  data.medicationPlans[0].doses.append(fixed)
+  data.medicationLogs[0].estimationInputs = [
+    .init(algorithmId: "External", name: "Scale", value: 1)
+  ]
   let lot = InventoryLot(
     profileId: profile, medicationId: med, unit: .tablet,
     entries: [.init(action: .receipt, quantity: 14), .init(action: .use, quantity: 2)])
@@ -32,6 +51,11 @@ func completeDataset() throws -> DataSnapshot {
     reportId: report.id, markerId: marker.id, value: 37, unit: .pgPerMl, reportedValue: "37",
     reportedUnit: "pg/mL", calibrationReview: .reviewed, reviewedAt: instant)
   report.items = [result]
+  report.sourceKind = .documentExtraction
+  report.sourceText = "Report"
+  report.location = "Example"
+  report.assayMethod = "Example method"
+  report.items[0].sourceLine = "37 pg/mL"
   data.labReports = [report]
   data.bodyMeasurementRecords = [
     .init(
@@ -59,7 +83,14 @@ func completeDataset() throws -> DataSnapshot {
     profileId: profile, targetId: "Estradiol", algorithmId: "DualDepot", parameterSetId: "HRTDB",
     modelName: "Test", modelVersion: "1",
     markerId: marker.id, fitMethod: "Test", fittedAt: instant)
-  model.parameters = [.init(modelId: model.id, name: "a", value: 1, unit: "1")]
+  model.parameters = [.init(modelId: model.id, name: "a", unit: "1", values: [.init(value: 1)])]
+  model.parameters.append(
+    .init(
+      modelId: model.id, name: "State", shape: .matrix, rows: 2, columns: 2,
+      values: [
+        .init(value: 1, at: instant), .init(column: 1, value: 0, at: instant),
+        .init(row: 1, value: 0, at: instant), .init(row: 1, column: 1, value: 1, at: instant),
+      ]))
   model.observations = [
     .init(
       modelId: model.id, labItemId: result.id, collectedAt: instant, observed: 37, predicted: 36,
@@ -238,4 +269,49 @@ func residualRoundTrip(_ format: DataFormat) throws {
       s.labReports[0].items[0].archivedAt = .now
     }
   }
+}
+
+@Test(arguments: [true, false])
+func directDeviceHistory(_ patch: Bool) async throws {
+  let db = try HrtDbContext(inMemory: .encrypted(.init(size: .bits256)))
+  let profile = Profile()
+  let day = try LocalDate("2026-01-01")
+  let route: RouteOfAdministration = patch ? .transdermalPatch : .implant
+  try await db.transaction { data in
+    data.profiles = [profile]
+    var start = MedicationLog(profileId: profile.id, date: day, route: route)
+    try start.recordAdministration(
+      .init(
+        device: .init(name: "Estradiol", code: "E2"), quantity: 1, unit: patch ? .patch : .implant,
+        route: route, administration: patch ? .init(patch: .init(releaseMcgPerDay: 50)) : .init()))
+    let end = MedicationLog(
+      profileId: profile.id, date: day, eventType: patch ? .patchRemoved : .implantRemoved,
+      startEventId: start.id, route: route)
+    data.medicationLogs = [start, end]
+  }
+  let data = try await db.read().snapshot
+  let matches = data.medicationLogs(profileId: profile.id, containing: "e2")
+  #expect(matches.count == 1)
+  #expect(matches.first?.snapshot?.ingredients.first?.compoundMassMg == nil)
+  #expect(data.medicationLogs(profileId: UUID(), containing: "E2").isEmpty)
+  #expect(try HrtDbData.decode(HrtDbData.export(data)) == data)
+  await #expect(throws: HRTError.invalidReference) {
+    try await db.transaction { data in
+      var duplicate = data.medicationLogs[1]
+      duplicate.id = UUID()
+      data.medicationLogs.append(duplicate)
+    }
+  }
+}
+
+@Test func ingredientQueriesUseCapturedHistory() throws {
+  var s = try sample()
+  let id = s.profiles[0].id
+  #expect(s.medications(profileId: id, containing: "ev").count == 1)
+  s.medications[0].substanceCode = nil
+  #expect(s.medications(profileId: id, containing: "EV").count == 1)
+  s.medications[0].compoundInfo = nil
+  #expect(s.medications(profileId: id, containing: "EV").isEmpty)
+  #expect(s.medicationLogs(profileId: id, containing: "EV").count == 1)
+  #expect(s.medicationLogs(profileId: id, containing: "E2").isEmpty)
 }

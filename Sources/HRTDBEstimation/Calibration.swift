@@ -164,7 +164,7 @@ private struct CalibrationSolver {
       samples.contains(where: { s in
         curve.appliedParameters.contains {
           $0.parameters.route.depot
-            && $0.concentration(s.collectedAt!, 1, curve.request.bodyWeightKg) > 0
+            && $0.concentration(s.collectedAt!, 1, curve.weights.at(s.collectedAt!)) > 0
         }
       })
     else { return (base, 0, .noDepotContribution) }

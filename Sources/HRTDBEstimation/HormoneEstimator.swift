@@ -33,9 +33,11 @@ public struct EstimationResult: Sendable {
     amplitudeAtBound = false
   public internal(set) var doseDiagnostics = [DoseDiagnostic](), labDiagnostics = [LabDiagnostic](),
     appliedParameters = [AppliedDoseParameters]()
+  let weights: WeightHistory
   var firstGap = Int64.max, plannedWear = Int64.max
   func sum(_ time: Instant, _ rate: Double) -> Double {
-    appliedParameters.reduce(0) { $0 + $1.concentration(time, rate, request.bodyWeightKg) }
+    let weight = weights.at(time)
+    return appliedParameters.reduce(0) { $0 + $1.concentration(time, rate, weight) }
   }
   public func at(_ time: Instant) -> ConcentrationEstimate {
     let partial = time.ticks >= firstGap
@@ -60,16 +62,6 @@ extension DoseSnapshot {
     }
     return (i.substanceCode ?? substanceCode)?.normalized == code && i.perUnit == unit
       && i.milligramsPerUnit == mg
-  }
-  fileprivate var oil: Bool {
-    if dosageForm?.normalized.contains("SUSPENSION") == true { return false }
-    guard let vehicle = formulation?.vehicleOrBase?.normalized else {
-      return matches("Depo-Estradiol") && strength("EC", .ml, 5)
-    }
-    return [
-      "OIL", "ARACHIS OIL", "PEANUT OIL", "COTTONSEED OIL", "SESAME OIL", "CASTOR OIL",
-      "GRAPESEED OIL", "MEDIUM CHAIN TRIGLYCERIDES", "MCT OIL",
-    ].contains(vehicle)
   }
 }
 extension EstimationTarget {
@@ -134,7 +126,8 @@ public enum HormoneEstimator {
       case .cyproteroneAcetate: "CPA"
       case .bicalutamide: "BICA"
       }
-    var result = EstimationResult(request: r, parameterSet: set.info)
+    var result = EstimationResult(
+      request: r, parameterSet: set.info, weights: try WeightHistory(r, logs: logs))
     for row in logs {
       var code: String?
       func warn(_ issue: DoseIssue) {
@@ -218,8 +211,16 @@ public enum HormoneEstimator {
         var mass = amount?.scalar ?? 0
         var wear: Double?
         var gel: AppliedGelParameters?
+        var topicalExposure = 1.0
+        let vehicle = s.formulation?.vehicle
+        let form = s.formulation?.form
+        let knownVehicle = vehicle.map(VehicleType.builtIns.contains)
+        let knownForm = form.map(PreparationForm.builtIns.contains)
+        if knownVehicle == false { warn(.unrecognizedVehicle) }
+        if knownForm == false { warn(.unrecognizedPreparationForm) }
         if row.eventType == .patchApplied {
-          guard let release = row.patchReleaseMcgPerDay ?? s.patchReleaseMcgPerDay, release > 0
+          guard let release = row.administration.patch?.releaseMcgPerDay ?? s.patchReleaseMcgPerDay,
+            release > 0
           else {
             gap(.missingReleaseRate)
             continue
@@ -240,7 +241,9 @@ public enum HormoneEstimator {
             let t = end.instant, t > at
           {
             wear = t.hours(since: at)
-          } else if ends.isEmpty, let planned = row.plannedWearHours, planned > 0 {
+          } else if ends.isEmpty, let planned = row.administration.patch?.plannedWearHours,
+            planned > 0
+          {
             wear = planned.scalar
             warn(.plannedWearUsed)
             result.plannedWear = min(result.plannedWear, at.ticks)
@@ -254,20 +257,33 @@ public enum HormoneEstimator {
             gap(.unknownOrEstimatedMass)
             continue
           }
-          if p.requiresOilVehicle && !s.oil {
-            guard s.medicationId == nil, s.formulation?.vehicleOrBase == nil else {
+          if p.requiresOilVehicle {
+            if (knownVehicle == true && vehicle != .oil) || (knownForm == true && form != .solution)
+              || (vehicle == nil && (s.medicationId != nil || s.formulation?.vehicleOrBase != nil))
+            {
               gap(.unsupportedPreparationOrRoute)
               continue
             }
-            warn(.assumedOilVehicle)
+            if vehicle != .oil { warn(.assumedOilVehicle) }
           }
           if row.route == .transdermalGel {
-            let site = row.administrationSite?.normalized ?? ""
-            let allowed =
-              ["ARM", "UPPER ARM"]
-              + (r.target == .estradiol ? ["THIGH", "ABDOMEN"] : ["SHOULDER", "SHOULDERS"])
-            guard allowed.contains(site), (row.gelAreaCm2 ?? 1) > 0,
-              (row.gelWashAfterHours ?? 0) >= 0
+            if let topical = row.administration.gel?.coApplied, topical != .none {
+              if ["Transmtf", "Kira"].contains(set.info.id),
+                topical == .sunscreen || topical == .moisturizer
+              {
+                topicalExposure = topical == .sunscreen ? 0.84 : 1.38
+              } else {
+                warn(.unmodeledTopicalProduct)
+              }
+            }
+            let allowed: [BodyRegion] =
+              [.arm, .upperArm] + (r.target == .estradiol ? [.thigh, .abdomen] : [.shoulder])
+            if let site = row.administration.site?.region, !allowed.contains(site) {
+              warn(.unrecognizedApplicationSite)
+            }
+            guard let site = row.administration.site?.region,
+              (row.administration.gel?.areaCm2 ?? 1) > 0,
+              (row.administration.gel?.washAfterHours ?? 0) >= 0
             else {
               gap(.unsupportedGelApplication)
               continue
@@ -281,7 +297,7 @@ public enum HormoneEstimator {
                 gap(.unsupportedPreparationOrRoute)
                 continue
               }
-              let area = row.gelAreaCm2?.scalar ?? g.referenceAreaCm2
+              let area = row.administration.gel?.areaCm2?.scalar ?? g.referenceAreaCm2
               let half = 0.008 * g.strengthMgPerGram.scalar
               let density = min(
                 2,
@@ -290,31 +306,41 @@ public enum HormoneEstimator {
                   (1 + g.referenceDoseMg / g.referenceAreaCm2 / half) / (1 + mass / area / half)))
               gel = .init(
                 product: g, area: area,
-                penetration: g.penetrationRate * (site == "ABDOMEN" ? 1.1 : 1) * density
+                penetration: g.penetrationRate * (site == .abdomen ? 1.1 : 1) * density
                   * (adj?.gelPenetrationMultiplier ?? 1),
                 loss: g.surfaceLossRate * (adj?.gelSurfaceLossMultiplier ?? 1),
                 release: g.reservoirReleaseRate * (adj?.absorptionRateMultiplier ?? 1),
-                wash: row.gelWashAfterHours?.scalar)
-              if row.gelAreaCm2 == nil { warn(.defaultGelAreaUsed) }
+                wash: row.administration.gel?.washAfterHours?.scalar)
+              if row.administration.gel?.areaCm2 == nil { warn(.defaultGelAreaUsed) }
               warn(.uncertainLayeredGelExposure)
-            } else if row.gelWashAfterHours != nil {
+            } else if row.administration.gel?.washAfterHours != nil {
               gap(.unsupportedGelApplication)
               continue
             }
           }
           if row.route == .sublingual {
-            guard let minutes = row.sublingualDurationMinutes, minutes > 0 else {
-              gap(.missingSublingualDuration)
-              continue
+            let inputs = row.estimationInputs.filter {
+              $0.algorithmId == r.model.rawValue && $0.name == "FastFraction"
             }
-            let tiers =
-              set.info.id == "HRTDB" && key == "E2"
-              ? ParameterCatalog.availableSets.first { $0.info.id == "Kira" }?.sublingual
-              : set.sublingual
-            if adj?.fastFraction == nil, let t = tiers {
-              p.fastFraction =
-                minutes >= 15
-                ? t.strict : minutes >= 10 ? t.standard : minutes >= 5 ? t.casual : t.quick
+            if let input = inputs.first {
+              guard inputs.count == 1, input.unit == nil || input.unit == "1",
+                (0...1).contains(input.value), p.slowRate > 0
+              else { throw HRTError.invalidRequest }
+              p.fastFraction = input.value.scalar
+            } else if adj?.fastFraction == nil {
+              guard let minutes = row.administration.sublingual?.durationMinutes, minutes > 0 else {
+                gap(.missingSublingualDuration)
+                continue
+              }
+              let tiers =
+                set.info.id == "HRTDB" && key == "E2"
+                ? ParameterCatalog.availableSets.first { $0.info.id == "Kira" }?.sublingual
+                : set.sublingual
+              if let t = tiers {
+                p.fastFraction =
+                  minutes >= 15
+                  ? t.strict : minutes >= 10 ? t.standard : minutes >= 5 ? t.casual : t.quick
+              }
             }
             warn(.uncertainSublingualExposure)
           } else if r.model == .singleDepot, p.route.depot, p.fastFraction < 1 {
@@ -329,7 +355,7 @@ public enum HormoneEstimator {
         result.appliedParameters.append(
           .init(
             logId: row.id, at: at, parameters: p, amount: mass, wearHours: wear, gel: gel,
-            adjustment: adj))
+            adjustment: adj, topicalExposure: gel == nil ? 1 : topicalExposure))
       }
     }
     try result.calibrate(labReports)

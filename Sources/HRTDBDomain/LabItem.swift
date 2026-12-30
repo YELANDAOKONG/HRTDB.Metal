@@ -9,6 +9,7 @@ public struct LabItem: TrackedRecord {
   public var markerId: UUID
   public var value: Decimal?
   public var unit: LabUnit?
+  public var sourceLine: String?
   public var reportedValue: String?
   public var reportedUnit: String?
   public var referenceRangeText: String?
@@ -32,6 +33,7 @@ public struct LabItem: TrackedRecord {
     markerId: UUID,
     value: Decimal? = nil,
     unit: LabUnit? = nil,
+    sourceLine: String? = nil,
     reportedValue: String? = nil,
     reportedUnit: String? = nil,
     referenceRangeText: String? = nil,
@@ -54,6 +56,7 @@ public struct LabItem: TrackedRecord {
     self.markerId = markerId
     self.value = value
     self.unit = unit
+    self.sourceLine = sourceLine
     self.reportedValue = reportedValue
     self.reportedUnit = reportedUnit
     self.referenceRangeText = referenceRangeText
@@ -78,6 +81,7 @@ public struct LabItem: TrackedRecord {
     case markerId = "MarkerId"
     case value = "Value"
     case unit = "Unit"
+    case sourceLine = "SourceLine"
     case reportedValue = "ReportedValue"
     case reportedUnit = "ReportedUnit"
     case referenceRangeText = "ReferenceRangeText"

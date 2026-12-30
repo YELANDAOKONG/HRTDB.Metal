@@ -11,6 +11,11 @@ public struct LabReport: TrackedRecord {
   public var reportDate: LocalDate?
   public var reportTime: LocalTime?
   public var specimen: String?
+  public var sourceKind: RecordSourceKind?
+  public var otherSource: String?
+  public var location: String?
+  public var assayMethod: String?
+  public var sourceText: String?
   public var sourceApp: String?
   public var externalId: String?
   public var laboratory: String?
@@ -28,6 +33,11 @@ public struct LabReport: TrackedRecord {
     reportDate: LocalDate? = nil,
     reportTime: LocalTime? = nil,
     specimen: String? = nil,
+    sourceKind: RecordSourceKind? = nil,
+    otherSource: String? = nil,
+    location: String? = nil,
+    assayMethod: String? = nil,
+    sourceText: String? = nil,
     sourceApp: String? = nil,
     externalId: String? = nil,
     laboratory: String? = nil,
@@ -44,6 +54,11 @@ public struct LabReport: TrackedRecord {
     self.reportDate = reportDate
     self.reportTime = reportTime
     self.specimen = specimen
+    self.sourceKind = sourceKind
+    self.otherSource = otherSource
+    self.location = location
+    self.assayMethod = assayMethod
+    self.sourceText = sourceText
     self.sourceApp = sourceApp
     self.externalId = externalId
     self.laboratory = laboratory
@@ -62,6 +77,11 @@ public struct LabReport: TrackedRecord {
     case reportDate = "ReportDate"
     case reportTime = "ReportTime"
     case specimen = "Specimen"
+    case sourceKind = "SourceKind"
+    case otherSource = "OtherSource"
+    case location = "Location"
+    case assayMethod = "AssayMethod"
+    case sourceText = "SourceText"
     case sourceApp = "SourceApp"
     case externalId = "ExternalId"
     case laboratory = "Laboratory"

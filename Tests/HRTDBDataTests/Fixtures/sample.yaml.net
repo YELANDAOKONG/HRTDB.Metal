@@ -44,6 +44,8 @@ MedicationLogs:
     Time: "12:34:56.0000001"
     IsTimestampEstimated: false
     EventType: "Administration"
+    Administration: {}
+    EstimationInputs: []
     Status: "Completed"
     Snapshot:
       MedicationId: "9fbd7e1a-9509-4a0a-9780-d4c84c816c90"
@@ -80,6 +82,7 @@ MedicationLogs:
     Id: "c01be606-a231-449c-9c6e-bec1f5757b86"
     CreatedAt: "2026-12-28T11:44:38.6848970Z"
     UpdatedAt: "2026-12-28T11:44:38.6848970Z"
+MedicationTemplates: []
 MedicationPlans: []
 InventoryLots: []
 LabMarkers:

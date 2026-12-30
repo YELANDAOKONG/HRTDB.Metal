@@ -12,7 +12,7 @@ For the full library, link `HRTDB` and use `import HRTDB`. You can also link ind
 
 | Product | Features | Direct dependencies |
 | --- | --- | --- |
-| HRTDBDomain | 19 record types with change tracking, UTC timestamps, ingredients, unit conversions, medication schedules, and inventory | Foundation |
+| HRTDBDomain | 22 record types with change tracking, UTC timestamps, ingredients, unit conversions, medication schedules, and inventory | Foundation |
 | HRTDBCatalog | 117 medication presets, aliases, product label markets, and sources | HRTDBDomain |
 | HRTDBCryptography | Key derivation, encryption, hybrid key exchange, and signatures | CryptoKit, internal CHRTCrypto target |
 | HRTDBData | Snapshot validation, JSON, YAML, BSON, and encrypted files | HRTDBDomain, HRTDBCryptography |
@@ -55,7 +55,17 @@ func createExample() async throws -> DataSnapshot {
 - SwiftData stores each root record as a payload that includes its children. Reads and writes load the full dataset and validate relationships, which suits personal databases. Revision checks cover callers sharing the same actor. Apps with multiple writer processes must coordinate writes themselves. Encryption protects record payloads and the manifest. Record types, UUIDs, counts, and payload lengths remain visible in the database.
 - `LocalDate` stores a calendar date. `LocalTime` stores a UTC time of day with seven fractional digits. `Instant` preserves 100 ns precision. Pass `nil` for an unknown time. Converting to a Foundation `Date` via `Instant.date` may lose precision in the last digit.
 - `MedicationCatalog` defines 44 ingredients. `BuiltInLabMarkers.entries` contains 29 lab markers. Each medication preset creates a new record. Product codes, inventory lot numbers, and record IDs are independent. Corrections to historical doses preserve the original formulation and conversion factors. Creating a lot leaves the stock level intact. Use `InventoryLot.record` to record inventory transactions.
-- Use `MedicationLog.captureDirectDose` for a standalone dose. For scheduled doses, call `MedicationPlan.occurrences(on:)` to list occurrences for a UTC day, then use `linkSchedule` to associate a log with an occurrence. The log stores planned and actual amounts separately.
+- Call `snapshot.medications(profileId: id, containing: "EV")` for current products or `snapshot.medicationLogs(profileId: id, containing: "EV")` for captured doses. Both searches include archived records and run on the decrypted snapshot. Later product edits leave historical ingredient matches intact.
+
+## Schedule and record doses
+
+A `DoseDefinition` describes one source. Choose a medication ID, ingredient amounts, a formulation with a quantity and unit, or one patch or implant with named contents. A device can have an unknown loaded mass. Link its removal to the application or insertion using `startEventId`.
+
+Copy a template with `template.makePlanDose(planId:)`. Calendar doses use UTC time, a day interval and optional weekdays. For a fixed interval, set `recurrence = .fixedInterval`, an `anchorAt` instant and an interval of at least one minute. For example, `try TimeSpan("3.12:00:00")` represents 84 hours. Leave calendar fields at their defaults.
+
+Use `plan.occurrences(on:)` to list a UTC day's scheduled doses. Calling `log.linkSchedule(occurrence)` preserves the original definition even for skipped or deferred doses. Once administration is confirmed, call `log.recordAdministration(actualDose, product: product)` to capture the actual dose. Omit the product for direct entries. You can also use `captureDirectDose` for standalone ingredients or formulations.
+
+The three injection routes share `RouteCategory.injection`. Use `isSpecifiedInjection` to distinguish known intramuscular and subcutaneous routes from an unspecified injection. Preserve missing administration details as `nil`. Custom body regions, preparation forms, vehicles and topical products use distinct string ID types.
 
 ## Exchange data with .NET
 
@@ -88,6 +98,10 @@ Model 1.3.0 supports oral cyproterone acetate (CPA) and bicalutamide (BICA) in `
 
 For total testosterone results, `try result.freeTestosterone(at: instant)` returns calculated free testosterone in ng/dL. An absent baseline or incomplete history yields `nil`. Use `try EstimationResult.freeTestosterone(totalNgPerDl:shbgNmolPerL:albuminGPerDl:)` for a measured total. Both methods default to SHBG of 30 nmol/L and albumin of 4.3 g/dL. Supply measured values to override these assumptions.
 
+Pass timed measurements through `weightHistory` on the request or `ConcentrationInput`. Each evaluation uses the latest eligible weight, with measurements taking priority over a log at the same instant. The request weight applies before the first observation. Date-only measurements and estimated administration times are excluded.
+
+For sublingual doses, a matching `DoseEstimationInput` named `FastFraction` takes priority over a route adjustment and the recorded duration. Supply a fraction from zero to one with no unit or unit `"1"`. Check dose diagnostics for missing details and unrecognized modifiers.
+
 Historical replay depends on the record versions available at the cutoff. The database cannot automatically reconstruct overwritten versions. Do not use this model to determine medication doses. See [REFERENCES.md](REFERENCES.md) for parameter and labeling sources.
 
 ### Saved preferences and custom estimators
@@ -111,7 +125,7 @@ The built-in engine uses the names of `EstimationTarget`, `EstimationModel` and 
 | Preference | `MaximumAmplitudeFold`, `MaximumAbsorptionFold`, `LogResidualScale`, `MinimumAbsorptionClusters` (integer) | 1 |
 | Route adjustment | `AbsorptionRateMultiplier`, `HydrolysisRateMultiplier`, `EliminationRateMultiplier`, `ExposureMultiplier`, `GelPenetrationMultiplier`, `GelSurfaceLossMultiplier`, `FastFraction` | 1 |
 
-A product-specific adjustment replaces the general adjustment for its compound and route. Direct logs use the general adjustment. Stored fit parameters and observations are historical evidence. Only explicit adjustments affect a run before calibration. To change a fitted revision, create another revision in the same series and update the preference.
+A product-specific adjustment replaces the general adjustment for its compound and route. Direct logs use the general adjustment. Stored fit parameters and observations are historical evidence. A parameter contains a scalar, vector or matrix, optionally repeated at distinct instants. Each frame must contain every zero-based row and column exactly once. Only explicit adjustments affect a run before calibration. To change a fitted revision, create another revision in the same series and update the preference.
 
 ## Cryptography
 

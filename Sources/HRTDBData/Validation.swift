@@ -60,11 +60,23 @@ extension DataSnapshot {
     _ = try index(personalPkModels.flatMap(\.observations))
     _ = try index(attachments)
     for medication in medications { try medication.compoundInfo?.validate() }
+    _ = try owned(medicationTemplates, \.profileId)
+    func validateDefinition(_ dose: DoseDefinition, _ profile: UUID) throws {
+      try dose.validate()
+      if let id = dose.medicationId, meds[id]?.profileId != profile {
+        throw HRTError.invalidReference
+      }
+    }
+    for t in medicationTemplates {
+      guard !t.name.trimmed.isEmpty else { throw HRTError.invalidDocument }
+      try validateDefinition(t.dose, t.profileId)
+    }
     for p in medicationPlans {
+      guard !p.name.trimmed.isEmpty, p.startsOn.dayNumber > 0, p.startsOn <= p.endsOn ?? p.startsOn
+      else { throw HRTError.invalidDocument }
       for d in p.doses {
-        guard d.planId == p.id, meds[d.medicationId]?.profileId == p.profileId, d.quantity > 0,
-          d.intervalDays >= 1
-        else { throw HRTError.invalidReference }
+        guard d.planId == p.id, d.hasValidRecurrence else { throw HRTError.invalidReference }
+        try validateDefinition(d.dose, p.profileId)
       }
     }
     for lot in inventoryLots {
@@ -81,6 +93,8 @@ extension DataSnapshot {
       markers[id].map { $0.isBuiltIn || $0.profileId == profile } ?? false
     }
     for r in labReports {
+      guard r.sourceKind == .other ? r.otherSource?.trimmed.isEmpty == false : r.otherSource == nil
+      else { throw HRTError.invalidDocument }
       guard r.items.allSatisfy({ $0.reportId == r.id && validMarker($0.markerId, r.profileId) })
       else { throw HRTError.invalidReference }
     }
@@ -108,7 +122,7 @@ extension DataSnapshot {
       else { throw HRTError.invalidDocument }
       series[model.seriesId] = model
       guard model.markerId.map({ validMarker($0, model.profileId) }) ?? true,
-        model.parameters.allSatisfy({ $0.modelId == model.id })
+        model.parameters.allSatisfy({ $0.modelId == model.id && $0.isValid })
       else { throw HRTError.invalidReference }
       var scopes = Set<[String]>()
       for a in model.routeAdjustments {
@@ -142,28 +156,30 @@ extension DataSnapshot {
           || a.medicalEventId.flatMap({ events[$0] }) != nil
       else { throw HRTError.invalidReference }
     }
+    var scheduled: [UUID: Set<Instant>] = [:]
     var removed = Set<UUID>()
     for l in medicationLogs {
       let active = l.status == .completed && !l.removal
       guard (l.snapshot != nil) == active,
         l.snapshot.map({ $0.medicationId == l.medicationId }) ?? true
       else { throw HRTError.invalidDose }
-      try l.snapshot?.formulation?.validate()
-      if active, l.route == .sublingual, (l.sublingualDurationMinutes ?? 0) <= 0 {
-        throw HRTError.invalidDose
-      }
-      if active, l.route == .transdermalGel, (l.administrationSite?.trimmed ?? "").isEmpty {
-        throw HRTError.invalidDose
-      }
-      if let id = l.medicationId {
-        guard meds[id]?.profileId == l.profileId else { throw HRTError.invalidReference }
-      } else {
-        try l.requireDirect()
-        guard !l.isDoseUnknown, let snapshot = l.snapshot, snapshot.quantity == l.dose,
-          snapshot.unit == l.doseUnit, !snapshot.ingredients.isEmpty,
-          snapshot.ingredients.allSatisfy({ ($0.compoundMassMg ?? 0) > 0 })
+      try l.validateDetails()
+      if let snapshot = l.snapshot {
+        guard snapshot.quantity == l.dose, snapshot.unit == l.doseUnit,
+          !snapshot.ingredients.isEmpty,
+          (snapshot.patchReleaseMcgPerDay ?? 1) > 0,
+          try snapshot.withDose(l.dose, unit: l.doseUnit).ingredients == snapshot.ingredients
         else { throw HRTError.invalidDose }
-        _ = try snapshot.withDose(l.dose, unit: l.doseUnit)
+        for item in snapshot.ingredients {
+          guard (item.conversion?.molecularWeight ?? 1) > 0,
+            (item.conversion?.parentMolecularWeight ?? 1) > 0
+          else { throw HRTError.invalidDose }
+          let expected = try item.compoundMassMg.flatMap { try item.conversion?.parentMassMg($0) }
+          guard expected == item.activeEquivalentMg else { throw HRTError.invalidDose }
+        }
+      }
+      if let id = l.medicationId, meds[id]?.profileId != l.profileId {
+        throw HRTError.invalidReference
       }
       if let id = l.inventoryLotId {
         guard active, let lot = lots[id], lot.profileId == l.profileId,
@@ -172,16 +188,21 @@ extension DataSnapshot {
       }
       if let id = l.planDoseId {
         guard let d = doses[id], plans[d.planId]?.profileId == l.profileId,
-          d.medicationId == l.medicationId
+          d.dose.medicationId == l.medicationId, let at = l.scheduledAt,
+          scheduled[id, default: []].insert(at).inserted
         else { throw HRTError.invalidReference }
       }
       guard l.removal == (l.startEventId != nil) else { throw HRTError.invalidReference }
       if let id = l.startEventId {
         guard let start = logs[id], start.profileId == l.profileId,
-          start.medicationId == l.medicationId,
+          start.medicationId == l.medicationId, start.route == l.route,
           start.eventType == (l.eventType == .patchRemoved ? .patchApplied : .implantInserted),
           removed.insert(id).inserted
         else { throw HRTError.invalidReference }
+        guard start.date <= l.date else { throw HRTError.invalidDocument }
+        if start.date == l.date, let from = start.time, let until = l.time, from > until {
+          throw HRTError.invalidDocument
+        }
       }
     }
   }

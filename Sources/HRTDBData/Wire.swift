@@ -73,6 +73,7 @@ enum Wire {
         throw HRTError.invalidDocument
       }
       return .bytes(bytes)
+    case "TimeSpan": return .string(try TimeSpan(s).description)
     case "DateTimeOffset":
       let t = try Instant(s)
       guard !bson || t.description == s else { throw HRTError.invalidTime }

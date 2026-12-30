@@ -36,6 +36,11 @@ public struct LocalDate: CalendarValue {
   public var weekday: DayOfWeek { DayOfWeek.allCases[(dayNumber + 1) % 7] }
 }
 public struct LocalTime: CalendarValue {
+  public static let midnight = LocalTime()
+  private init() {
+    description = "00:00:00.0000000"
+    ticks = 0
+  }
   public let description: String
   let ticks: Int64
   public init(_ text: String) throws {
@@ -54,7 +59,7 @@ public struct Instant: CalendarValue {
   public static var now: Self {
     Self(ticks: Int64((Date.now.timeIntervalSince1970 * 1e7).rounded()) + 621_355_968_000_000_000)
   }
-  private init(ticks: Int64) { self.ticks = ticks }
+  init(ticks: Int64) { self.ticks = ticks }
   public init(date: LocalDate, time: LocalTime) {
     ticks = Int64(date.dayNumber) * Self.day + time.ticks
   }

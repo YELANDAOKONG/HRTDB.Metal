@@ -6,10 +6,10 @@ public struct PlanDose: TrackedRecord {
   public var updatedAt: Instant
   public var archivedAt: Instant?
   public var planId: UUID
-  public var medicationId: UUID
-  public var route: RouteOfAdministration
-  public var quantity: Decimal
-  public var unit: MedicationDoseUnit
+  public var dose: DoseDefinition
+  public var recurrence: RecurrenceKind
+  public var anchorAt: Instant?
+  public var interval: TimeSpan?
   public var utcTime: LocalTime
   public var intervalDays: Int32
   public var weekdays: [DayOfWeek]
@@ -22,11 +22,11 @@ public struct PlanDose: TrackedRecord {
     updatedAt: Instant = .now,
     archivedAt: Instant? = nil,
     planId: UUID,
-    medicationId: UUID,
-    route: RouteOfAdministration,
-    quantity: Decimal,
-    unit: MedicationDoseUnit,
-    utcTime: LocalTime,
+    dose: DoseDefinition,
+    recurrence: RecurrenceKind = .calendar,
+    anchorAt: Instant? = nil,
+    interval: TimeSpan? = nil,
+    utcTime: LocalTime = .midnight,
     intervalDays: Int32 = 1,
     weekdays: [DayOfWeek] = [],
     effectiveFrom: LocalDate? = nil,
@@ -37,10 +37,10 @@ public struct PlanDose: TrackedRecord {
     self.updatedAt = updatedAt
     self.archivedAt = archivedAt
     self.planId = planId
-    self.medicationId = medicationId
-    self.route = route
-    self.quantity = quantity
-    self.unit = unit
+    self.dose = dose
+    self.recurrence = recurrence
+    self.anchorAt = anchorAt
+    self.interval = interval
     self.utcTime = utcTime
     self.intervalDays = intervalDays
     self.weekdays = weekdays
@@ -54,10 +54,10 @@ public struct PlanDose: TrackedRecord {
     case updatedAt = "UpdatedAt"
     case archivedAt = "ArchivedAt"
     case planId = "PlanId"
-    case medicationId = "MedicationId"
-    case route = "Route"
-    case quantity = "Quantity"
-    case unit = "Unit"
+    case dose = "Dose"
+    case recurrence = "Recurrence"
+    case anchorAt = "AnchorAt"
+    case interval = "Interval"
     case utcTime = "UtcTime"
     case intervalDays = "IntervalDays"
     case weekdays = "Weekdays"

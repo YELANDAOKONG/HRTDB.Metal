@@ -109,17 +109,17 @@ struct MedicationEntryTests {
     _ route: RouteOfAdministration
   ) async throws {
     let db = try HrtDbContext()
-    await #expect(throws: HRTError.invalidDose) {
-      try await db.transaction { s in
-        s = database()
-        let m = s.medications[0]
-        s.medicationLogs = [
-          .init(
-            profileId: m.profileId, medicationId: m.id, date: try LocalDate("2026-04-01"), dose: 1,
-            doseUnit: .mg, route: route)
-        ]
-      }
+    let saved = try await db.transaction { s in
+      s = database()
+      let m = s.medications[0]
+      s.medicationLogs = [
+        .init(
+          profileId: m.profileId, medicationId: m.id, date: try LocalDate("2026-04-01"), dose: 1,
+          doseUnit: .mg, route: route)
+      ]
     }
+    #expect(saved.snapshot.medicationLogs[0].administration == AdministrationDetails())
+    #expect(try await db.read().snapshot == saved.snapshot)
   }
 }
 struct ProfileOwnershipTests {

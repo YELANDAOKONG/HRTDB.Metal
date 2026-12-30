@@ -46,18 +46,14 @@
     "IsTimestampEstimated": "Boolean",
     "EventType": "MedicationEventType",
     "StartEventId": "Uuid?",
-    "AdministrationSite": "String?",
-    "GelAreaCm2": "Decimal?",
-    "GelWashAfterHours": "Decimal?",
-    "SublingualDurationMinutes": "Decimal?",
-    "PatchReleaseMcgPerDay": "Decimal?",
-    "PlannedWearHours": "Decimal?",
+    "Administration": "AdministrationDetails",
+    "BodyWeightKg": "Decimal?",
+    "EstimationInputs": "DoseEstimationInput[]",
     "Status": "MedicationStatus",
     "PlanDoseId": "Uuid?",
     "ScheduledAt": "DateTimeOffset?",
     "DeferredUntil": "DateTimeOffset?",
-    "ScheduledDose": "Decimal?",
-    "ScheduledDoseUnit": "MedicationDoseUnit?",
+    "PlannedDose": "DoseDefinition?",
     "Snapshot": "DoseSnapshot?",
     "SourceApp": "String?",
     "ExternalId": "String?",
@@ -85,10 +81,10 @@
     "UpdatedAt": "DateTimeOffset",
     "ArchivedAt": "DateTimeOffset?",
     "PlanId": "Uuid",
-    "MedicationId": "Uuid",
-    "Route": "RouteOfAdministration",
-    "Quantity": "Decimal",
-    "Unit": "MedicationDoseUnit",
+    "Dose": "DoseDefinition",
+    "Recurrence": "RecurrenceKind",
+    "AnchorAt": "DateTimeOffset?",
+    "Interval": "TimeSpan?",
     "UtcTime": "Time",
     "IntervalDays": "Int32",
     "Weekdays": "DayOfWeek[]",
@@ -133,6 +129,11 @@
     "ReportDate": "Date?",
     "ReportTime": "Time?",
     "Specimen": "String?",
+    "SourceKind": "RecordSourceKind?",
+    "OtherSource": "String?",
+    "Location": "String?",
+    "AssayMethod": "String?",
+    "SourceText": "String?",
     "SourceApp": "String?",
     "ExternalId": "String?",
     "Laboratory": "String?",
@@ -148,6 +149,7 @@
     "MarkerId": "Uuid",
     "Value": "Decimal?",
     "Unit": "LabUnit?",
+    "SourceLine": "String?",
     "ReportedValue": "String?",
     "ReportedUnit": "String?",
     "ReferenceRangeText": "String?",
@@ -311,8 +313,11 @@
     "ArchivedAt": "DateTimeOffset?",
     "ModelId": "Uuid",
     "Name": "String",
-    "Value": "Decimal",
-    "Unit": "String"
+    "Unit": "String?",
+    "Shape": "ParameterShape",
+    "Rows": "Int32",
+    "Columns": "Int32",
+    "Values": "PkParameterValue[]"
   },
   "PkObservation": {
     "Id": "Uuid",
@@ -328,6 +333,9 @@
     "Unit": "String"
   },
   "CompoundInfo": {
+    "Form": "PreparationForm?",
+    "FormName": "String?",
+    "Vehicle": "VehicleType?",
     "VehicleOrBase": "String?",
     "Notes": "String?",
     "GramsPerPump": "Decimal?",
@@ -393,6 +401,7 @@
     "Profiles": "Profile[]",
     "Medications": "Medication[]",
     "MedicationLogs": "MedicationLog[]",
+    "MedicationTemplates": "MedicationTemplate[]",
     "MedicationPlans": "MedicationPlan[]",
     "InventoryLots": "InventoryLot[]",
     "LabMarkers": "LabMarker[]",
@@ -418,5 +427,82 @@
     "BooleanValue": "Boolean?",
     "TextValue": "String?",
     "Unit": "String?"
+  },
+  "MedicationTemplate": {
+    "Id": "Uuid",
+    "CreatedAt": "DateTimeOffset",
+    "UpdatedAt": "DateTimeOffset",
+    "ArchivedAt": "DateTimeOffset?",
+    "ProfileId": "Uuid",
+    "Name": "String",
+    "Dose": "DoseDefinition"
+  },
+  "PreparationForm": {
+    "Value": "String"
+  },
+  "VehicleType": {
+    "Value": "String"
+  },
+  "BodyRegion": {
+    "Value": "String"
+  },
+  "AdministrationSite": {
+    "Region": "BodyRegion",
+    "Side": "Laterality?",
+    "Description": "String?"
+  },
+  "TopicalProduct": {
+    "Value": "String"
+  },
+  "GelDetails": {
+    "AreaCm2": "Decimal?",
+    "WashAfterHours": "Decimal?",
+    "CoApplied": "TopicalProduct?",
+    "ProductName": "String?"
+  },
+  "SublingualDetails": {
+    "DurationMinutes": "Decimal"
+  },
+  "PatchDetails": {
+    "ReleaseMcgPerDay": "Decimal?",
+    "PlannedWearHours": "Decimal?"
+  },
+  "AdministrationDetails": {
+    "Site": "AdministrationSite?",
+    "Gel": "GelDetails?",
+    "Sublingual": "SublingualDetails?",
+    "Patch": "PatchDetails?"
+  },
+  "DoseEstimationInput": {
+    "AlgorithmId": "String",
+    "Name": "String",
+    "Value": "Decimal",
+    "Unit": "String?"
+  },
+  "IngredientAmount": {
+    "Name": "String",
+    "Code": "String?",
+    "MassMg": "Decimal"
+  },
+  "DeviceContent": {
+    "Name": "String",
+    "Code": "String?",
+    "LoadedMassMg": "Decimal?"
+  },
+  "DoseDefinition": {
+    "MedicationId": "Uuid?",
+    "Formulation": "CompoundInfo?",
+    "DirectIngredients": "IngredientAmount[]",
+    "Device": "DeviceContent?",
+    "Quantity": "Decimal?",
+    "Unit": "MedicationDoseUnit?",
+    "Route": "RouteOfAdministration",
+    "Administration": "AdministrationDetails"
+  },
+  "PkParameterValue": {
+    "Row": "Int32",
+    "Column": "Int32",
+    "Value": "Decimal",
+    "At": "DateTimeOffset?"
   }
 }
