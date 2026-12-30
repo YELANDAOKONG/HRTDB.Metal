@@ -3,6 +3,20 @@ import Foundation
 import HRTDBCryptography
 import HRTDBDomain
 
+private struct EnvelopeVersion {
+  let major, minor, patch, revision: Int32
+  static let current = EnvelopeVersion(major: 0, minor: 0, patch: 0, revision: 0)
+
+  var wire: Wire {
+    .object([
+      "Major": .integer(major), "Minor": .integer(minor),
+      "Patch": .integer(patch), "Revision": .integer(revision),
+    ])
+  }
+
+  var token: String { "\(major).\(minor).\(patch).\(revision)" }
+}
+
 public enum DataEncryptionCredentials: Sendable {
   case password(String)
   case key(SymmetricKey)
@@ -29,7 +43,7 @@ public enum DataEncryptionCredentials: Sendable {
       case .yaml: "Yaml"
       case .bson: "Bson"
       }
-    return Data("HRTDB DATA\n\(name)\n\(method)\n".utf8) + salt
+    return Data("HRTDB DATA\n\(name)\n\(EnvelopeVersion.current.token)\n\(method)\n".utf8) + salt
   }
 }
 extension HrtDbData {
@@ -42,6 +56,7 @@ extension HrtDbData {
     let payload = try LayeredEncryption.encrypt(
       data, key: c.derive(salt), authenticating: c.aad(format, salt))
     let envelope = Wire.object([
+      "EnvelopeVersion": EnvelopeVersion.current.wire,
       "KeyDerivation": .string(c.method), "Salt": .bytes(salt), "Ciphertext": .bytes(payload),
     ])
     return try envelope.encoded(format)
@@ -49,6 +64,7 @@ extension HrtDbData {
   private static func envelope(_ data: Data, _ format: DataFormat) throws -> (String, Data, Data) {
     var parser = WireParser(format == .yaml ? try YAML.flow(data) : data)
     guard case .object(let fields) = try parser.document(bson: format == .bson, root: "Envelope"),
+      fields["EnvelopeVersion"]?.json == EnvelopeVersion.current.wire.json,
       case .string(let method) = fields["KeyDerivation"], case .bytes(let salt) = fields["Salt"],
       case .bytes(let payload) = fields["Ciphertext"], salt.count == 16, payload.count >= 60
     else { throw HRTError.invalidDocument }

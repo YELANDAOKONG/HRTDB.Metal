@@ -427,7 +427,14 @@
     "EstimationPreferences": "EstimationPreference[]",
     "PersonalPkModels": "PersonalPkModel[]"
   },
+  "EnvelopeVersion": {
+    "Major": "Int32",
+    "Minor": "Int32",
+    "Patch": "Int32",
+    "Revision": "Int32"
+  },
   "Envelope": {
+    "EnvelopeVersion": "EnvelopeVersion",
     "KeyDerivation": "String",
     "Salt": "Bytes",
     "Ciphertext": "Bytes"
