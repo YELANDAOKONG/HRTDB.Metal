@@ -22,5 +22,7 @@ public enum DoseIssue: String, Sendable, Codable {
   case unrecognizedVehicle = "UnrecognizedVehicle"
   case unrecognizedApplicationSite = "UnrecognizedApplicationSite"
   case unmodeledTopicalProduct = "UnmodeledTopicalProduct"
+  case patchLoadUsed = "PatchLoadUsed"
+  case patchWearOpen = "PatchWearOpen"
   case assumedOilVehicle = "AssumedOilVehicle"
 }

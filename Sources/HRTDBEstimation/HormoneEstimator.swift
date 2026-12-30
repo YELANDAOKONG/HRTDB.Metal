@@ -17,7 +17,7 @@ public struct ConcentrationEstimate: Sendable {
     usesPlannedWear: Bool
 }
 public struct EstimationResult: Sendable {
-  public var modelVersion: String { "1.4.0" }
+  public var modelVersion: String { "1.5.0" }
   public var calibrationVersion: String { "1.2.0" }
   public let request: EstimationRequest, parameterSet: ParameterSetInfo
   public var unit: LabUnit {
@@ -110,6 +110,7 @@ public enum HormoneEstimator {
     for a in r.routeAdjustments {
       let indices = routes.indices.filter {
         routes[$0].compoundCode == a.compoundCode && routes[$0].route == a.route
+          && routes[$0].patchReleaseMcgPerDay == nil
       }
       guard !indices.isEmpty else { throw HRTError.invalidRequest }
       for i in indices {
@@ -200,13 +201,14 @@ public enum HormoneEstimator {
           gap(.unidentifiedIngredient)
           continue
         }
+        let release = row.administration.patch?.releaseMcgPerDay ?? s.patchReleaseMcgPerDay
         guard
           var p = routes.first(where: { p in
             p.compoundCode == key && p.route == row.route
               && (p.brandName.map { s.matches($0) } ?? true)
               && (p.strengthMg.map { s.strength(key, p.strengthUnit, $0) } ?? true)
-              && (p.patchReleaseMcgPerDay == nil || (s.patchReleaseMcgPerDay ?? 0) <= 0
-                || s.patchReleaseMcgPerDay == p.patchReleaseMcgPerDay)
+              && (p.patchReleaseMcgPerDay.map { s.patchReleaseMcgPerDay == $0 && release == $0 }
+                ?? true)
           }), row.eventType == (row.route == .transdermalPatch ? .patchApplied : .administration)
         else {
           gap(.unsupportedPreparationOrRoute)
@@ -231,16 +233,16 @@ public enum HormoneEstimator {
         if knownVehicle == false { warn(.unrecognizedVehicle) }
         if knownForm == false { warn(.unrecognizedPreparationForm) }
         if row.eventType == .patchApplied {
-          guard let release = row.administration.patch?.releaseMcgPerDay ?? s.patchReleaseMcgPerDay,
-            release > 0
-          else {
+          if let release, release > 0 {
+            mass = release.scalar / 24000
+            p.fastRate = 0
+          } else if release == nil, mass > 0, p.fastRate > 0 {
+            guard !row.isDoseUnknown, !row.isDoseEstimated else {
+              gap(.unknownOrEstimatedMass)
+              continue
+            }
+          } else {
             gap(.missingReleaseRate)
-            continue
-          }
-          if let required = p.patchReleaseMcgPerDay,
-            required != release || required != s.patchReleaseMcgPerDay
-          {
-            gap(.unsupportedPreparationOrRoute)
             continue
           }
           let ends = visible.filter {
@@ -259,11 +261,14 @@ public enum HormoneEstimator {
             wear = planned.scalar
             warn(.plannedWearUsed)
             result.plannedWear = min(result.plannedWear, at.ticks)
+          } else if ends.isEmpty, row.administration.patch?.plannedWearHours == nil {
+            result.firstGap = min(result.firstGap, cutoff.ticks + 1)
+            warn(.patchWearOpen)
           } else {
             gap(.missingOrInvalidWearInterval)
             continue
           }
-          mass = release.scalar / 24000
+          if release == nil { warn(.patchLoadUsed) }
         } else {
           guard !row.isDoseUnknown, !row.isDoseEstimated, mass > 0 else {
             gap(.unknownOrEstimatedMass)
@@ -364,7 +369,8 @@ public enum HormoneEstimator {
         }
         result.appliedParameters.append(
           .init(
-            logId: row.id, at: at, parameters: p, amount: mass, wearHours: wear, gel: gel,
+            logId: row.id, at: at, parameters: p, amount: mass, wearHours: wear, wearCutoff: cutoff,
+            gel: gel,
             adjustment: adj, topicalExposure: gel == nil ? 1 : topicalExposure))
       }
     }

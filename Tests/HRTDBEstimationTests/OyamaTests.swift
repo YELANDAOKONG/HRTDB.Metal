@@ -332,7 +332,10 @@ extension OyamaTests {
     var r = try request(.estradiol)
     r.parameterSetId = "Kira"
     let result = try HormoneEstimator.run(r, medicationLogs: [log, end])
-    #expect(result.appliedParameters.first?.wearHours == 48)
+    let applied = try #require(result.appliedParameters.first)
+    #expect(applied.wearHours == 48)
+    #expect(applied.patchInputMgPerHour == 50.0 / 24000)
+    #expect(applied.activeMassMg == nil)
     #expect(try result.at(Instant("2026-01-02T09:00:00Z")).exogenous > 0)
   }
 }
@@ -353,7 +356,8 @@ extension OyamaTests {
     for (kg, effective) in [(40.0, 45.0), (45, 45), (46.5, 46.125), (48, 48), (55, 55)] {
       r.bodyWeightKg = kg
       let estimate = try HormoneEstimator.run(r, medicationLogs: [log])
-      #expect(abs(estimate.at(time).exogenous - reference.at(time).exogenous * 70 / effective) < 1e-9)
+      let expected = reference.at(time).exogenous * 70 / effective
+      #expect(abs(estimate.at(time).exogenous - expected) < 1e-9)
     }
   }
 }

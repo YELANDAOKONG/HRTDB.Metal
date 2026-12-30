@@ -63,8 +63,14 @@ public struct AppliedDoseParameters: Sendable {
   public let logId: UUID
   public let at: Instant
   public internal(set) var parameters: RouteParameters
+  /// Input in mg, or mg/hour for a constant-rate patch.
   public let amount: Double
+  public var activeMassMg: Double? { patchInputMgPerHour == nil ? amount : nil }
+  public var patchInputMgPerHour: Double? {
+    parameters.route == .transdermalPatch && parameters.fastRate == 0 ? amount : nil
+  }
   public let wearHours: Double?
+  let wearCutoff: Instant
   public let gel: AppliedGelParameters?
   public let adjustment: RouteAdjustment?
   public let topicalExposure: Double
@@ -77,9 +83,13 @@ public struct AppliedDoseParameters: Sendable {
     let fraction: Double
     if let gel {
       fraction = gel.fraction(t, e)
-    } else if let wearHours {
-      let delivery = min(t, wearHours)
-      fraction = p.fastExposure * -expm1(-e * delivery) / e * exp(-e * (t - delivery))
+    } else if p.route == .transdermalPatch {
+      let delivery = min(t, wearHours ?? wearCutoff.hours(since: at))
+      let input =
+        p.fastRate == 0
+        ? -expm1(-e * delivery) / e
+        : Kinetics.chain(delivery, p.fastRate, 0, e)
+      fraction = p.fastExposure * input * exp(-e * (t - delivery))
     } else {
       let k = p.route.depot ? scale : 1
       let fast = Kinetics.chain(

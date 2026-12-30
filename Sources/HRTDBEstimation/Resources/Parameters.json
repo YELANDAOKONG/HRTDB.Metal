@@ -3,8 +3,8 @@
     "Info": {
       "Id": "HRTDB",
       "Name": "HRTDB baseline",
-      "Source": "Recorder 6136f48; Transmtf 8c9abdd; Oyama e019def; Kira d9967b0",
-      "Applicability": "Mixed population priors with Kira hold tiers for sublingual E2; existing preparation restrictions."
+      "Source": "Recorder 6136f48; Transmtf 8c9abdd; Oyama e019def; Kira d9967b0; Featherline 4c92295",
+      "Applicability": "Mixed population priors with Kira hold tiers for sublingual E2; Featherline patch priors and a dedicated Androderm 4 mg/day entry."
     },
     "Entries": [
       {
@@ -380,7 +380,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0035,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -388,7 +388,7 @@
         "SlowExposure": 0,
         "FastLagHours": 0,
         "LitersPerKg": 2,
-        "Source": "HRT-Recorder: PKSharedCatalog.json and PKcore.swift",
+        "Source": "Featherline 4c92295: PkSimulationCore.kt",
         "BrandName": null,
         "StrengthMg": null,
         "StrengthUnit": null,
@@ -416,6 +416,29 @@
         "StrengthMg": null,
         "StrengthUnit": null,
         "PatchReleaseMcgPerDay": 4000,
+        "FastEliminationRate": null,
+        "SlowTransitRate": null,
+        "SwallowedRecyclingExposure": 0,
+        "RequiresOilVehicle": false
+      },
+      {
+        "CompoundCode": "T",
+        "Target": "Testosterone",
+        "Route": "TransdermalPatch",
+        "FastFraction": 1,
+        "FastRate": 0.0096,
+        "SlowRate": 0,
+        "HydrolysisRate": 0,
+        "EliminationRate": 0.55,
+        "FastExposure": 1,
+        "SlowExposure": 0,
+        "FastLagHours": 0,
+        "LitersPerKg": 1.3,
+        "Source": "Featherline 4c92295: PkSimulationCore.kt",
+        "BrandName": null,
+        "StrengthMg": null,
+        "StrengthUnit": null,
+        "PatchReleaseMcgPerDay": null,
         "FastEliminationRate": null,
         "SlowTransitRate": null,
         "SwallowedRecyclingExposure": 0,
@@ -558,7 +581,7 @@
       "Id": "Recorder",
       "Name": "HRT-Recorder",
       "Source": "HRT-Recorder 6136f48",
-      "Applicability": "E2 and T population PK; labeled patches, TLANDO and AndroGel 1.62%. No SC depot or layered gel."
+      "Applicability": "E2 and T population PK; patches, TLANDO and AndroGel 1.62%. No SC depot or layered gel."
     },
     "Entries": [
       {
@@ -888,7 +911,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0075,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -928,6 +951,29 @@
         "SlowTransitRate": null,
         "SwallowedRecyclingExposure": 0,
         "RequiresOilVehicle": false
+      },
+      {
+        "CompoundCode": "T",
+        "Target": "Testosterone",
+        "Route": "TransdermalPatch",
+        "FastFraction": 1,
+        "FastRate": 0.0051,
+        "SlowRate": 0,
+        "HydrolysisRate": 0,
+        "EliminationRate": 0.6,
+        "FastExposure": 1,
+        "SlowExposure": 0,
+        "FastLagHours": 0,
+        "LitersPerKg": 2,
+        "Source": "HRT-Recorder: PKSharedCatalog.json and PKcore.swift; HRTDB unit exposure for generic patches",
+        "BrandName": null,
+        "StrengthMg": null,
+        "StrengthUnit": null,
+        "PatchReleaseMcgPerDay": null,
+        "FastEliminationRate": null,
+        "SlowTransitRate": null,
+        "SwallowedRecyclingExposure": 0,
+        "RequiresOilVehicle": false
       }
     ],
     "Sublingual": {
@@ -944,7 +990,7 @@
       "Id": "Transmtf",
       "Name": "Transmtf HRT Tracker",
       "Source": "Transmtf 8c9abdd",
-      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, labeled patches and named layered gels. No T."
+      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, patches and named layered gels. No T."
     },
     "Entries": [
       {
@@ -1160,7 +1206,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0075,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -1301,8 +1347,8 @@
     "Info": {
       "Id": "Kira",
       "Name": "Kira HRT Tracker",
-      "Source": "Kira d9967b0",
-      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, labeled patches and named layered gels. E2 volume uses a 45 kg floor with a smooth transition to 48 kg. No T."
+      "Source": "Kira d9967b0; patches a7d3fa1",
+      "Applicability": "Oral CPA and BICA, E2 population PK; oil-depot assumptions, patches and named layered gels. E2 volume uses a 45 kg floor with a smooth transition to 48 kg. No T."
     },
     "Entries": [
       {
@@ -1518,7 +1564,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0035,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -1526,7 +1572,7 @@
         "SlowExposure": 0,
         "FastLagHours": 0,
         "LitersPerKg": 2,
-        "Source": "Kira: src/pk/vendor/pk.ts",
+        "Source": "Kira a7d3fa1: src/pk/vendor/pk.ts",
         "BrandName": null,
         "StrengthMg": null,
         "StrengthUnit": null,
@@ -1658,8 +1704,8 @@
   {
     "Info": {
       "Id": "Oyama",
-      "Name": "Oyama\u0027s HRT Tracker",
-      "Source": "Oyama e019def",
+      "Name": "Oyama's HRT Tracker",
+      "Source": "Oyama e019def; patches ae52f34",
       "Applicability": "Oral CPA and BICA, E2 and T population priors at reference clearance; no age or allometric clearance, no layered gel."
     },
     "Entries": [
@@ -2013,7 +2059,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0075,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -2021,7 +2067,7 @@
         "SlowExposure": 0,
         "FastLagHours": 0,
         "LitersPerKg": 2,
-        "Source": "Oyama: src/domain/constants.ts and route modules",
+        "Source": "Oyama ae52f34: constants.ts and patch modules",
         "BrandName": null,
         "StrengthMg": null,
         "StrengthUnit": null,
@@ -2105,7 +2151,7 @@
         "Target": "Testosterone",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.03,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.5,
@@ -2113,11 +2159,11 @@
         "SlowExposure": 0,
         "FastLagHours": 0,
         "LitersPerKg": 1,
-        "Source": "Oyama: src/domain/constants.ts and route modules",
-        "BrandName": "Androderm",
+        "Source": "Oyama ae52f34: constants.ts and patch modules",
+        "BrandName": null,
         "StrengthMg": null,
         "StrengthUnit": null,
-        "PatchReleaseMcgPerDay": 4000,
+        "PatchReleaseMcgPerDay": null,
         "FastEliminationRate": null,
         "SlowTransitRate": null,
         "SwallowedRecyclingExposure": 0,
@@ -2137,8 +2183,8 @@
     "Info": {
       "Id": "Featherline",
       "Name": "Featherline",
-      "Source": "Featherline 41490a5",
-      "Applicability": "Active E2 runtime priors only. Fixed default sublingual fraction, labeled patches and first-order gel."
+      "Source": "Featherline 41490a5; patches 4c92295",
+      "Applicability": "E2 priors with a fixed sublingual fraction and first-order gel. E2 and T patches."
     },
     "Entries": [
       {
@@ -2307,7 +2353,7 @@
         "Target": "Estradiol",
         "Route": "TransdermalPatch",
         "FastFraction": 1,
-        "FastRate": 0,
+        "FastRate": 0.0035,
         "SlowRate": 0,
         "HydrolysisRate": 0,
         "EliminationRate": 0.41,
@@ -2315,7 +2361,7 @@
         "SlowExposure": 0,
         "FastLagHours": 0,
         "LitersPerKg": 2,
-        "Source": "Featherline: PkSimulation.kt, PkCatalog",
+        "Source": "Featherline 4c92295: PkSimulationCore.kt",
         "BrandName": null,
         "StrengthMg": null,
         "StrengthUnit": null,
@@ -2392,6 +2438,29 @@
         "FastEliminationRate": 1.2,
         "SlowTransitRate": null,
         "SwallowedRecyclingExposure": 0.004,
+        "RequiresOilVehicle": false
+      },
+      {
+        "CompoundCode": "T",
+        "Target": "Testosterone",
+        "Route": "TransdermalPatch",
+        "FastFraction": 1,
+        "FastRate": 0.0096,
+        "SlowRate": 0,
+        "HydrolysisRate": 0,
+        "EliminationRate": 0.55,
+        "FastExposure": 1,
+        "SlowExposure": 0,
+        "FastLagHours": 0,
+        "LitersPerKg": 1.3,
+        "Source": "Featherline 4c92295: PkSimulationCore.kt",
+        "BrandName": null,
+        "StrengthMg": null,
+        "StrengthUnit": null,
+        "PatchReleaseMcgPerDay": null,
+        "FastEliminationRate": null,
+        "SlowTransitRate": null,
+        "SwallowedRecyclingExposure": 0,
         "RequiresOilVehicle": false
       }
     ],

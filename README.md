@@ -94,6 +94,10 @@ Pass an `EstimationRequest` containing the profile ID, body weight, UTC cutoff, 
 
 For E2 and total testosterone, set an explicit endogenous baseline to obtain a total concentration alongside the contribution from recorded doses. Incomplete history yields a `nil` total. Calibration requires an explicit baseline and the corresponding lab marker ID. Review the dose and lab diagnostics, planned wear flags, and evidence for absorption rates alongside the estimates.
 
+Model 1.5.0 prioritizes the application’s release rate in µg/day, then the product snapshot’s rate. With neither rate, an exact load in mg enables first-order absorption (`.patchLoadUsed`). For a direct patch, supply `device: .init(name: "Estradiol", code: "E2", loadedMassMg: 0.72)`, `quantity: 1`, `unit: .patch` and `route: .transdermalPatch`. See [patch parameters](REFERENCES.md#patch-inputs).
+
+A linked removal takes precedence over planned wear. With neither, `.patchWearOpen` signals assumed wear through `asOf`. The reported `wearHours` stays nil. Beyond the cutoff, only previously delivered exposure is projected, `hasIncompleteHistory` is true and `total` is nil. Recompute affected curves and calibration fits.
+
 Model 1.4.0 applies the Kira estradiol volume correction at each prediction and calibration time. Only the Kira E2 model uses a 45 kg floor and a smooth transition to recorded weight at 48 kg.
 
 Use `SublingualDetails.quick`, `.casual`, `.standard` or `.strict` for 2, 5, 10 or 15 minutes. Custom durations such as `SublingualDetails(durationMinutes: 7.5)` interpolate linearly between anchors and use endpoint fractions outside the range. Featherline defaults to 8%. Recompute affected estimates and fits when upgrading.
@@ -176,7 +180,7 @@ swift test -c release
 swift format lint --strict -r Package.swift Sources/HRTDB* Tests
 ```
 
-The standard tests use Swift Testing and bundled synthetic fixtures. The [estimation fixtures](Tests/HRTDBEstimationTests/Fixtures/Cases.json) cover 104 estimator calls from 39 test methods in the original project. They include valid and invalid inputs, multiple sampling times, calibration, and diagnostics. Other tests cover full database round trips, all 117 products, 729 lab unit combinations, profile isolation, incorrect keys, and tampered signatures.
+The standard tests use Swift Testing and bundled synthetic fixtures. The [estimation fixtures](Tests/HRTDBEstimationTests/Fixtures/Cases.json) cover 164 .NET estimator calls, including 60 [additional patch cases](Tests/HRTDBEstimationTests/Fixtures/Patches.json). They include valid and invalid inputs, multiple sampling times, calibration, and diagnostics. Other tests cover full database round trips, all 117 products, 729 lab unit combinations, profile isolation, incorrect keys, and tampered signatures.
 
 The live interoperability test runs separately on macOS. It requires the .NET 10 SDK or later and the original project's Debug test assemblies. After building the .NET project, run the following command.
 

@@ -36,7 +36,8 @@ public struct RouteAdjustment: Sendable {
       fastFraction.map({
         (0...1).contains($0) && p.slowRate > 0 && (p.route.depot || p.route == .sublingual)
       }) ?? true,
-      absorptionRateMultiplier == 1 || gel || p.fastRate > 0 || p.slowRate > 0,
+      absorptionRateMultiplier == 1 || gel || p.fastRate > 0 || p.slowRate > 0
+        || p.patchReleaseMcgPerDay != nil,
       hydrolysisRateMultiplier == 1 || p.hydrolysisRate > 0 || (p.slowTransitRate ?? 0) > 0,
       gel || (gelPenetrationMultiplier == 1 && gelSurfaceLossMultiplier == 1)
     else { throw HRTError.invalidRequest }

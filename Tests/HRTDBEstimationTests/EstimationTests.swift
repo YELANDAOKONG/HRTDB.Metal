@@ -3,8 +3,7 @@ import HRTDBDomain
 import HRTDBEstimation
 import Testing
 
-// Inputs and outputs captured at the public .NET estimator boundary while
-// running every original EstimationTests method with all its InlineData.
+// Synthetic inputs and outputs captured at the public .NET estimator boundary.
 private struct Vector: Decodable, Sendable {
   struct Input: Decodable, Sendable {
     let name: String, request: Request, logs: [MedicationLog], reports: [LabReport]
@@ -137,8 +136,10 @@ private struct Vector: Decodable, Sendable {
   }
   let input: Input, output: Output?
   static let cases: Result<[Vector], any Error> = Result {
-    let url = try #require(Bundle.module.url(forResource: "Cases", withExtension: "json"))
-    return try JSONDecoder().decode([Vector].self, from: Data(contentsOf: url))
+    try ["Cases", "Patches"].flatMap { resource in
+      let url = try #require(Bundle.module.url(forResource: resource, withExtension: "json"))
+      return try JSONDecoder().decode([Vector].self, from: Data(contentsOf: url))
+    }
   }
 }
 private func close(_ x: Double?, _ y: Double?) -> Bool {
@@ -146,9 +147,41 @@ private func close(_ x: Double?, _ y: Double?) -> Bool {
   return abs(x - y) < 1e-6 * max(1, abs(y))
 }
 struct EstimationTests {
-  @Test(arguments: 0..<104) func reference(_ index: Int) throws {
+  @Test(arguments: ["E2", "T"])
+  func patchInputUnitsAndAdjustments(_ code: String) throws {
     let cases = try Vector.cases.get()
-    try #require(cases.count == 104)
+    func applied(_ mode: String) throws -> AppliedDoseParameters {
+      let name = "Patch_\(code)_HRTDB_\(mode)"
+      let input = try #require(cases.first { $0.input.name == name }?.input)
+      var request = input.request.value
+      var adjustment = RouteAdjustment(
+        compoundCode: code, route: .transdermalPatch, source: "Synthetic")
+      adjustment.absorptionRateMultiplier = 2
+      request.routeAdjustments = [adjustment]
+      let result = try HormoneEstimator.run(request, medicationLogs: input.logs)
+      #expect(result.modelVersion == "1.5.0")
+      return try #require(result.appliedParameters.first)
+    }
+    let load = try applied("Load")
+    #expect(load.activeMassMg == (code == "E2" ? 0.72 : 10))
+    #expect(load.patchInputMgPerHour == nil)
+    #expect(load.parameters.fastRate == (code == "E2" ? 0.007 : 0.0192))
+    #expect(load.wearHours == 24)
+    let rate = try applied("Rate")
+    #expect(rate.activeMassMg == nil)
+    #expect(rate.patchInputMgPerHour == 50.0 / 24000)
+    #expect(rate.parameters.fastRate == 0)
+    #expect(rate.wearHours == nil)
+    if code == "T" {
+      let branded = try applied("Androderm")
+      #expect(branded.parameters.fastExposure == 3.5078419552373226)
+      #expect(branded.parameters.fastRate == 0)
+    }
+  }
+
+  @Test(arguments: 0..<164) func reference(_ index: Int) throws {
+    let cases = try Vector.cases.get()
+    try #require(cases.count == 164)
     let v = cases[index]
     let input = v.input
     let name = Comment(rawValue: input.name)
