@@ -5,6 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+bool hrt_argon_import(const uint8_t*,size_t,const uint8_t*,size_t,uint8_t*,size_t,size_t,size_t);
 bool hrt_argon(const uint8_t*,size_t,const uint8_t*,size_t,uint8_t*,size_t);
 bool hrt_cipher(int,bool,const uint8_t*,const uint8_t*,const uint8_t*,size_t,const uint8_t*,size_t,uint8_t*,size_t);
 typedef struct HRTKey HRTKey;

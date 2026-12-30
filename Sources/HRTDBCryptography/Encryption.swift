@@ -22,6 +22,21 @@ public enum EntropyKeyDerivation {
   }
 }
 public enum PasswordKeyDerivation {
+  /// Interoperability with existing Argon2id backups. Native exports use deriveKey.
+  public static func importKey(
+    _ password: Data, salt: Data, memoryKiB: Int, iterations: Int, lanes: Int
+  ) throws -> SymmetricKey {
+    guard (1...4).contains(lanes), (8 * lanes...262144).contains(memoryKiB),
+      (1...10).contains(iterations), (8...255).contains(salt.count)
+    else { throw ProtectionError.invalidLength }
+    var buffer = [UInt8](repeating: 0, count: 32)
+    defer { buffer.withUnsafeMutableBytes { _ = memset_s($0.baseAddress!, $0.count, 0, $0.count) } }
+    guard hrt_argon_import(Array(password), password.count, Array(salt), salt.count, &buffer,
+                           memoryKiB, iterations, lanes)
+    else { throw ProtectionError.operationFailed }
+    return SymmetricKey(data: buffer)
+  }
+
   public static func generateSalt() -> Data { .init(SymmetricKey.randomBytes(16)) }
   public static func deriveKey(_ password: Data, salt: Data, outputLength: Int) throws
     -> SymmetricKey

@@ -14,6 +14,15 @@ bool hrt_argon(const Byte* password, size_t count, const Byte* salt, size_t size
     } catch (...) { return false; }
 }
 
+bool hrt_argon_import(const Byte* password, size_t count, const Byte* salt, size_t size,
+                      Byte* output, size_t memory, size_t iterations, size_t lanes) {
+    try {
+        Argon2(2, memory, iterations, lanes).derive_key(output, 32,
+            count ? reinterpret_cast<const char*>(password) : "", count, salt, size);
+        return true;
+    } catch (...) { return false; }
+}
+
 bool hrt_cipher(int mode, bool encrypt, const Byte* key, const Byte* nonce, const Byte* aad, size_t aadSize,
                 const Byte* input, size_t size, Byte* output, size_t length) {
     try {
