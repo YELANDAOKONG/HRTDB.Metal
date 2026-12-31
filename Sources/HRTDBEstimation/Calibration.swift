@@ -28,7 +28,7 @@ extension EstimationResult {
     }
     guard request.calibration != .none else { return diagnostic(.notRequested) }
     guard let collected else { return diagnostic(.unknownCollectionTime) }
-    guard let issued, issued >= collected else { return diagnostic(.unknownOrInvalidReportTime) }
+    if let issued, issued < collected { return diagnostic(.unknownOrInvalidReportTime) }
     guard item.reportId == report.id else { return diagnostic(.mismatchedReport) }
     guard ["", "BLOOD", "SERUM", "PLASMA"].contains(report.specimen?.normalized ?? "") else {
       return diagnostic(.unsupportedSpecimen)
@@ -61,8 +61,8 @@ extension EstimationResult {
     }
     var result = diagnostic(.used, value)
     result.availableAt = [
-      issued, report.createdAt, report.updatedAt, item.createdAt, item.updatedAt,
-      item.reviewedAt ?? issued,
+      issued ?? collected, report.createdAt, report.updatedAt, item.createdAt, item.updatedAt,
+      item.reviewedAt ?? collected,
     ].max()
     return result
   }

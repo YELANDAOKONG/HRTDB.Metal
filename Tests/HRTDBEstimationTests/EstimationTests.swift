@@ -401,3 +401,22 @@ extension EstimationTests {
     }
   }
 }
+
+extension EstimationTests {
+  @Test func missingReportTimeUsesCreationForAvailability() throws {
+    let input = try Vector.cases.get()[103].input
+    var report = input.reports[2]
+    report.reportTime = nil
+    var request = input.request.value
+    let result = try HormoneEstimator.run(request, medicationLogs: input.logs, labReports: [report])
+    let lab = try #require(result.labDiagnostics.first)
+    #expect(lab.disposition == .used)
+    #expect(lab.availableAt == report.createdAt)
+    #expect(close(lab.predicted, 200))
+    request.calibrationOptions.history = .forward
+    let forward = try HormoneEstimator.run(request, medicationLogs: input.logs, labReports: [report])
+    let collected = try #require(lab.collectedAt)
+    #expect(!close(forward.at(collected).total, 200))
+    #expect(close(forward.at(report.createdAt).total, result.at(report.createdAt).total))
+  }
+}
