@@ -15,4 +15,5 @@ public enum LabDisposition: String, Sendable, Codable {
   case insufficientDrugContribution = "InsufficientDrugContribution"
   case mismatchedReport = "MismatchedReport"
   case unsupportedSpecimen = "UnsupportedSpecimen"
+  case mixedRouteExposure = "MixedRouteExposure"
 }

@@ -1,0 +1,476 @@
+[
+  {
+    "index": 87,
+    "method": "Mipd",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.29731716100864,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.29731716100864,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 963.9543311708082
+  },
+  {
+    "index": 87,
+    "method": "HybridMipd",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.3720535738953108,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.3720535738953108,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 1018.3096019588465
+  },
+  {
+    "index": 87,
+    "method": "Ekf",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2806990431812497,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.2806990431812497,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 951.6064588562501
+  },
+  {
+    "index": 87,
+    "method": "OuKalman",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2806990431812497,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.2806990431812497,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 946.7646991475742
+  },
+  {
+    "index": 87,
+    "method": "FullBayes",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2622392506827285,
+          "lower": 0.6816530293371215,
+          "upper": 2.162189144961017
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": 1281.0730492558805,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": true
+    },
+    "amplitude": 1.2622392506827285,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 937.8901545736265
+  },
+  {
+    "index": 87,
+    "method": "Mcmc",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2370483334515043,
+          "lower": 0.6292196758680818,
+          "upper": 2.2610205643947237
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": 0.86275,
+      "maximumRHat": 1.047950588633153,
+      "driftPerYear": null,
+      "converged": true
+    },
+    "amplitude": 1.2370483334515043,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 919.1723772243125
+  },
+  {
+    "index": 87,
+    "method": "Profile",
+    "parameters": "Amplitude",
+    "history": "Forward",
+    "calibrationStatus": "AmplitudeFitted",
+    "calibration": {
+      "estimates": [],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.3999999639912275,
+    "depotAbsorption": 1,
+    "time": "2026-01-03T15:13:00+00:00",
+    "laterAt": "2026-01-04T21:13:00+00:00",
+    "first": 715.0406109843208,
+    "later": 1040.2514277072232
+  },
+  {
+    "index": 102,
+    "method": "Mipd",
+    "parameters": "All",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2955152625538142,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Absorption",
+          "multiplier": 1.4471386221639515,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Clearance",
+          "multiplier": 1.0485236299818055,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.2955152625538142,
+    "depotAbsorption": 1.4471386221639515,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 60.23990811228867,
+    "later": 1142.7709145142878
+  },
+  {
+    "index": 102,
+    "method": "HybridMipd",
+    "parameters": "All",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2850954032724506,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Absorption",
+          "multiplier": 1.4471386221639515,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Clearance",
+          "multiplier": 1.0485236299818055,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.2850954032724506,
+    "depotAbsorption": 1.4471386221639515,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 59.75539713523158,
+    "later": 1133.5795815641834
+  },
+  {
+    "index": 102,
+    "method": "Ekf",
+    "parameters": "All",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.244125522235155,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Absorption",
+          "multiplier": 1.4735261040427925,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "route": null,
+          "parameter": "Clearance",
+          "multiplier": 1.0107460876183008,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.244125522235155,
+    "depotAbsorption": 1.4735261040427925,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 58.9898455770112,
+    "later": 1130.5653673139848
+  },
+  {
+    "index": 102,
+    "method": "OuKalman",
+    "parameters": "Amplitude",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 0.803236428990334,
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 0.803236428990334,
+    "depotAbsorption": 1,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 26.159516837073085,
+    "later": 556.8314014498839
+  },
+  {
+    "index": 102,
+    "method": "FullBayes",
+    "parameters": "All",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.2127237033371794,
+          "lower": 0.6539704983732986,
+          "upper": 1.9266312193348833
+        },
+        {
+          "route": null,
+          "parameter": "Absorption",
+          "multiplier": 1.5417956807240145,
+          "lower": 1.1600298696199223,
+          "upper": 2.9652371623807627
+        },
+        {
+          "route": null,
+          "parameter": "Clearance",
+          "multiplier": 0.9821154252464631,
+          "lower": 0.5308343998243247,
+          "upper": 1.530622417949148
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": 42.93769006715629,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": 0.01109022099922888,
+      "converged": true
+    },
+    "amplitude": 1.2127237033371794,
+    "depotAbsorption": 1.5417956807240145,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 60.142660782604565,
+    "later": 1150.433506882175
+  },
+  {
+    "index": 102,
+    "method": "Mcmc",
+    "parameters": "All",
+    "history": "Retrospective",
+    "calibrationStatus": "Personalized",
+    "calibration": {
+      "estimates": [
+        {
+          "route": null,
+          "parameter": "Amplitude",
+          "multiplier": 1.169393572534361,
+          "lower": 0.690970541275924,
+          "upper": 1.9595200496107663
+        },
+        {
+          "route": null,
+          "parameter": "Absorption",
+          "multiplier": 1.5885019247267298,
+          "lower": 1.103393594160474,
+          "upper": 2.6926124884087863
+        },
+        {
+          "route": null,
+          "parameter": "Clearance",
+          "multiplier": 0.9443904973378967,
+          "lower": 0.5738959311292108,
+          "upper": 1.6441485405706202
+        }
+      ],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": 0.31025,
+      "maximumRHat": 1.0070726258155205,
+      "driftPerYear": null,
+      "converged": true
+    },
+    "amplitude": 1.169393572534361,
+    "depotAbsorption": 1.5885019247267298,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 59.82529351582895,
+    "later": 1151.8897314625824
+  },
+  {
+    "index": 102,
+    "method": "Profile",
+    "parameters": "AmplitudeAbsorption",
+    "history": "Retrospective",
+    "calibrationStatus": "AmplitudeAndAbsorptionFitted",
+    "calibration": {
+      "estimates": [],
+      "fallbackReason": null,
+      "effectiveSamples": null,
+      "acceptanceRate": null,
+      "maximumRHat": null,
+      "driftPerYear": null,
+      "converged": null
+    },
+    "amplitude": 1.250000002718303,
+    "depotAbsorption": 1.5000000080019005,
+    "time": "2026-01-01T13:00:00+00:00",
+    "laterAt": "2026-01-02T19:00:00+00:00",
+    "first": 60.33030661626371,
+    "later": 1155.1559026945783
+  }
+]

@@ -330,3 +330,23 @@ func directDeviceHistory(_ patch: Bool) async throws {
   #expect(s.medicationLogs(profileId: id, containing: "EV").count == 1)
   #expect(s.medicationLogs(profileId: id, containing: "E2").isEmpty)
 }
+
+@Test(arguments: DataFormat.allCases) func calibrationSettingsRoundTrip(_ format: DataFormat) throws {
+  var source = try completeDataset()
+  var preference = source.estimationPreferences[0]
+  preference.markerId = source.labMarkers[0].id
+  preference.calibrationMethodId = "Mcmc"
+  preference.settings += [
+    .init(name: "Parameters", textValue: "AmplitudeClearance"),
+    .init(name: "History", textValue: "Forward"),
+    .init(name: "Routes", textValue: "Independent"),
+    .init(name: "Fallback", textValue: "Population"),
+    .init(name: "Mcmc.Seed", decimalValue: 0),
+    .init(name: "Mcmc.ProposalSd", decimalValue: 0.125),
+    .init(name: "CpaInteraction.ApplyCpaInhibitionToEstradiol", booleanValue: false),
+    .init(name: "CpaInteraction.HalfMaxNgPerMl", decimalValue: 50, unit: "ng/mL"),
+  ]
+  source.estimationPreferences[0] = preference
+  let encoded = try HrtDbData.export(source, format: format)
+  #expect(try HrtDbData.decode(encoded, format: format) == source)
+}

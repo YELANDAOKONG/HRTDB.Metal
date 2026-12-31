@@ -114,6 +114,10 @@ For sublingual doses, a matching `DoseEstimationInput` named `FastFraction` take
 
 Historical replay depends on the record versions available at the cutoff. The database cannot automatically reconstruct overwritten versions. Do not use this model to determine medication doses. See [REFERENCES.md](REFERENCES.md) for parameter and labeling sources.
 
+### Calibration 2.0.0
+
+Calibration defaults to disabled. Select a method independently of the population model. [Configuration and diagnostics](Documents/Calibration.md) covers the profile solver, MIPD, Hybrid MIPD, EKF, OU-Kalman, Full Bayes and MCMC. The [parity fixtures](Tests/HRTDBEstimationTests/Fixtures/CalibrationParity.json) compare Swift against .NET commit `227d4db` for two synthetic histories.
+
 ### Saved preferences and custom estimators
 
 Use one active `EstimationPreference` per profile and target. Pass the selected `PersonalPkModel` revision if the preference pins one. Omit the model argument for a population estimate. Both medication products and direct ingredient logs are supported.
@@ -125,7 +129,7 @@ let result = try HormoneEstimator.engine.run(preference, model: selectedRevision
 
 Register a dictionary of algorithm IDs and functions with `EstimationEngine` to define a family of estimators with your own input and output types. The engine validates the preference and selected revision before dispatch. Algorithms interpret their own typed settings. The [data protocol](Protocols/GeneralDataProtocol.md) supports exchanging an external configuration even on a client that cannot run it.
 
-The built-in engine uses the names of `EstimationTarget`, `EstimationModel` and `CalibrationMethod` cases as wire IDs (for example `CyproteroneAcetate`, `DualDepot` and `None`), plus a catalog ID such as `Oyama`. It rejects unknown settings, incorrect types and mismatched units. All built-in settings are decimal. Omitted units imply the units below.
+The built-in engine uses the names of `EstimationTarget`, `EstimationModel` and `CalibrationMethod` cases as wire IDs (for example `CyproteroneAcetate`, `DualDepot` and `None`), plus a catalog ID such as `Oyama`. It rejects unknown settings, incorrect types and mismatched units. Calibration choices use text, interaction switches use Boolean values, and numeric controls use decimals. The [protocol](Protocols/GeneralDataProtocol.md#built-in-calibration-200) lists all setting names and defaults. Omitted units imply the units below.
 
 | Scope | Setting | Unit |
 | --- | --- | --- |

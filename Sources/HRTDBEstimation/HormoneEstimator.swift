@@ -6,6 +6,7 @@ public struct DoseDiagnostic: Sendable {
 }
 public struct LabDiagnostic: Sendable {
   public let itemId: UUID, collectedAt: Instant?, disposition: LabDisposition, observed: Double?
+  public internal(set) var availableAt: Instant?
   public internal(set) var predicted: Double?
   public var residual: Double? {
     guard let predicted, let observed else { return nil }
@@ -18,8 +19,9 @@ public struct ConcentrationEstimate: Sendable {
 }
 public struct EstimationResult: Sendable {
   public var modelVersion: String { "1.7.0" }
-  public var calibrationVersion: String { "1.2.0" }
-  public let request: EstimationRequest, parameterSet: ParameterSetInfo
+  public var calibrationVersion: String { "2.0.0" }
+  public internal(set) var request: EstimationRequest
+  public let parameterSet: ParameterSetInfo
   public var unit: LabUnit {
     switch request.target {
     case .estradiol: .pgPerMl
@@ -33,6 +35,8 @@ public struct EstimationResult: Sendable {
     amplitudeAtBound = false
   public internal(set) var doseDiagnostics = [DoseDiagnostic](), labDiagnostics = [LabDiagnostic](),
     appliedParameters = [AppliedDoseParameters]()
+  var timeline: [FitSnapshot] = []
+  var population: [AppliedDoseParameters] = []
   let weights: WeightHistory
   var firstGap = Int64.max, plannedWear = Int64.max
   func volumeWeight(at time: Instant) -> Double {
@@ -53,7 +57,7 @@ public struct EstimationResult: Sendable {
   }
   public func at(_ time: Instant) -> ConcentrationEstimate {
     let partial = time.ticks >= firstGap
-    let x = amplitude * sum(time, 1)
+    let x = snapshot(at: time).predict(self, time)
     let baseline = request.target.isAntiandrogen ? 0 : request.baseline
     return .init(
       at: time, exogenous: x, total: partial ? nil : baseline.map { $0 + x },
@@ -95,6 +99,8 @@ public enum HormoneEstimator {
   public static func run(
     _ r: EstimationRequest, medicationLogs: [MedicationLog], labReports: [LabReport] = []
   ) throws -> EstimationResult {
+    try Task.checkCancellation()
+    try r.validateCalibration()
     let cutoff = r.asOf
     let wearCutoff = r.limitOpenPatchWearToCutoff ? cutoff : nil
     guard

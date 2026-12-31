@@ -50,7 +50,21 @@ extension EstimationResult {
     }
     let threshold =
       request.calibrationOptions.minimumDrugContribution ?? (request.target == .estradiol ? 1 : 5)
-    return diagnostic(sum(collected, 1) < threshold ? .insufficientDrugContribution : .used, value)
+    let signal = sum(collected, 1)
+    guard signal >= threshold else { return diagnostic(.insufficientDrugContribution, value) }
+    if request.calibrationOptions.routes == .isolated,
+      !doseRoutes.contains(where: {
+        contribution(collected, $0) >= request.calibrationOptions.isolationFraction * signal
+      })
+    {
+      return diagnostic(.mixedRouteExposure, value)
+    }
+    var result = diagnostic(.used, value)
+    result.availableAt = [
+      issued, report.createdAt, report.updatedAt, item.createdAt, item.updatedAt,
+      item.reviewedAt ?? issued,
+    ].max()
+    return result
   }
   mutating func calibrate(_ reports: [LabReport]) throws {
     var ids = Set<UUID>()
@@ -67,14 +81,38 @@ extension EstimationResult {
       )
     }
     guard request.calibration != .none else { return }
-    let samples = labDiagnostics.filter { $0.disposition == .used }
-    guard !samples.isEmpty else {
-      calibrationStatus = .noInformativeSamples
-      if request.calibration == .amplitudeAndAbsorption {
-        absorptionEvidence = .noInformativeSamples
-      }
-      return
+    let used = labDiagnostics.filter { $0.disposition == .used }
+    let options = request.calibrationOptions
+    let forward = options.history == .forward && !used.isEmpty
+    let dates = forward ? Set(used.compactMap { $0.availableAt?.ticks }).sorted() : [0]
+    let m = options.mcmc
+    if request.calibration == .mcmc && 2 * dates.count * (1 + m.warmup + m.draws) > m.maxEvaluations
+    {
+      throw HRTError.invalidRequest
     }
+    for date in dates {
+      try Task.checkCancellation()
+      let samples = forward ? used.filter { $0.availableAt!.ticks <= date } : used
+      var fit = try fitSamples(samples)
+      fit.from = date
+      timeline.append(fit)
+    }
+    let final = timeline.last!
+    calibrationStatus = final.status
+    absorptionEvidence = final.evidence
+    independentSampleClusters = final.clusters
+    amplitudeAtBound = final.bound
+    amplitude = final.routes == [nil] ? exp(final.state[0]) : 1
+    depotAbsorption = final.routes == [nil] ? exp(final.state[1]) : 1
+    population = appliedParameters
+    appliedParameters = final.applied(population)
+    for i in labDiagnostics.indices where labDiagnostics[i].disposition == .used {
+      let prediction = at(labDiagnostics[i].collectedAt!).total
+      labDiagnostics[i].predicted = prediction
+    }
+  }
+
+  private func fitSamples(_ samples: [LabDiagnostic]) throws -> FitSnapshot {
     let options = request.calibrationOptions
     var weights = [Double]()
     var clusters = 0
@@ -88,25 +126,32 @@ extension EstimationResult {
       weights += Array(repeating: 1 / Double(end - start), count: end - start)
       clusters += 1
     }
-    independentSampleClusters = clusters
-    let solver = CalibrationSolver(curve: self, samples: samples, weights: weights)
-    let fit = solver.fit()
-    amplitude = exp(fit.amplitude)
-    depotAbsorption = exp(fit.rate)
-    amplitudeAtBound = abs(fit.amplitude) >= log(options.maximumAmplitudeFold) - 1e-6
-    absorptionEvidence = fit.evidence
-    calibrationStatus =
-      fit.evidence == .identified
-      ? .amplitudeAndAbsorptionFitted
-      : fit.evidence == .notRequested ? .amplitudeFitted : .absorptionNotIdentifiable
-    for i in appliedParameters.indices where appliedParameters[i].parameters.route.depot {
-      appliedParameters[i].parameters.fastRate *= depotAbsorption
-      appliedParameters[i].parameters.slowRate *= depotAbsorption
+    if !request.profileSolver {
+      return try FitProblem(self, samples, weights, clusters, options.parameters).solve()
     }
-    for i in labDiagnostics.indices where labDiagnostics[i].disposition == .used {
-      let prediction = at(labDiagnostics[i].collectedAt!).total
-      labDiagnostics[i].predicted = prediction
+    var snapshot = FitSnapshot()
+    snapshot.clusters = clusters
+    if samples.isEmpty {
+      snapshot.status = .noInformativeSamples
+      if request.fitAbsorption { snapshot.evidence = .noInformativeSamples }
+    } else {
+      var curve = self
+      curve.independentSampleClusters = clusters
+      let fit = CalibrationSolver(curve: curve, samples: samples, weights: weights).fit()
+      snapshot.state = [fit.amplitude, fit.rate, 0, 0]
+      snapshot.bound = abs(fit.amplitude) >= log(options.maximumAmplitudeFold) - 1e-6
+      snapshot.evidence = fit.evidence
+      snapshot.status =
+        fit.evidence == .identified
+        ? .amplitudeAndAbsorptionFitted
+        : fit.evidence == .notRequested ? .amplitudeFitted : .absorptionNotIdentifiable
     }
+    if snapshot.status == .noInformativeSamples || snapshot.status == .absorptionNotIdentifiable {
+      if options.fallback == .reject { throw HRTError.invalidRequest }
+      if options.fallback == .population { snapshot.state = [0, 0, 0, 0] }
+      snapshot.summary.fallbackReason = snapshot.status.rawValue
+    }
+    return snapshot
   }
 }
 
@@ -154,7 +199,7 @@ private struct CalibrationSolver {
   }
   func fit() -> (amplitude: Double, rate: Double, evidence: AbsorptionDiagnostic) {
     let base = profile(0).amplitude
-    guard curve.request.calibration == .amplitudeAndAbsorption else {
+    guard curve.request.fitAbsorption else {
       return (base, 0, .notRequested)
     }
     guard curve.independentSampleClusters >= options.minimumAbsorptionClusters else {

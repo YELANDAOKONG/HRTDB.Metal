@@ -6,4 +6,6 @@ public enum CalibrationStatus: String, Sendable, Codable {
   case amplitudeFitted = "AmplitudeFitted"
   case absorptionNotIdentifiable = "AbsorptionNotIdentifiable"
   case amplitudeAndAbsorptionFitted = "AmplitudeAndAbsorptionFitted"
+  case personalized = "Personalized"
+  case degraded = "Degraded"
 }

@@ -273,3 +273,131 @@ struct EstimationTests {
     }
   }
 }
+
+// .NET 227d4db, reusing the T and E2 histories from Cases.json.
+private struct CalibrationReference: Decodable {
+  struct Estimate: Decodable {
+    let parameter: String, multiplier: Double, lower: Double?, upper: Double?
+  }
+  struct Summary: Decodable {
+    let estimates: [Estimate], effectiveSamples: Double?, acceptanceRate: Double?
+    let maximumRHat: Double?, driftPerYear: Double?, converged: Bool?
+  }
+  let index: Int, method: CalibrationMethod, parameters: FitParameters, history: CalibrationHistory
+  let calibrationStatus: CalibrationStatus, calibration: Summary
+  let amplitude: Double, depotAbsorption: Double, time: Instant, laterAt: Instant, first: Double,
+    later: Double
+}
+
+extension EstimationTests {
+  @Test func calibrationParity() throws {
+    let url = try #require(
+      Bundle.module.url(forResource: "CalibrationParity", withExtension: "json"))
+    let cases = try JSONDecoder().decode([CalibrationReference].self, from: Data(contentsOf: url))
+    #expect(cases.count == 14)
+    for v in cases {
+      let input = try Vector.cases.get()[v.index].input
+      var request = input.request.value
+      request.calibration = v.method
+      request.calibrationOptions.parameters = v.parameters
+      request.calibrationOptions.history = v.history
+      let actual = try HormoneEstimator.run(
+        request, medicationLogs: input.logs, labReports: input.reports)
+      let label = Comment(rawValue: "\(v.method) case \(v.index)")
+      #expect(actual.calibrationStatus == v.calibrationStatus, label)
+      #expect(close(actual.amplitude, v.amplitude), label)
+      #expect(close(actual.depotAbsorption, v.depotAbsorption), label)
+      #expect(close(actual.at(v.time).exogenous, v.first), label)
+      #expect(close(actual.at(v.laterAt).exogenous, v.later), label)
+      let summary = actual.calibration
+      #expect(summary.converged == v.calibration.converged, label)
+      #expect(close(summary.effectiveSamples, v.calibration.effectiveSamples), label)
+      #expect(close(summary.maximumRHat, v.calibration.maximumRHat), label)
+      #expect(close(summary.acceptanceRate, v.calibration.acceptanceRate), label)
+      #expect(close(summary.driftPerYear, v.calibration.driftPerYear), label)
+      #expect(summary.estimates.count == v.calibration.estimates.count, label)
+      for (x, y) in zip(summary.estimates, v.calibration.estimates) {
+        #expect(x.parameter == y.parameter, label)
+        #expect(close(x.multiplier, y.multiplier), label)
+        #expect(close(x.lower, y.lower), label)
+        #expect(close(x.upper, y.upper), label)
+      }
+    }
+  }
+}
+
+extension EstimationTests {
+  @Test func portableCalibrationAndPairedInteraction() throws {
+    let input = try Vector.cases.get()[102].input
+    var request = input.request.value
+    let preference = EstimationPreference(
+      profileId: request.profileId, targetId: "Estradiol", algorithmId: "DualDepot",
+      parameterSetId: "HRTDB",
+      markerId: request.labMarkerId, calibrationMethodId: "Mipd",
+      settings: [
+        .init(name: "Baseline", decimalValue: 20, unit: "pg/mL"),
+        .init(name: "Parameters", textValue: "AmplitudeClearance"),
+        .init(name: "Mipd.Iterations", decimalValue: 40),
+        .init(name: "CpaInteraction.ApplyEstradiolAmplitudeToCpa", booleanValue: true),
+        .init(name: "CpaInteraction.ApplyCpaInhibitionToEstradiol", booleanValue: true),
+        .init(name: "CpaInteraction.HalfMaxNgPerMl", decimalValue: 25, unit: "ng/mL"),
+      ])
+    let e2 = try HormoneEstimator.engine.run(
+      preference,
+      input: .init(
+        asOf: request.asOf, bodyWeightKg: 70, medicationLogs: input.logs, labReports: input.reports)
+    )
+    #expect(e2.request.calibrationOptions.mipd.iterations == 40)
+    #expect(e2.calibration.estimates.count == 2)
+    let start = try Instant("2026-01-01T09:00:00Z")
+    var dose = try MedicationLog(
+      createdAt: start, updatedAt: start, profileId: request.profileId,
+      date: LocalDate("2026-01-01"), time: LocalTime("09:00:00.0000000"), route: .oral)
+    try dose.captureDirectDose([.init(name: "CPA", code: "CPA", massMg: 10)])
+    request.target = .cyproteroneAcetate
+    request.labMarkerId = nil
+    request.calibration = .none
+    request.baseline = nil
+    let cpa = try HormoneEstimator.run(request, medicationLogs: [dose])
+    let time = try Instant("2026-01-01T13:00:00Z")
+    let pair = try e2.withCpa(cpa, at: time)
+    let adjusted = cpa.at(time).exogenous * e2.amplitude
+    #expect(adjusted > 0)
+    #expect(close(pair.cpa.total, adjusted))
+    #expect(
+      close(
+        pair.estradiol.total, 20 + e2.at(time).exogenous / (1 - 0.2 * adjusted / (25 + adjusted))))
+    let off = try e2.withCpa(cpa, at: time, options: .init())
+    #expect(off.estradiol.total == e2.at(time).total)
+  }
+
+  @Test func mixedRoutesAndEvidencePolicy() throws {
+    let input = try Vector.cases.get()[102].input
+    var request = input.request.value
+    request.calibration = .mipd
+    request.calibrationOptions.routes = .isolated
+    request.calibrationOptions.isolationFraction = 1
+    let start = try Instant("2026-01-01T09:00:00Z")
+    var dose = try MedicationLog(
+      createdAt: start, updatedAt: start, profileId: request.profileId,
+      date: LocalDate("2026-01-01"), time: LocalTime("09:00:00.0000000"), route: .oral)
+    try dose.captureDirectDose([.init(name: "E2", code: "E2", massMg: 2)])
+    let logs = input.logs + [dose]
+    let isolated = try HormoneEstimator.run(
+      request, medicationLogs: logs, labReports: input.reports)
+    #expect(isolated.labDiagnostics.first?.disposition == .mixedRouteExposure)
+    request.calibrationOptions.routes = .independent
+    let joint = try HormoneEstimator.run(request, medicationLogs: logs, labReports: input.reports)
+    #expect(joint.calibration.estimates.count == 2)
+    #expect(joint.calibration.estimates.contains { $0.route == .oral })
+    request.calibrationOptions.fallback = .reject
+    #expect(throws: HRTError.invalidRequest) {
+      try HormoneEstimator.run(request, medicationLogs: logs)
+    }
+    request.calibration = .mcmc
+    request.calibrationOptions.mcmc.maxEvaluations = 128
+    #expect(throws: HRTError.invalidRequest) {
+      try HormoneEstimator.run(request, medicationLogs: logs, labReports: input.reports)
+    }
+  }
+}

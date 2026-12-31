@@ -6,12 +6,33 @@ public struct CalibrationOptions: Sendable {
     sampleClusterHours = 6.0
   public var minimumDrugContribution: Double?
   public var minimumAbsorptionClusters = 3
+  public var history: CalibrationHistory = .retrospective
+  public var routes: RouteStrategy = .shared
+  public var fallback: FitFallback = .amplitude
+  public var parameters: FitParameters = .amplitude
+  public var maximumClearanceFold: Double = 4
+  public var minimumClusters: Int = 3
+  public var isolationFraction: Double = 0.95
+  public var priorLogSd: Double = 0.5
+  public var credibleMass: Double = 0.95
+  public var mipd = MipdOptions()
+  public var hybridMipd = HybridMipdOptions()
+  public var ekf = EkfOptions()
+  public var ouKalman = OuKalmanOptions()
+  public var fullBayes = FullBayesOptions()
+  public var mcmc = McmcOptions()
   public init() {}
   var valid: Bool {
     (1.01...100).contains(maximumAmplitudeFold) && (1.01...20).contains(maximumAbsorptionFold)
       && (0.01...2).contains(logResidualScale) && (minimumDrugContribution ?? 1) > 0
       && (minimumDrugContribution ?? 1).isFinite && sampleClusterHours > 0
-      && sampleClusterHours.isFinite && minimumAbsorptionClusters >= 3
+      && sampleClusterHours * 36_000_000_000 >= 1
+      && sampleClusterHours * 36_000_000_000 < Double(Int64.max)
+      && (3...Int(Int32.max)).contains(minimumAbsorptionClusters)
+      && (1.01...20).contains(maximumClearanceFold) && (2...100).contains(minimumClusters)
+      && (0.51...1).contains(isolationFraction) && (0.001...5).contains(priorLogSd)
+      && (0.5...0.999).contains(credibleMass) && mipd.valid && hybridMipd.valid && ekf.valid
+      && ouKalman.valid && fullBayes.valid && mcmc.valid
   }
 }
 public struct RouteAdjustment: Sendable {
@@ -57,13 +78,14 @@ public struct EstimationRequest: Sendable {
   public var shbgNmolPerL: Double?, albuminGPerDl: Double?
   public var weightHistory: [BodyMeasurementRecord] = []
   public var routeAdjustments: [RouteAdjustment] = []
+  public var cpaInteraction = CpaInteractionOptions()
   public var calibrationOptions = CalibrationOptions()
   /// Limit delivery to `asOf` for patches with no known removal or planned duration.
   public var limitOpenPatchWearToCutoff = false
   public init(
     profileId: UUID, target: EstimationTarget, asOf: Instant, bodyWeightKg: Double,
     model: EstimationModel,
-    calibration: CalibrationMethod, labMarkerId: UUID? = nil, baseline: Double? = nil,
+    calibration: CalibrationMethod = .none, labMarkerId: UUID? = nil, baseline: Double? = nil,
     parameterSetId: String = "HRTDB"
   ) {
     self.profileId = profileId
