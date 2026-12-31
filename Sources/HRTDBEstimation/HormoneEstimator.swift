@@ -347,7 +347,12 @@ public enum HormoneEstimator {
             }
             let allowed: [BodyRegion] =
               [.arm, .upperArm] + (r.target == .estradiol ? [.thigh, .abdomen] : [.shoulder])
-            if let site = row.administration.site?.region, !allowed.contains(site) {
+            let oyamaScrotal = set.info.id == "Oyama" && key == "E2"
+              && row.administration.site?.region == .scrotum
+            if oyamaScrotal {
+              // Oyama's e2_gel_scrotal is 0.25 versus 0.05 for arm and thigh.
+              topicalExposure = 5
+            } else if let site = row.administration.site?.region, !allowed.contains(site) {
               warn(.unrecognizedApplicationSite)
             }
             guard let site = row.administration.site?.region,
@@ -425,7 +430,7 @@ public enum HormoneEstimator {
             wearCutoff: wearCutoff,
             implantInputMgPerHour: implantInput, implantReleaseHours: implantReleaseHours,
             gel: gel,
-            adjustment: adj, topicalExposure: gel == nil ? 1 : topicalExposure))
+            adjustment: adj, topicalExposure: topicalExposure))
       }
     }
     try result.calibrate(labReports)

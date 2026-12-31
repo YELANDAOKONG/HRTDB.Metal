@@ -289,6 +289,21 @@ extension OyamaTests {
     #expect(throws: HRTError.invalidRequest) { try fraction() }
   }
 
+  @Test func oyamaGelSite() throws {
+    var log = try dose("E2", 1.5)
+    log.route = .transdermalGel
+    var r = try request(.estradiol)
+    r.parameterSetId = "Oyama"
+    log.administration.site = .init(region: .thigh)
+    let thigh = try HormoneEstimator.run(r, medicationLogs: [log])
+    log.administration.site = .init(region: .scrotum)
+    let scrotal = try HormoneEstimator.run(r, medicationLogs: [log])
+    let t = try Instant("2026-01-02T09:00:00Z")
+    #expect(thigh.at(t).exogenous > 0)
+    #expect(abs(scrotal.at(t).exogenous - 5 * thigh.at(t).exogenous) < 1e-8)
+    #expect(!scrotal.doseDiagnostics.contains { $0.issue == .unrecognizedApplicationSite })
+  }
+
   @Test(arguments: ["Transmtf", "Kira"]) func topicalExposure(_ set: String) throws {
     let med = Medication(
       profileId: profile, genericName: "Estradiol", brandName: "Divigel", substanceCode: "E2",
