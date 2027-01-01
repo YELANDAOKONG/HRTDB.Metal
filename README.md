@@ -53,7 +53,7 @@ func createExample() async throws -> DataSnapshot {
 
 - `HrtDbContext()` creates an in-memory store. For encrypted storage use `EncryptedDatabase.open(url:credentials:)`. Use `try HrtDbContext(plaintextURL: fileURL)` only for intentionally unencrypted data.
 - Share one actor instance per database. Call `try await db.read()` to get a snapshot and revision ID. Make edits inside `try await db.transaction(expecting: revision.id) { ... }`. When the closure returns, the context captures dose snapshots, updates tracking timestamps, and validates relationships. If it throws `HRTError.conflict`, read the latest revision before deciding how to merge changes.
-- SwiftData stores each root record as a payload that includes its children. Reads and writes load the full dataset and validate relationships, which suits personal databases. Revision checks cover callers sharing the same actor. Apps with multiple writer processes must coordinate writes themselves. Encryption protects record payloads and the manifest. Record types, UUIDs, counts, and payload lengths remain visible in the database.
+- Both products use the same SwiftData schema with 18 root models, ordered child relationships and separate attachment bodies. Root UUIDs are unique within each table. Snapshot transactions validate the full dataset, including business uniqueness constraints, and write changed roots with their owned children. Revision checks cover callers sharing the same actor. Apps with multiple writer processes must coordinate writes themselves.
 - `LocalDate` stores a calendar date. `LocalTime` stores a UTC time of day with seven fractional digits. `Instant` preserves 100 ns precision. Pass `nil` for an unknown time. Converting to a Foundation `Date` via `Instant.date` may lose precision in the last digit.
 - `MedicationCatalog` defines 44 ingredients. `BuiltInLabMarkers.entries` contains 29 lab markers. Each medication preset creates a new record. Product codes, inventory lot numbers, and record IDs are independent. Corrections to historical doses preserve the original formulation and conversion factors. Creating a lot leaves the stock level intact. Use `InventoryLot.record` to record inventory transactions.
 - Call `snapshot.medications(profileId: id, containing: "EV")` for current products or `snapshot.medicationLogs(profileId: id, containing: "EV")` for captured doses. Both searches include archived records and run on the decrypted snapshot. Later product edits leave historical ingredient matches intact.
@@ -77,9 +77,25 @@ func loadRecords(url: URL, deviceKey: SymmetricKey) async throws -> DataSnapshot
 }
 ```
 
-Use a random key of at least 256 bits retained by your app, for example in Keychain. For password access pass `.password(password)` with a nonempty string. The store uses a fresh 16-byte salt with HKDF-SHA512 for keys or Argon2id for UTF-8 passwords. The credential type is fixed at creation. Opening verifies the encrypted manifest and all records, including the manifest of an empty database. Keep one actor per file for the session. Closing releases the derived keys and leaves snapshots already returned to callers intact.
+Use a random key of at least 256 bits retained by your app, for example in Keychain. For password access pass `.password(password)` with a nonempty string. The store uses a fresh 16-byte salt with HKDF-SHA512 for keys or Argon2id for UTF-8 passwords. The credential type is fixed at creation. Opening verifies the manifest, non-attachment records and attachment metadata. Attachment bodies are verified when read. Keep one actor per file for the session. Closing releases the derived keys and leaves snapshots already returned to callers intact.
 
-Each root payload and the manifest use Twofish-XTS followed by AES-XTS in units of up to 1 MiB. An address-specific HMAC-SHA512 authenticates the ordered tweaks and ciphertext before decryption. The manifest binds the record list and payload digests. The format version, credential type, salt and record addresses are visible. Restoring an entire older database cannot be detected without external state.
+The encryption product protects individual fields and the manifest with Twofish-XTS followed by AES-XTS in units of up to 1 MiB. HMAC-SHA512 binds each field to its root type, UUID and field path, including positions in owned collections. The encrypted manifest authenticates record digests, order and query projections. The format, credential type, salt, UUIDs, relationships, medication log dates, positions, sizes, counts and equality of indexed tokens within a scope are visible. Restoring an entire older database cannot be detected without external state. Use a fresh file for this schema.
+
+## Query and update individual records
+
+Both database actors support these operations. The date range includes both endpoints and results follow snapshot order.
+
+```swift
+let revision = try await db.revisionID()
+let logs = try await db.medicationLogs(profileId: profileId, from: start, through: end)
+if let log = logs.first {
+    _ = try await db.updateMedicationLogNotes(id: log.id, notes: notes, expecting: revision)
+}
+```
+
+- The notes update checks the revision, updates the notes and timestamp, and commits the new manifest atomically. Use a snapshot transaction for edits that affect other records.
+- Use `labMarker(profileId:code:)` with a nil profile for a built-in marker, or `symptomDefinition(profileId:name:)` for a profile's definition. The `medicationLog` and `labReport` lookups take `profileId`, `sourceApp` and `externalId`. Encrypted stores use keyed blind indexes for these exact matches.
+- Call `attachmentMetadata()` to list files and `attachment(id:)` to fetch one body. Selective queries authenticate the manifest and matching records. Full snapshot reads and transactions load all attachment contents.
 
 ## Schedule and record doses
 

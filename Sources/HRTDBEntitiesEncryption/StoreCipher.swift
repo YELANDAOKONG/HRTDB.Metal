@@ -13,7 +13,7 @@ struct StoreCipher: RecordProtection {
 
   init(_ credentials: DataEncryptionCredentials, manifest: Data?) throws {
     var prefix = Data("HRTDB.SwiftData".utf8)
-    prefix.append(1)
+    prefix.append(2)
     switch credentials {
     case .password: prefix.append(1)
     case .key: prefix.append(2)
@@ -42,6 +42,12 @@ struct StoreCipher: RecordProtection {
       root, outputLength: StorageEncryption.keyLength, info: Data("HRTDB SwiftData XTS".utf8))
     authentication = try EntropyKeyDerivation.deriveKey(
       root, outputLength: 64, info: Data("HRTDB SwiftData MAC".utf8))
+  }
+
+  func blindIndex(_ data: Data, scope: String) throws -> Data {
+    let key = try EntropyKeyDerivation.deriveKey(
+      authentication, outputLength: 64, salt: header, info: Data("index/\(scope)".utf8))
+    return MessageAuthentication.computeTag(data, key: key)
   }
 
   func transform(_ data: Data, address: String, seal: Bool) throws -> Data {

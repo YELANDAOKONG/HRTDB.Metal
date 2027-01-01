@@ -69,7 +69,8 @@ func completeDataset() throws -> DataSnapshot {
   let journal = JournalRecord(profileId: profile, date: day, moodScore: 0.75, content: "Sample")
   data.journalRecords = [journal]
   data.milestones = [
-    Milestone(archivedAt: instant, profileId: profile, name: "  Name change  ", date: day, notes: "Sample"),
+    Milestone(
+      archivedAt: instant, profileId: profile, name: "  Name change  ", date: day, notes: "Sample"),
     Milestone(profileId: profile, name: "Planned milestone", date: try LocalDate("2030-02-03")),
   ]
   data.medicalEvents = [
@@ -127,7 +128,9 @@ func completeDataset() throws -> DataSnapshot {
   #expect(throws: HRTError.invalidReference) { try HrtDbData.export(snapshot) }
   snapshot.milestones = [Milestone(profileId: UUID(), name: milestone.name, date: milestone.date)]
   #expect(throws: HRTError.invalidReference) { try HrtDbData.export(snapshot) }
-  snapshot.milestones = [Milestone(profileId: milestone.profileId, name: " \t", date: milestone.date)]
+  snapshot.milestones = [
+    Milestone(profileId: milestone.profileId, name: " \t", date: milestone.date)
+  ]
   #expect(throws: HRTError.invalidDocument) { try HrtDbData.export(snapshot) }
 }
 
@@ -335,7 +338,8 @@ func directDeviceHistory(_ patch: Bool) async throws {
   #expect(s.medicationLogs(profileId: id, containing: "E2").isEmpty)
 }
 
-@Test(arguments: DataFormat.allCases) func calibrationSettingsRoundTrip(_ format: DataFormat) throws {
+@Test(arguments: DataFormat.allCases) func calibrationSettingsRoundTrip(_ format: DataFormat) throws
+{
   var source = try completeDataset()
   var preference = source.estimationPreferences[0]
   preference.markerId = source.labMarkers[0].id
@@ -353,4 +357,68 @@ func directDeviceHistory(_ patch: Bool) async throws {
   source.estimationPreferences[0] = preference
   let encoded = try HrtDbData.export(source, format: format)
   #expect(try HrtDbData.decode(encoded, format: format) == source)
+}
+
+@Test func encryptedRelationalQueries() async throws {
+  let dir = URL.temporaryDirectory.appending(path: UUID().uuidString)
+  try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+  defer { try? FileManager.default.removeItem(at: dir) }
+  let file = dir.appending(path: "queries.store")
+  let key = DataEncryptionCredentials.key(.init(size: .bits256))
+  let db = try await EncryptedDatabase.open(url: file, credentials: key)
+  let saved = try await db.transaction {
+    $0 = try completeDataset()
+    $0.medicationLogs[0].sourceApp = "source"
+    $0.medicationLogs[0].externalId = "log"
+    $0.labReports[0].sourceApp = "source"
+    $0.labReports[0].externalId = "report"
+    $0.attachments[0].content = Data(repeating: 42, count: 1_048_577)
+  }
+  let s = saved.snapshot
+  let log = s.medicationLogs[0]
+  let profile = log.profileId
+  let day = log.date
+  #expect(try await db.medicationLogs(profileId: profile, from: day, through: day) == [log])
+  #expect(try await db.medicationLogs(profileId: UUID(), from: day, through: day).isEmpty)
+  #expect(
+    try await db.medicationLog(profileId: profile, sourceApp: "source", externalId: "log") == log)
+  #expect(
+    try await db.labReport(profileId: profile, sourceApp: "source", externalId: "report")
+      == s.labReports[0])
+  #expect(try await db.labMarker(profileId: nil, code: s.labMarkers[0].code) == s.labMarkers[0])
+  #expect(
+    try await db.symptomDefinition(profileId: profile, name: s.symptomDefinitions[0].name)
+      == s.symptomDefinitions[0])
+  let metadata = try await db.attachmentMetadata()
+  #expect(metadata.first?.byteCount == 1_048_577)
+  #expect(metadata.first?.fileName == s.attachments[0].fileName)
+  #expect(try await db.attachment(id: s.attachments[0].id) == s.attachments[0])
+  let revision = try await db.updateMedicationLogNotes(
+    id: log.id, notes: "New", expecting: saved.id)
+  #expect(try await db.revisionID() == revision)
+  await #expect(throws: HRTError.conflict) {
+    try await db.updateMedicationLogNotes(id: log.id, notes: nil, expecting: saved.id)
+  }
+  await db.close()
+  let reopened = try await EncryptedDatabase.open(url: file, credentials: key)
+  let loaded = try await reopened.read()
+  #expect(loaded.snapshot.medicationLogs[0].notes == "New")
+  #expect(loaded.snapshot.medicationLogs[0].updatedAt > log.updatedAt)
+  #expect(loaded.snapshot.attachments == s.attachments)
+  try await reopened.replace(with: DataSnapshot(), expecting: revision)
+  #expect(try await reopened.read().snapshot == DataSnapshot())
+}
+
+@Test func plaintextRelationalQueries() async throws {
+  let db = try HrtDbContext()
+  let saved = try await db.transaction { $0 = try sample() }
+  let log = saved.snapshot.medicationLogs[0]
+  #expect(
+    try await db.medicationLogs(profileId: log.profileId, from: log.date, through: log.date) == [
+      log
+    ])
+  #expect(try await db.attachment(id: UUID()) == nil)
+  let revision = try await db.updateMedicationLogNotes(
+    id: log.id, notes: "Edited", expecting: saved.id)
+  #expect(try await db.read().id == revision)
 }

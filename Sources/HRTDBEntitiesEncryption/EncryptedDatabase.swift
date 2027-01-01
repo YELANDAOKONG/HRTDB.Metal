@@ -14,7 +14,7 @@ public actor EncryptedDatabase {
     store = try RecordStore(url: url) { try StoreCipher(credentials, manifest: $0) }
   }
 
-  /// Creates a new store or authenticates the existing manifest and records.
+  /// Creates a new store or authenticates records and metadata. Attachment bodies are verified on demand.
   public static func open(url: URL, credentials: DataEncryptionCredentials) async throws
     -> EncryptedDatabase
   {
@@ -49,5 +49,50 @@ public actor EncryptedDatabase {
     throws -> DatabaseRevision
   {
     try unlocked().replace(with: snapshot, expecting: revision)
+  }
+}
+
+extension EncryptedDatabase {
+  public func revisionID() throws -> UUID {
+    try unlocked().revisionID()
+  }
+
+  public func medicationLogs(profileId: UUID, from: LocalDate, through: LocalDate) throws
+    -> [MedicationLog]
+  {
+    try unlocked().medicationLogs(profileId: profileId, from: from, through: through)
+  }
+
+  public func attachmentMetadata() throws -> [AttachmentMetadata] {
+    try unlocked().attachmentMetadata()
+  }
+
+  public func attachment(id: UUID) throws -> Attachment? {
+    try unlocked().attachment(id: id)
+  }
+
+  public func labMarker(profileId: UUID?, code: String) throws -> LabMarker? {
+    try unlocked().labMarker(profileId: profileId, code: code)
+  }
+
+  public func symptomDefinition(profileId: UUID, name: String) throws -> SymptomDefinition? {
+    try unlocked().symptomDefinition(profileId: profileId, name: name)
+  }
+
+  public func medicationLog(profileId: UUID, sourceApp: String, externalId: String) throws
+    -> MedicationLog?
+  {
+    try unlocked().medicationLog(profileId: profileId, sourceApp: sourceApp, externalId: externalId)
+  }
+
+  public func labReport(profileId: UUID, sourceApp: String, externalId: String) throws -> LabReport?
+  {
+    try unlocked().labReport(profileId: profileId, sourceApp: sourceApp, externalId: externalId)
+  }
+
+  public func updateMedicationLogNotes(id: UUID, notes: String?, expecting revision: UUID) throws
+    -> UUID
+  {
+    try unlocked().updateMedicationLogNotes(id: id, notes: notes, expecting: revision)
   }
 }

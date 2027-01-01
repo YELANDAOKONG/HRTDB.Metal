@@ -3,10 +3,11 @@ import Foundation
 import HRTDBCryptography
 import HRTDBData
 import HRTDBDomain
-@testable import HRTDBEntities
-@testable import HRTDBEntitiesEncryption
 import SwiftData
 import Testing
+
+@testable import HRTDBEntities
+@testable import HRTDBEntitiesEncryption
 
 struct EncryptedDatabaseTests {
   private func withFile(_ body: (URL) async throws -> Void) async throws {
@@ -48,7 +49,8 @@ struct EncryptedDatabaseTests {
       let initial = try await db.read()
       await db.close()
       await #expect(throws: EncryptedDatabase.StoreError.incompatibleStore) {
-        try await EncryptedDatabase.open(url: url, credentials: .key(.init(data: Data(password.utf8))))
+        try await EncryptedDatabase.open(
+          url: url, credentials: .key(.init(data: Data(password.utf8))))
       }
       await #expect(throws: ProtectionError.authenticationFailed) {
         try await EncryptedDatabase.open(url: url, credentials: .password("wrong"))
@@ -82,14 +84,15 @@ struct EncryptedDatabaseTests {
       try await db.transaction { $0.profiles.append(Profile(displayName: "Private name")) }
       await db.close()
       let container = try ModelContainer(
-        for: StoredRecord.self, configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+        for: Schema(StoreSchema.types),
+        configurations: [ModelConfiguration(url: url, cloudKitDatabase: .none)])
       let context = ModelContext(container)
-      let rows = try context.fetch(FetchDescriptor<StoredRecord>())
-      let row = try #require(rows.first { $0.address.hasPrefix("Profile:") })
-      #expect(row.payload.range(of: Data("Private name".utf8)) == nil)
-      var bytes = row.payload
+      let rows = try context.fetch(FetchDescriptor<ProfileRow>())
+      let row = try #require(rows.first)
+      #expect(row.valueDisplayName.range(of: Data("Private name".utf8)) == nil)
+      var bytes = row.valueDisplayName
       bytes[0] ^= 1
-      row.payload = bytes
+      row.valueDisplayName = bytes
       try context.save()
       await #expect(throws: ProtectionError.authenticationFailed) {
         try await EncryptedDatabase.open(url: url, credentials: .key(key))
@@ -101,7 +104,7 @@ struct EncryptedDatabaseTests {
     let key = SymmetricKey(size: .bits256)
     let cipher = try StoreCipher(.key(key), manifest: nil)
     let other = try StoreCipher(.key(key), manifest: nil)
-    for length in [0, 1, 15, 16, 17, 1048575, 1048576, 1048577] {
+    for length in [0, 1, 15, 16, 17, 1_048_575, 1_048_576, 1_048_577] {
       let data = Data(repeating: 42, count: length)
       let sealed = try cipher.transform(data, address: "A", seal: true)
       #expect(try cipher.transform(sealed, address: "A", seal: false) == data)
@@ -114,6 +117,71 @@ struct EncryptedDatabaseTests {
       #expect(throws: ProtectionError.authenticationFailed) {
         try cipher.transform(sealed.dropLast(), address: "A", seal: false)
       }
+    }
+  }
+}
+
+extension EncryptedDatabaseTests {
+  @Test func authenticatesAttachmentWhenRequested() async throws {
+    try await withFile { url in
+      let credentials = DataEncryptionCredentials.key(.init(size: .bits256))
+      let db = try await EncryptedDatabase.open(url: url, credentials: credentials)
+      let saved = try await db.transaction {
+        let profile = Profile()
+        let journal = JournalRecord(profileId: profile.id, date: try LocalDate("2025-01-01"))
+        $0.profiles = [profile]
+        $0.journalRecords = [journal]
+        $0.attachments = [
+          Attachment(
+            journalRecordId: journal.id, fileName: "note", contentType: "text/plain",
+            content: Data("Private".utf8))
+        ]
+      }
+      await db.close()
+      let container = try ModelContainer(
+        for: Schema(StoreSchema.types),
+        configurations: [ModelConfiguration(url: url, cloudKitDatabase: .none)])
+      let context = ModelContext(container)
+      let bodies = try context.fetch(FetchDescriptor<AttachmentBody>())
+      let body = try #require(bodies.first)
+      var bytes = body.bytes
+      bytes[0] ^= 1
+      body.bytes = bytes
+      try context.save()
+      let reopened = try await EncryptedDatabase.open(url: url, credentials: credentials)
+      #expect(try await reopened.attachmentMetadata().first?.fileName == "note")
+      await #expect(throws: ProtectionError.authenticationFailed) {
+        try await reopened.attachment(id: saved.snapshot.attachments[0].id)
+      }
+    }
+  }
+
+  @Test func authenticatesFieldAndOwner() async throws {
+    try await withFile { url in
+      let credentials = DataEncryptionCredentials.key(.init(size: .bits256))
+      let db = try await EncryptedDatabase.open(url: url, credentials: credentials)
+      try await db.transaction {
+        $0.profiles = [Profile(displayName: "One", notes: "A"), Profile(displayName: "Two")]
+      }
+      await db.close()
+      let container = try ModelContainer(
+        for: Schema(StoreSchema.types),
+        configurations: [ModelConfiguration(url: url, cloudKitDatabase: .none)])
+      let context = ModelContext(container)
+      let rows = try context.fetch(FetchDescriptor<ProfileRow>())
+      #expect(rows.count == 2)
+      let original = rows[0].valueDisplayName
+      for replacement in [rows[0].valueNotes, rows[1].valueDisplayName] {
+        rows[0].valueDisplayName = replacement
+        try context.save()
+        await #expect(throws: ProtectionError.authenticationFailed) {
+          try await EncryptedDatabase.open(url: url, credentials: credentials)
+        }
+      }
+      rows[0].valueDisplayName = original
+      try context.save()
+      let reopened = try await EncryptedDatabase.open(url: url, credentials: credentials)
+      #expect(try await reopened.read().snapshot.profiles.count == 2)
     }
   }
 }
