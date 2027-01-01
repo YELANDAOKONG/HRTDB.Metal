@@ -1,6 +1,5 @@
 import CryptoKit
 import Foundation
-import HRTDBCryptography
 import HRTDBData
 import HRTDBDomain
 import SwiftData
@@ -22,12 +21,40 @@ public struct DatabaseRevision: Sendable {
 /// Share a single context per store. Each mutation runs without suspension and
 /// commits only after validating the complete graph, including pending edits.
 public actor HrtDbContext {
-  public enum Protection: Sendable {
-    case plaintext
-    case encrypted(SymmetricKey)
+  private let store: RecordStore
+
+  public init() throws {
+    store = try RecordStore(url: nil)
   }
+
+  public init(plaintextURL url: URL) throws {
+    store = try RecordStore(url: url)
+  }
+
+  public func read() throws -> DatabaseRevision { try store.read() }
+  @discardableResult public func transaction(
+    expecting revision: UUID? = nil,
+    _ change: @Sendable (inout DataSnapshot) throws -> Void
+  ) throws -> DatabaseRevision {
+    try store.transaction(expecting: revision, change)
+  }
+  /// Import keeps historical snapshots, IDs and timestamps as supplied.
+  @discardableResult public func replace(with snapshot: DataSnapshot, expecting revision: UUID)
+    throws -> DatabaseRevision
+  {
+    try store.replace(with: snapshot, expecting: revision)
+  }
+}
+
+package protocol RecordProtection: Sendable {
+  var header: Data { get }
+  func transform(_ data: Data, address: String, seal: Bool) throws -> Data
+}
+
+/// Owned exclusively by the enclosing database actor.
+package struct RecordStore {
   private let container: ModelContainer
-  private let protection: Protection
+  private let protection: (any RecordProtection)?
   private static let manifestKey = "HRTDB"
   private struct Manifest: Codable {
     let revision: UUID
@@ -35,35 +62,58 @@ public actor HrtDbContext {
     let records: [String]
     let digest: Data
   }
-  public init(inMemory protection: Protection = .plaintext) throws {
-    self.protection = protection
-    container = try ModelContainer(
-      for: StoredRecord.self,
-      configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+  fileprivate init(url: URL?) throws {
+    protection = nil
+    let configuration = url.map { ModelConfiguration(url: $0, cloudKitDatabase: .none) }
+      ?? ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    container = try ModelContainer(for: StoredRecord.self, configurations: configuration)
   }
-  public init(url: URL, protection: Protection) throws {
-    self.protection = protection
+
+  package init(url: URL, unlock: (Data?) throws -> any RecordProtection) throws {
+    let create = !FileManager.default.fileExists(atPath: url.path)
+    let fresh = create ? try unlock(nil) : nil
+    try Task.checkCancellation()
     container = try ModelContainer(
       for: StoredRecord.self, configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
-  }
-  private func protected(_ data: Data, _ address: String, seal: Bool) throws -> Data {
-    switch protection {
-    case .plaintext: return data
-    case .encrypted(let key):
-      guard key.bitCount >= 256 else { throw ProtectionError.invalidLength }
-      let material = try EntropyKeyDerivation.deriveKey(
-        key, outputLength: 64, info: Data("HRTDB SwiftData Records".utf8))
-      let aad = Data(address.utf8)
-      return seal
-        ? try LayeredEncryption.encrypt(data, key: material, authenticating: aad)
-        : try LayeredEncryption.decrypt(data, key: material, authenticating: aad)
+    let context = ModelContext(container)
+    context.autosaveEnabled = false
+    let rows = try context.fetch(FetchDescriptor<StoredRecord>())
+    if let fresh {
+      guard rows.isEmpty else { throw HRTError.conflict }
+      protection = fresh
+      _ = try store(DataSnapshot(), context)
+    } else {
+      guard let manifest = rows.first(where: { $0.address == Self.manifestKey }) else {
+        throw HRTError.invalidDocument
+      }
+      protection = try unlock(manifest.payload)
+      _ = try decode(rows)
     }
   }
+
+  private func protected(_ data: Data, _ address: String, seal: Bool) throws -> Data {
+    guard let protection else { return data }
+    let prefix = address == Self.manifestKey ? protection.header : Data()
+    if seal {
+      return prefix + (try protection.transform(data, address: address, seal: true))
+    }
+    guard data.starts(with: prefix) else { throw HRTError.invalidDocument }
+    return try protection.transform(Data(data.dropFirst(prefix.count)), address: address, seal: false)
+  }
   private func read(_ context: ModelContext) throws -> DatabaseRevision {
-    let rows = try context.fetch(FetchDescriptor<StoredRecord>())
-    if rows.isEmpty { return DatabaseRevision(id: .zero, snapshot: DataSnapshot()) }
+    try decode(context.fetch(FetchDescriptor<StoredRecord>()))
+  }
+
+  private func decode(_ rows: [StoredRecord]) throws -> DatabaseRevision {
+    if rows.isEmpty && protection == nil {
+      return DatabaseRevision(id: .zero, snapshot: DataSnapshot())
+    }
     var payloads = [String: Data]()
-    for row in rows { payloads[row.address] = row.payload }
+    for row in rows {
+      guard payloads.updateValue(row.payload, forKey: row.address) == nil else {
+        throw HRTError.invalidDocument
+      }
+    }
     guard let bytes = payloads.removeValue(forKey: Self.manifestKey) else {
       throw HRTError.invalidDocument
     }
@@ -114,8 +164,8 @@ public actor HrtDbContext {
   private static func address<T: TrackedRecord>(_ record: T) -> String {
     String(describing: T.self) + ":" + record.id.uuidString
   }
-  public func read() throws -> DatabaseRevision { try read(ModelContext(container)) }
-  @discardableResult public func transaction(
+  package func read() throws -> DatabaseRevision { try read(ModelContext(container)) }
+  @discardableResult package func transaction(
     expecting revision: UUID? = nil,
     _ change: @Sendable (inout DataSnapshot) throws -> Void
   ) throws -> DatabaseRevision {
@@ -129,7 +179,7 @@ public actor HrtDbContext {
     return try store(snapshot, context)
   }
   /// Import keeps historical snapshots, IDs and timestamps as supplied.
-  @discardableResult public func replace(with snapshot: DataSnapshot, expecting revision: UUID)
+  @discardableResult package func replace(with snapshot: DataSnapshot, expecting revision: UUID)
     throws -> DatabaseRevision
   {
     let context = ModelContext(container)

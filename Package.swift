@@ -3,7 +3,7 @@ import PackageDescription
 
 let components = [
   "HRTDBDomain", "HRTDBCatalog", "HRTDBCryptography", "HRTDBData", "HRTDBEntities",
-  "HRTDBEstimation",
+  "HRTDBEstimation", "HRTDBEntitiesEncryption",
 ]
 let libraries = components + ["HRTDB"]
 let package = Package(
@@ -22,9 +22,15 @@ let package = Package(
       name: "HRTDBData", dependencies: ["HRTDBDomain", "HRTDBCryptography"],
       resources: [.process("Resources")]),
     .target(
-      name: "HRTDBEntities", dependencies: ["HRTDBDomain", "HRTDBData", "HRTDBCryptography"]),
+      name: "HRTDBEntities", dependencies: ["HRTDBDomain", "HRTDBData"]),
     .target(
       name: "HRTDBEstimation", dependencies: ["HRTDBDomain"], resources: [.process("Resources")]),
+    .target(
+      name: "HRTDBEntitiesEncryption",
+      dependencies: ["HRTDBEntities", "HRTDBDomain", "HRTDBData", "HRTDBCryptography"]),
+    .testTarget(
+      name: "HRTDBEntitiesEncryptionTests",
+      dependencies: ["HRTDBEntitiesEncryption", "HRTDBEntities", "HRTDBDomain", "HRTDBData", "HRTDBCryptography"]),
     .target(name: "HRTDB", dependencies: components.map { .byName(name: $0) }),
     .testTarget(name: "HRTDBTests", dependencies: ["HRTDB"]),
     .testTarget(name: "HRTDBDomainTests", dependencies: ["HRTDBDomain"]),

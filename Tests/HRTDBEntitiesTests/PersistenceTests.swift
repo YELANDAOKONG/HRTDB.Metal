@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import HRTDBData
 import HRTDBDomain
@@ -13,20 +12,17 @@ private func database() -> DataSnapshot {
   return DataSnapshot(profiles: [p], medications: [medication])
 }
 struct DomainPersistenceTests {
-  @Test func encryptedDiskRoundTrip() async throws {
+  @Test func plaintextDiskRoundTrip() async throws {
     let dir = URL.temporaryDirectory.appending(path: UUID().uuidString)
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: dir) }
     let file = dir.appending(path: "records.store")
-    let key = SymmetricKey(size: .bits256)
-    let db = try HrtDbContext(url: file, protection: .encrypted(key))
+    let db = try HrtDbContext(plaintextURL: file)
     let saved = try await db.transaction { $0 = database() }
-    let reopened = try HrtDbContext(url: file, protection: .encrypted(key))
+    let reopened = try HrtDbContext(plaintextURL: file)
     let loaded = try await reopened.read()
     #expect(loaded.snapshot == saved.snapshot)
     #expect(loaded.id == saved.id)
-    let wrong = try HrtDbContext(url: file, protection: .encrypted(.init(size: .bits256)))
-    await #expect(throws: (any Error).self) { try await wrong.read() }
   }
   @Test func atomicRollbackAndConflict() async throws {
     let db = try HrtDbContext()

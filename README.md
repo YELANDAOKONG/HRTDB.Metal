@@ -16,9 +16,10 @@ For the full library, link `HRTDB` and use `import HRTDB`. You can also link ind
 | HRTDBCatalog | 117 medication presets, aliases, product label markets, and sources | HRTDBDomain |
 | HRTDBCryptography | Key derivation, encryption, hybrid key exchange, and signatures | CryptoKit, internal CHRTCrypto target |
 | HRTDBData | Snapshot validation, JSON, YAML, BSON, and encrypted files | HRTDBDomain, HRTDBCryptography |
-| HRTDBEntities | SwiftData persistence, revision checks, and transactions | HRTDBDomain, HRTDBData, HRTDBCryptography |
+| HRTDBEntities | SwiftData persistence, revision checks, and transactions | HRTDBDomain, HRTDBData |
+| HRTDBEntitiesEncryption | Password or device-key protected SwiftData stores | HRTDBEntities, HRTDBDomain, HRTDBData, HRTDBCryptography |
 | HRTDBEstimation | E2 and total testosterone estimation and calibration, derived free testosterone, oral CPA and BICA concentrations | HRTDBDomain |
-| HRTDB | Re-exports all six modules via `@_exported import` | All six products above |
+| HRTDB | Re-exports all seven modules via `@_exported import` | All seven products above |
 
 For a SwiftPM app, add these entries to the corresponding dependency lists in your package manifest.
 
@@ -50,12 +51,35 @@ func createExample() async throws -> DataSnapshot {
 }
 ```
 
-- `HrtDbContext()` creates an in-memory store. For an on-disk store, use `try HrtDbContext(url: fileURL, protection: .encrypted(key))` or explicitly select `.plaintext`. Your app must store and retrieve the same CryptoKit `SymmetricKey` of at least 256 bits and handle any Keychain access.
+- `HrtDbContext()` creates an in-memory store. For encrypted storage use `EncryptedDatabase.open(url:credentials:)`. Use `try HrtDbContext(plaintextURL: fileURL)` only for intentionally unencrypted data.
 - Share one actor instance per database. Call `try await db.read()` to get a snapshot and revision ID. Make edits inside `try await db.transaction(expecting: revision.id) { ... }`. When the closure returns, the context captures dose snapshots, updates tracking timestamps, and validates relationships. If it throws `HRTError.conflict`, read the latest revision before deciding how to merge changes.
 - SwiftData stores each root record as a payload that includes its children. Reads and writes load the full dataset and validate relationships, which suits personal databases. Revision checks cover callers sharing the same actor. Apps with multiple writer processes must coordinate writes themselves. Encryption protects record payloads and the manifest. Record types, UUIDs, counts, and payload lengths remain visible in the database.
 - `LocalDate` stores a calendar date. `LocalTime` stores a UTC time of day with seven fractional digits. `Instant` preserves 100 ns precision. Pass `nil` for an unknown time. Converting to a Foundation `Date` via `Instant.date` may lose precision in the last digit.
 - `MedicationCatalog` defines 44 ingredients. `BuiltInLabMarkers.entries` contains 29 lab markers. Each medication preset creates a new record. Product codes, inventory lot numbers, and record IDs are independent. Corrections to historical doses preserve the original formulation and conversion factors. Creating a lot leaves the stock level intact. Use `InventoryLot.record` to record inventory transactions.
 - Call `snapshot.medications(profileId: id, containing: "EV")` for current products or `snapshot.medicationLogs(profileId: id, containing: "EV")` for captured doses. Both searches include archived records and run on the decrypted snapshot. Later product edits leave historical ingredient matches intact.
+
+## Open an encrypted device database
+
+```swift
+import CryptoKit
+import HRTDB
+
+func loadRecords(url: URL, deviceKey: SymmetricKey) async throws -> DataSnapshot {
+    let db = try await EncryptedDatabase.open(url: url, credentials: .key(deviceKey))
+    do {
+        let revision = try await db.read()
+        await db.close()
+        return revision.snapshot
+    } catch {
+        await db.close()
+        throw error
+    }
+}
+```
+
+Use a random key of at least 256 bits retained by your app, for example in Keychain. For password access pass `.password(password)` with a nonempty string. The store uses a fresh 16-byte salt with HKDF-SHA512 for keys or Argon2id for UTF-8 passwords. The credential type is fixed at creation. Opening verifies the encrypted manifest and all records, including the manifest of an empty database. Keep one actor per file for the session. Closing releases the derived keys and leaves snapshots already returned to callers intact.
+
+Each root payload and the manifest use Twofish-XTS followed by AES-XTS in units of up to 1 MiB. An address-specific HMAC-SHA512 authenticates the ordered tweaks and ciphertext before decryption. The manifest binds the record list and payload digests. The format version, credential type, salt and record addresses are visible. Restoring an entire older database cannot be detected without external state.
 
 ## Schedule and record doses
 

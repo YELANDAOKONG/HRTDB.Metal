@@ -4,3 +4,4 @@
 @_exported import HRTDBDomain
 @_exported import HRTDBEntities
 @_exported import HRTDBEstimation
+@_exported import HRTDBEntitiesEncryption

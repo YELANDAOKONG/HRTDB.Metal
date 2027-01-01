@@ -150,7 +150,11 @@ func completeDataset() throws -> DataSnapshot {
 }
 
 @Test func fullPersistence() async throws {
-  let database = try HrtDbContext(inMemory: .encrypted(.init(size: .bits256)))
+  let dir = URL.temporaryDirectory.appending(path: UUID().uuidString)
+  try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+  defer { try? FileManager.default.removeItem(at: dir) }
+  let database = try await EncryptedDatabase.open(
+    url: dir.appending(path: "full.store"), credentials: .key(.init(size: .bits256)))
   let saved = try await database.transaction { $0 = try completeDataset() }
   let loaded = try await database.read()
   #expect(loaded.snapshot == saved.snapshot)
@@ -288,7 +292,7 @@ func residualRoundTrip(_ format: DataFormat) throws {
 
 @Test(arguments: [true, false])
 func directDeviceHistory(_ patch: Bool) async throws {
-  let db = try HrtDbContext(inMemory: .encrypted(.init(size: .bits256)))
+  let db = try HrtDbContext()
   let profile = Profile()
   let day = try LocalDate("2026-01-01")
   let route: RouteOfAdministration = patch ? .transdermalPatch : .implant
