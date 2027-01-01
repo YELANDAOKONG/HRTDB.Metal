@@ -143,12 +143,13 @@ A product-specific adjustment replaces the general adjustment for its compound a
 
 ## Cryptography
 
-The public API is written in Swift. CryptoKit provides P-256, P-384, P-521, ML-KEM-768, AES-GCM, and HKDF-SHA512. A private C interface calls a bundled C++20 subset of Botan 3.14.1 for the other algorithms required by the .NET implementation. The package builds without downloading dependencies.
+The public API is written in Swift. CryptoKit provides P-256, P-384, P-521, ML-KEM-768, AES-GCM, HKDF-SHA512, and HMAC-SHA512. A private C interface calls a bundled C++20 subset of Botan 3.14.1 for the other algorithms required by the .NET implementation. The package builds without downloading dependencies.
 
 | API | Implementation |
 | --- | --- |
 | PasswordKeyDerivation | Argon2id with 64 MiB of memory, 3 iterations, and 4 lanes |
 | EntropyKeyDerivation | HKDF-SHA512 |
+| MessageAuthentication | HMAC-SHA512 with full 64-byte tags |
 | LayeredEncryption | Twofish-256-EAX inner layer and AES-256-GCM outer layer |
 | StorageEncryption | Twofish-XTS and AES-XTS for equal-length storage units. Callers must provide separate integrity protection. |
 | HybridExchange | P-384 ECDHE, FFDHE3072, and ML-KEM-768. Each private key permits one decapsulation. |
