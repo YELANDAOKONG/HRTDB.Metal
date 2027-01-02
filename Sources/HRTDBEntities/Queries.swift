@@ -36,36 +36,65 @@ extension RecordStore {
     return try current().rows(AttachmentRow.self, query) { $0.id == id }.first
   }
 
-  private func index(_ scope: String, _ components: [String]) throws -> Data {
-    try FieldCodec(protection: protection, address: "").index(scope, components)
+  private var codec: FieldCodec { FieldCodec(protection: protection, address: "") }
+
+  private func find<R: EntityRow>(
+    _ type: R.Type, token: Data, query: (UUID) -> FetchDescriptor<R>
+  ) throws -> R.Record? {
+    let reader = try current()
+    let matches = try reader.context.fetch(
+      FetchDescriptor<UniqueLookup>(predicate: #Predicate { $0.token == token }))
+    let root = reader.manifest.lookups[token]
+    guard matches.count <= 1, matches.first?.root == root else { throw HRTError.invalidDocument }
+    guard let root else { return nil }
+    return try required(reader.rows(type, query(root)) { $0.id == root }.first)
   }
 
   package func labMarker(profileId: UUID?, code: String) throws -> LabMarker? {
-    let token = try index("marker", [profileId?.uuidString ?? "", code])
-    let query = FetchDescriptor<LabMarkerRow>(predicate: #Predicate { $0.lookup == token })
-    return try current().rows(LabMarkerRow.self, query) { $0.lookup == token }.first
+    let token = try codec.markerIndex(profileId, code)
+    return try find(LabMarkerRow.self, token: token) { id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
   }
 
   package func symptomDefinition(profileId: UUID, name: String) throws -> SymptomDefinition? {
-    let token = try index("symptom", [profileId.uuidString, name])
-    let query = FetchDescriptor<SymptomDefinitionRow>(predicate: #Predicate { $0.lookup == token })
-    return try current().rows(SymptomDefinitionRow.self, query) { $0.lookup == token }.first
+    let token = try codec.symptomIndex(profileId, name)
+    return try find(SymptomDefinitionRow.self, token: token) { id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
   }
 
   package func medicationLog(profileId: UUID, sourceApp: String, externalId: String) throws
     -> MedicationLog?
   {
-    let token = try index("medicationLog", [profileId.uuidString, sourceApp, externalId])
-    let query = FetchDescriptor<MedicationLogRow>(predicate: #Predicate { $0.lookup == token })
-    return try current().rows(MedicationLogRow.self, query) { $0.lookup == token }.first
+    let token = try codec.externalIndex(.medicationLog, profileId, sourceApp, externalId)
+    return try find(MedicationLogRow.self, token: token) { id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
   }
 
   package func labReport(profileId: UUID, sourceApp: String, externalId: String) throws
     -> LabReport?
   {
-    let token = try index("labReport", [profileId.uuidString, sourceApp, externalId])
-    let query = FetchDescriptor<LabReportRow>(predicate: #Predicate { $0.lookup == token })
-    return try current().rows(LabReportRow.self, query) { $0.lookup == token }.first
+    let token = try codec.externalIndex(.labReport, profileId, sourceApp, externalId)
+    return try find(LabReportRow.self, token: token) { id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
+  }
+
+  package func activeEstimationPreference(profileId: UUID, targetId: String) throws
+    -> EstimationPreference?
+  {
+    try find(EstimationPreferenceRow.self, token: codec.preferenceIndex(profileId, targetId)) {
+      id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
+  }
+
+  package func personalPkModel(seriesId: UUID, revision: Int32) throws -> PersonalPkModel? {
+    try find(PersonalPkModelRow.self, token: codec.revisionIndex(seriesId, revision)) { id in
+      FetchDescriptor(predicate: #Predicate { $0.key == id })
+    }
   }
 
   // Notes have no cross-record invariants. Other changes go through snapshot validation.

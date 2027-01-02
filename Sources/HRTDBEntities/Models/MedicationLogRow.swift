@@ -33,8 +33,7 @@ import SwiftData
   var valueIsDoseUnknown: Data = Data()
   var valueRoute: Data = Data()
   var valueNotes: Data = Data()
-  #Index<MedicationLogRow>([\.day], [\.lookup])
-  var lookup: Data?
+  #Index<MedicationLogRow>([\.day])
 
   init(key: UUID) { self.key = key }
 
@@ -75,7 +74,6 @@ import SwiftData
     valueIsDoseUnknown = try codec.encode(record.isDoseUnknown, "isDoseUnknown")
     valueRoute = try codec.encode(record.route, "route")
     valueNotes = try codec.encode(record.notes, "notes")
-    lookup = try codec.lookup(record)
   }
 
   func read(_ codec: FieldCodec) throws -> MedicationLog {
@@ -112,7 +110,6 @@ import SwiftData
       route: try codec.decode(valueRoute, "route"),
       notes: try codec.decode(valueNotes, "notes")
     )
-    guard try lookup == codec.lookup(record) else { throw HRTError.invalidDocument }
     return record
   }
 }

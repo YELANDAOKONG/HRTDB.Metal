@@ -71,6 +71,16 @@ extension EncryptedDatabase {
     try unlocked().attachment(id: id)
   }
 
+  public func activeEstimationPreference(profileId: UUID, targetId: String) throws
+    -> EstimationPreference?
+  {
+    try unlocked().activeEstimationPreference(profileId: profileId, targetId: targetId)
+  }
+
+  public func personalPkModel(seriesId: UUID, revision: Int32) throws -> PersonalPkModel? {
+    try unlocked().personalPkModel(seriesId: seriesId, revision: revision)
+  }
+
   public func labMarker(profileId: UUID?, code: String) throws -> LabMarker? {
     try unlocked().labMarker(profileId: profileId, code: code)
   }

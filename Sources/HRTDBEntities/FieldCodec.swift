@@ -38,25 +38,27 @@ struct FieldCodec {
   }
 
   func index(_ scope: String, _ parts: [String]) throws -> Data {
-    let bytes = try JSONEncoder().encode(parts.map { $0.precomposedStringWithCanonicalMapping })
-    return try protection?.blindIndex(bytes, scope: scope) ?? Data(SHA256.hash(data: bytes))
+    let values = parts.map { $0.precomposedStringWithCanonicalMapping }
+    if let protection {
+      return try protection.blindIndex(JSONEncoder().encode(values), scope: scope)
+    }
+    // Plaintext stores share one token namespace across all record types.
+    return Data(SHA256.hash(data: try JSONEncoder().encode([scope] + values)))
   }
 
-  func lookup(_ marker: LabMarker) throws -> Data {
-    try index("marker", [marker.profileId?.uuidString ?? "", marker.code])
+  func markerIndex(_ profile: UUID?, _ code: String) throws -> Data {
+    try index("marker", [profile?.uuidString ?? "", code])
   }
 
-  func lookup(_ definition: SymptomDefinition) throws -> Data {
-    try index("symptom", [definition.profileId.uuidString, definition.name])
+  func symptomIndex(_ profile: UUID, _ name: String) throws -> Data {
+    try index("symptom", [profile.uuidString, name])
   }
 
-  func lookup(_ log: MedicationLog) throws -> Data? {
-    guard let source = log.sourceApp, let id = log.externalId else { return nil }
-    return try index("medicationLog", [log.profileId.uuidString, source, id])
-  }
+  enum ExternalRecord: String { case medicationLog, labReport }
 
-  func lookup(_ report: LabReport) throws -> Data? {
-    guard let source = report.sourceApp, let id = report.externalId else { return nil }
-    return try index("labReport", [report.profileId.uuidString, source, id])
+  func externalIndex(_ kind: ExternalRecord, _ profile: UUID, _ app: String, _ id: String) throws
+    -> Data
+  {
+    try index(kind.rawValue, [profile.uuidString, app, id])
   }
 }

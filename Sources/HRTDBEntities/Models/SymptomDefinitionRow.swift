@@ -10,8 +10,6 @@ import SwiftData
   var profileLink: ProfileRow?
   var valueName: Data = Data()
   var valueDescription: Data = Data()
-  #Index<SymptomDefinitionRow>([\.lookup])
-  var lookup: Data?
 
   init(key: UUID) { self.key = key }
 
@@ -22,7 +20,6 @@ import SwiftData
     profileLink = try graph.find(ProfileRow.self, record.profileId)
     valueName = try codec.encode(record.name, "name")
     valueDescription = try codec.encode(record.description, "description")
-    lookup = try codec.lookup(record)
   }
 
   func read(_ codec: FieldCodec) throws -> SymptomDefinition {
@@ -35,7 +32,6 @@ import SwiftData
       name: try codec.decode(valueName, "name"),
       description: try codec.decode(valueDescription, "description")
     )
-    guard try lookup == codec.lookup(record) else { throw HRTError.invalidDocument }
     return record
   }
 }

@@ -185,3 +185,90 @@ extension EncryptedDatabaseTests {
     }
   }
 }
+
+extension EncryptedDatabaseTests {
+  @Test func blindIndexOwnershipAndSwaps() async throws {
+    try await withFile { url in
+      let key = SymmetricKey(size: .bits256)
+      let db = try await EncryptedDatabase.open(url: url, credentials: .key(key))
+      let a = Profile(displayName: "A")
+      let b = Profile(displayName: "B")
+      let first = SymptomDefinition(profileId: a.id, name: "Café")
+      let second = SymptomDefinition(profileId: a.id, name: "Other")
+      let other = SymptomDefinition(profileId: b.id, name: first.name)
+      let initial = try await db.transaction {
+        $0.profiles = [a, b]
+        $0.symptomDefinitions = [first, second, other]
+      }
+      await #expect(throws: HRTError.invalidDocument) {
+        try await db.transaction { $0.symptomDefinitions[1].name = "Cafe\u{301}" }
+      }
+      let swapped = try await db.transaction(expecting: initial.id) {
+        $0.symptomDefinitions[0].name = second.name
+        $0.symptomDefinitions[1].name = first.name
+      }
+      await db.close()
+      let reopened = try await EncryptedDatabase.open(url: url, credentials: .key(key))
+      #expect(
+        try await reopened.symptomDefinition(profileId: a.id, name: "Cafe\u{301}")?.id == second.id)
+      #expect(
+        try await reopened.symptomDefinition(profileId: b.id, name: first.name)?.id == other.id)
+      try await reopened.transaction(expecting: swapped.id) { $0.symptomDefinitions.remove(at: 1) }
+      #expect(try await reopened.symptomDefinition(profileId: a.id, name: first.name) == nil)
+      try await reopened.transaction { $0.symptomDefinitions[0].name = first.name }
+      #expect(
+        try await reopened.symptomDefinition(profileId: a.id, name: first.name)?.id == first.id)
+      await reopened.close()
+    }
+  }
+
+  @Test func rejectsReassignedBlindIndex() async throws {
+    try await withFile { url in
+      let key = SymmetricKey(size: .bits256)
+      let db = try await EncryptedDatabase.open(url: url, credentials: .key(key))
+      let owner = Profile()
+      try await db.transaction {
+        $0.profiles = [owner]
+        $0.symptomDefinitions = [.init(profileId: owner.id, name: "Private symptom")]
+      }
+      await db.close()
+      let container = try ModelContainer(
+        for: Schema(StoreSchema.types),
+        configurations: [ModelConfiguration(url: url, cloudKitDatabase: .none)])
+      let context = ModelContext(container)
+      let row = try #require(context.fetch(FetchDescriptor<UniqueLookup>()).first)
+      #expect(row.token.count == MessageAuthentication.tagLength)
+      row.root = UUID()
+      try context.save()
+      await #expect(throws: HRTError.invalidDocument) {
+        try await EncryptedDatabase.open(url: url, credentials: .key(key))
+      }
+    }
+  }
+
+  @Test func databaseEnforcesTokenUniqueness() throws {
+    let container = try ModelContainer(
+      for: UniqueLookup.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    let token = Data(repeating: 42, count: MessageAuthentication.tagLength)
+    for _ in 0..<2 {
+      let context = ModelContext(container)
+      context.insert(UniqueLookup(token: token, root: UUID()))
+      try context.save()
+    }
+    // SwiftData upserts on a unique attribute. Two physical rows must never survive.
+    #expect(try ModelContext(container).fetchCount(FetchDescriptor<UniqueLookup>()) == 1)
+  }
+
+  @Test func externalIndexScopesAndTupleBoundaries() throws {
+    let key = SymmetricKey(size: .bits256)
+    let owner = UUID()
+    func fresh() throws -> FieldCodec {
+      try FieldCodec(protection: StoreCipher(.key(key), manifest: nil), address: "")
+    }
+    let codec = try fresh()
+    let token = try codec.externalIndex(.labReport, owner, "a/b", "c")
+    #expect(try codec.externalIndex(.labReport, owner, "a", "b/c") != token)
+    #expect(try codec.externalIndex(.medicationLog, owner, "a/b", "c") != token)
+    #expect(try fresh().externalIndex(.labReport, owner, "a/b", "c") != token)
+  }
+}

@@ -4,15 +4,6 @@ import HRTDBData
 import HRTDBDomain
 import SwiftData
 
-protocol IndexedRow {
-  var lookup: Data? { get }
-}
-
-extension MedicationLogRow: IndexedRow {}
-extension LabReportRow: IndexedRow {}
-extension LabMarkerRow: IndexedRow {}
-extension SymptomDefinitionRow: IndexedRow {}
-
 protocol EntityRow: PersistentModel {
   associatedtype Record: TrackedRecord
   var key: UUID { get }
@@ -35,7 +26,6 @@ struct Manifest: Codable {
     var metadataDigest: Data?
     let profile: UUID?
     let day: String?
-    let lookup: Data?
 
     init<R: EntityRow>(_ row: R, digest: Data) {
       id = row.key
@@ -43,9 +33,9 @@ struct Manifest: Codable {
       let log = row as? MedicationLogRow
       profile = log?.profileLink?.key
       day = log?.day
-      lookup = (row as? IndexedRow)?.lookup
     }
   }
+  var lookups: [Data: UUID] = [:]
   var revision: UUID
   let version: GeneralVersion
   var tables: [String: [Entry]] = [:]

@@ -14,8 +14,6 @@ import SwiftData
   var valueCustomUnit: Data = Data()
   var valueCategory: Data = Data()
   var valueIsBuiltIn: Data = Data()
-  #Index<LabMarkerRow>([\.lookup])
-  var lookup: Data?
 
   init(key: UUID) { self.key = key }
 
@@ -30,7 +28,6 @@ import SwiftData
     valueCustomUnit = try codec.encode(record.customUnit, "customUnit")
     valueCategory = try codec.encode(record.category, "category")
     valueIsBuiltIn = try codec.encode(record.isBuiltIn, "isBuiltIn")
-    lookup = try codec.lookup(record)
   }
 
   func read(_ codec: FieldCodec) throws -> LabMarker {
@@ -47,7 +44,6 @@ import SwiftData
       category: try codec.decode(valueCategory, "category"),
       isBuiltIn: try codec.decode(valueIsBuiltIn, "isBuiltIn")
     )
-    guard try lookup == codec.lookup(record) else { throw HRTError.invalidDocument }
     return record
   }
 }

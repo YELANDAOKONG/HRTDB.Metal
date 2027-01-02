@@ -23,8 +23,6 @@ import SwiftData
   var valueLaboratory: Data = Data()
   var valueNotes: Data = Data()
   @Relationship(deleteRule: .cascade, inverse: \LabItemRow.owner) var items: [LabItemRow] = []
-  #Index<LabReportRow>([\.lookup])
-  var lookup: Data?
 
   init(key: UUID) { self.key = key }
 
@@ -55,7 +53,6 @@ import SwiftData
       try child.write(item, codec.child("items", offset), graph)
       return child
     }
-    lookup = try codec.lookup(record)
   }
 
   func read(_ codec: FieldCodec) throws -> LabReport {
@@ -83,7 +80,6 @@ import SwiftData
         try $0.read(codec.child("items", $0.position))
       }
     )
-    guard try lookup == codec.lookup(record) else { throw HRTError.invalidDocument }
     return record
   }
 }

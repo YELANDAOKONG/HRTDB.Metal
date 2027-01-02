@@ -375,6 +375,13 @@ func directDeviceHistory(_ patch: Bool) async throws {
     $0.attachments[0].content = Data(repeating: 42, count: 1_048_577)
   }
   let s = saved.snapshot
+  let preference = s.estimationPreferences[0]
+  let model = s.personalPkModels[0]
+  #expect(
+    try await db.activeEstimationPreference(profileId: preference.profileId, targetId: preference.targetId)
+      == preference)
+  #expect(try await db.personalPkModel(seriesId: model.seriesId, revision: model.revision) == model)
+  #expect(try await db.personalPkModel(seriesId: model.seriesId, revision: 0) == nil)
   let log = s.medicationLogs[0]
   let profile = log.profileId
   let day = log.date
@@ -405,8 +412,15 @@ func directDeviceHistory(_ patch: Bool) async throws {
   #expect(loaded.snapshot.medicationLogs[0].notes == "New")
   #expect(loaded.snapshot.medicationLogs[0].updatedAt > log.updatedAt)
   #expect(loaded.snapshot.attachments == s.attachments)
-  try await reopened.replace(with: DataSnapshot(), expecting: revision)
+  let archived = try await reopened.transaction(expecting: revision) {
+    $0.estimationPreferences[0].archivedAt = .now
+  }
+  #expect(
+    try await reopened.activeEstimationPreference(
+      profileId: preference.profileId, targetId: preference.targetId) == nil)
+  try await reopened.replace(with: DataSnapshot(), expecting: archived.id)
   #expect(try await reopened.read().snapshot == DataSnapshot())
+  await reopened.close()
 }
 
 @Test func plaintextRelationalQueries() async throws {
@@ -421,4 +435,24 @@ func directDeviceHistory(_ patch: Bool) async throws {
   let revision = try await db.updateMedicationLogNotes(
     id: log.id, notes: "Edited", expecting: saved.id)
   #expect(try await db.read().id == revision)
+}
+
+@Test func plaintextIndexScopes() async throws {
+  let db = try HrtDbContext()
+  let saved = try await db.transaction {
+    $0 = try completeDataset()
+    $0.medicationLogs[0].sourceApp = "same"
+    $0.medicationLogs[0].externalId = "reference"
+    $0.labReports[0].sourceApp = "same"
+    $0.labReports[0].externalId = "reference"
+  }
+  let log = saved.snapshot.medicationLogs[0]
+  let report = saved.snapshot.labReports[0]
+  #expect(log.profileId == report.profileId)
+  #expect(
+    try await db.medicationLog(profileId: log.profileId, sourceApp: "same", externalId: "reference")
+      == log)
+  #expect(
+    try await db.labReport(profileId: report.profileId, sourceApp: "same", externalId: "reference")
+      == report)
 }

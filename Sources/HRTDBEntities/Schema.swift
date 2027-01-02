@@ -6,6 +6,7 @@ import SwiftData
 enum StoreSchema {
   static let types: [any PersistentModel.Type] = [
     StoreManifest.self,
+    UniqueLookup.self,
     ProfileRow.self,
     MedicationRow.self,
     LabMarkerRow.self,
@@ -36,6 +37,9 @@ enum StoreSchema {
   ]
 
   static func write(_ snapshot: DataSnapshot, to graph: WriteGraph) throws {
+    let codec = FieldCodec(protection: graph.protection, address: "")
+    graph.manifest.lookups = try codec.uniqueLookups(snapshot)
+    try UniqueLookup.reconcile(graph.manifest.lookups, in: graph.context, writing: true)
     try graph.sync(ProfileRow.self, snapshot.profiles)
     try graph.sync(MedicationRow.self, snapshot.medications)
     try graph.sync(LabMarkerRow.self, snapshot.labMarkers)
@@ -81,6 +85,10 @@ enum StoreSchema {
     snapshot.personalPkModels = try reader.all(PersonalPkModelRow.self)
     snapshot.estimationPreferences = try reader.all(EstimationPreferenceRow.self)
     try snapshot.validate()
+    let codec = FieldCodec(protection: reader.protection, address: "")
+    let tokens = try codec.uniqueLookups(snapshot)
+    guard tokens == reader.manifest.lookups else { throw HRTError.invalidDocument }
+    try UniqueLookup.reconcile(tokens, in: reader.context, writing: false)
     return snapshot
   }
 }
